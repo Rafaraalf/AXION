@@ -5145,58 +5145,111 @@ async function abrirCameraEstoque(){
   const video = $('est-camera-video');
   const status = $('est-camera-status');
   modal.classList.remove('hidden');
-  status.textContent = 'Abrindo câmera...';
+  status.textContent = 'Abrindo câmera traseira...';
 
   try {
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-      throw new Error('Este navegador não permite acessar a câmera. Abra o AXION por HTTPS em um navegador atualizado.');
+      throw new Error('A câmera exige HTTPS e um navegador atualizado. Abra o AXION pelo endereço seguro.');
     }
     if (!window.ZXingBrowser || !window.ZXingBrowser.BrowserMultiFormatReader) {
-      throw new Error('O leitor de código de barras não carregou. Verifique a conexão e atualize a página.');
+      throw new Error('O leitor não carregou. Verifique a internet e recarregue a página.');
     }
 
+    // O leitor ZXing analisa o vídeo inteiro, não apenas o retângulo azul.
+    // As restrições pedem a câmera traseira e uma resolução adequada para EAN.
     estCameraReader = new ZXingBrowser.BrowserMultiFormatReader();
-    status.textContent = 'Solicitando acesso à câmera. Permita o uso quando o celular perguntar.';
+    status.textContent = 'Solicitando permissão para usar a câmera...';
 
-    estCameraControls = await estCameraReader.decodeFromVideoDevice(
-      undefined,
-      video,
-      (resultado, erro) => {
-        if (resultado) {
-          const codigoLido = String(resultado.getText() || '').replace(/\D/g, '');
-          if (!codigoLido) return;
+    const aoLerCodigo = (resultado, erro) => {
+      if (resultado) {
+        const texto = String(
+          typeof resultado.getText === 'function' ? resultado.getText() : ''
+        ).trim();
+        const codigoLido = texto.replace(/\D/g, '');
 
-          const campo = $('est-catalogo-codigo');
-          campo.value = codigoLido;
-          fecharCameraEstoque();
-          consultarCatalogoEstoque();
+        // EAN-8/EAN-13, UPC-A e códigos internos numéricos.
+        if (codigoLido.length < 8 || codigoLido.length > 14) {
+          status.textContent = 'Código detectado, mas inválido. Centralize o código e tente novamente.';
           return;
         }
-        if (erro && erro.name !== 'NotFoundException' &&
-            erro.name !== 'ChecksumException' &&
-            erro.name !== 'FormatException') {
-          status.textContent = 'Mantenha o código dentro da área destacada e tente novamente.';
-        }
-      }
-    );
 
-    status.textContent = 'Câmera ativa. Posicione o código de barras dentro da área destacada.';
+        const campo = $('est-catalogo-codigo');
+        campo.value = codigoLido;
+        campo.dispatchEvent(new Event('input', { bubbles: true }));
+        fecharCameraEstoque();
+        consultarCatalogoEstoque();
+        return;
+      }
+
+      // NotFound/Checksum/Format são erros normais durante a busca contínua.
+      // Não interromper o scanner por esses erros.
+      if (erro && ![
+        'NotFoundException',
+        'ChecksumException',
+        'FormatException'
+      ].includes(erro.name)) {
+        console.debug('AXION scanner:', erro);
+      }
+    };
+
+    const restricoes = {
+      audio: false,
+      video: {
+        facingMode: { ideal: 'environment' },
+        width: { ideal: 1920 },
+        height: { ideal: 1080 },
+        focusMode: { ideal: 'continuous' }
+      }
+    };
+
+    try {
+      estCameraControls = await estCameraReader.decodeFromConstraints(
+        restricoes,
+        video,
+        aoLerCodigo
+      );
+    } catch (erroRestricao) {
+      // Alguns celulares não aceitam focusMode/resolução ideal.
+      // Reabre usando a seleção padrão de câmera do ZXing.
+      console.warn('AXION: câmera com restrições não suportada, usando padrão.', erroRestricao);
+      if (estCameraReader) {
+        try { estCameraReader.reset(); } catch(e) {}
+      }
+      estCameraReader = new ZXingBrowser.BrowserMultiFormatReader();
+      estCameraControls = await estCameraReader.decodeFromVideoDevice(
+        undefined,
+        video,
+        aoLerCodigo
+      );
+    }
+
+    try {
+      await video.play();
+    } catch(e) {
+      console.debug('AXION: reprodução do vídeo aguardando interação do navegador.', e);
+    }
+
+    status.textContent = 'Câmera ativa. Deixe o código inteiro visível, a cerca de 10–20 cm, e aguarde a leitura.';
   } catch (erro) {
     status.textContent = erro && erro.message
       ? erro.message
       : 'Não foi possível iniciar a câmera. Confira a permissão do navegador.';
     estCameraIniciando = false;
-    if (estCameraControls || estCameraReader) {
-      // Mantém a mensagem visível, mas libera a câmera para uma nova tentativa.
-      if (estCameraControls) {
-        try { estCameraControls.stop(); } catch(e) {}
-        estCameraControls = null;
-      }
+
+    if (estCameraControls) {
+      try { estCameraControls.stop(); } catch(e) {}
+      estCameraControls = null;
+    }
+    if (estCameraReader) {
+      try { estCameraReader.reset(); } catch(e) {}
       estCameraReader = null;
+    }
+    if (video && video.srcObject) {
+      video.srcObject.getTracks().forEach(track => track.stop());
+      video.srcObject = null;
     }
   }
 }
-
 $('est-catalogo-camera').addEventListener('click', abrirCameraEstoque);
 $('est-camera-fechar').addEventListener('click', fecharCameraEstoque);
 $('est-camera-modal').addEventListener('click', event => {
