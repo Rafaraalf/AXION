@@ -5837,7 +5837,7 @@ function renderizarResultadoCatalogo(dados, destinoId = 'resultadoCatalogo') {
   // Não confundir a primeira variação da referência com o item bipado.
   const locais = Array.isArray(dados.localizacoes) ? dados.localizacoes : [];
   const locaisItem = Array.isArray(dados.localizacoesItem) ? dados.localizacoesItem : [];
-  const primeiraLocalizacao = locaisItem[0] || locais[0] || {};
+  const primeiraLocalizacao = locaisItem[0] || {}; // não usar outra variação como se fosse o EAN pesquisado
   // A referência pode não vir separada pela API. Nesse caso, extraímos
   // os dígitos finais da descrição do produto correspondente ao EAN pesquisado.
   // Não usamos o código interno como referência, pois ele pode estar associado
