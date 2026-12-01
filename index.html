@@ -5833,9 +5833,21 @@ function renderizarResultadoCatalogo(dados, destinoId = 'resultadoCatalogo') {
   const produto = dados.produto || {};
   const locais = Array.isArray(dados.localizacoes) ? dados.localizacoes : [];
   const primeiraLocalizacao = locais[0] || {};
-  const referencia = String(
+  // A referência pode não vir separada pela API. Nesse caso, extraímos
+  // os dígitos finais da descrição do produto correspondente ao EAN pesquisado.
+  // Não usamos o código interno como referência, pois ele pode estar associado
+  // a mais de uma descrição/cadastro no catálogo.
+  const descricaoReferencia = String(
+    produto.descricao || primeiraLocalizacao.descricao || ''
+  ).trim();
+
+  const referenciaCadastrada = String(
     primeiraLocalizacao.ref || produto.ref || produto.referencia || ''
   ).trim();
+
+  const matchReferencia = descricaoReferencia.match(/(\d+)\s*$/);
+  const referencia = referenciaCadastrada ||
+    (matchReferencia ? matchReferencia[1] : '');
 
   // Cabeçalho compacto do produto pesquisado.
   const cabecalho = document.createElement('div');
