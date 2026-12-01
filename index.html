@@ -4,7 +4,11 @@
 <head>
 <link href="./favicon.png" rel="icon" type="image/png"/>
 <meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+<meta name="apple-mobile-web-app-title" content="AXION"/>
+<link rel="apple-touch-icon" href="./favicon.png"/>
 <title>AXION | Gestão de Estoque</title>
 <style>
 :root {
@@ -4364,6 +4368,211 @@ input::placeholder,textarea::placeholder{color:#a9c1d9!important;opacity:1!impor
   #appView .nav button { min-height:53px !important; height:53px !important; }
 }
 </style>
+
+
+
+/* AXION V15 | refinamento visual desktop + web mobile iOS */
+:root {
+  --ax-panel: #102844;
+  --ax-panel-soft: #142f4c;
+  --ax-line: #294965;
+  --ax-glow: rgba(56,189,248,.14);
+}
+
+button, input, select, textarea { -webkit-tap-highlight-color: transparent; }
+button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (min-width:761px) {
+  #appView .content { padding: clamp(24px,2.1vw,38px) clamp(22px,2.4vw,42px) 42px; }
+  #appView .heading { margin-bottom: 24px; }
+  #appView .heading h1 { font-size: clamp(27px,2vw,36px); letter-spacing:-.035em; }
+  #appView .panel {
+    background: linear-gradient(145deg, rgba(20,48,78,.98), rgba(12,34,58,.98));
+    border-color: var(--ax-line);
+    border-radius: 16px;
+    box-shadow: 0 10px 28px rgba(0,0,0,.10);
+  }
+  #appView .stat {
+    border-radius: 15px;
+    border-color: var(--ax-line);
+    background: linear-gradient(145deg,#153554,#102842);
+  }
+  #appView .data-table thead th {
+    background: #20496b;
+    color: #d8efff;
+    font-size: 11px;
+    letter-spacing: .015em;
+    padding: 13px 11px;
+  }
+  #appView .data-table tbody tr { transition: background .16s ease; }
+  #appView .data-table tbody tr:hover { background: rgba(56,189,248,.055); }
+  #appView .toolbar input, #appView .toolbar select {
+    min-height: 42px;
+    border-radius: 10px;
+  }
+  #appView .nav button { min-height: 46px; }
+}
+
+/* Mobile web: layout próprio para Safari/iPhone, com navegação inferior */
+@media (max-width:760px) {
+  html, body { width:100%; height:100%; overflow:hidden !important; }
+  body { min-width:320px; overscroll-behavior:none; }
+  #appView:not(.hidden) {
+    display:grid !important;
+    grid-template-columns:minmax(0,1fr) !important;
+    grid-template-rows:minmax(0,1fr) calc(66px + env(safe-area-inset-bottom)) !important;
+    width:100% !important;
+    height:100dvh !important;
+    min-height:0 !important;
+    overflow:hidden !important;
+  }
+  #appView .main {
+    grid-column:1 !important;
+    grid-row:1 !important;
+    width:100% !important;
+    height:100% !important;
+    min-height:0 !important;
+    overflow:hidden !important;
+  }
+  #appView .topbar {
+    min-height:54px !important;
+    padding:7px 12px !important;
+    padding-top:max(7px, env(safe-area-inset-top)) !important;
+    gap:8px !important;
+  }
+  #appView .topbar-left { gap:9px !important; }
+  #appView .sidebar-toggle { width:36px !important;height:36px !important;flex-basis:36px !important; }
+  #appView .topbar span { font-size:10px; }
+  #appView .content {
+    padding:15px 12px 24px !important;
+    padding-bottom:calc(22px + env(safe-area-inset-bottom)) !important;
+    overflow-x:hidden !important;
+    overflow-y:auto !important;
+    -webkit-overflow-scrolling:touch;
+    scrollbar-width:none;
+  }
+  #appView .content::-webkit-scrollbar { display:none; }
+  #appView .heading { margin-bottom:17px; }
+  #appView .heading h1 { font-size:25px !important;letter-spacing:-.03em; }
+  #appView .heading p { font-size:13px;line-height:1.5; }
+  #appView .panel {
+    padding:15px !important;
+    border-radius:15px !important;
+    background:linear-gradient(145deg,#112b47,#0e223a) !important;
+    border-color:#284966 !important;
+    box-shadow:0 8px 22px rgba(0,0,0,.08);
+  }
+  #appView .toolbar { gap:9px !important; }
+  #appView .toolbar input, #appView .toolbar select, #appView .toolbar button {
+    min-height:44px;
+    border-radius:10px;
+  }
+  #appView .data-table tbody tr { border-radius:14px !important; padding:14px !important; }
+  #appView .data-table tbody td { font-size:12px !important; }
+
+  /* A barra lateral passa a ser uma dock inferior rolável. */
+  #appView .sidebar {
+    grid-column:1 !important;
+    grid-row:2 !important;
+    position:relative !important;
+    inset:auto !important;
+    display:block !important;
+    width:100% !important;
+    min-width:0 !important;
+    height:calc(66px + env(safe-area-inset-bottom)) !important;
+    min-height:0 !important;
+    padding:0 4px env(safe-area-inset-bottom) !important;
+    overflow:hidden !important;
+    background:rgba(5,19,35,.97) !important;
+    border-right:0 !important;
+    border-top:1px solid #29445e !important;
+    box-shadow:0 -8px 24px rgba(0,0,0,.18);
+    z-index:50 !important;
+    backdrop-filter:blur(18px);
+    -webkit-backdrop-filter:blur(18px);
+  }
+  #appView .sidebar-brand, #appView .sidebar-caption, #appView .sidebar-bottom { display:none !important; }
+  #appView .nav {
+    display:flex !important;
+    flex-direction:row !important;
+    align-items:stretch !important;
+    gap:2px !important;
+    width:100% !important;
+    height:65px !important;
+    margin:0 !important;
+    padding:5px 0 3px !important;
+    overflow-x:auto !important;
+    overflow-y:hidden !important;
+    scrollbar-width:none;
+    -webkit-overflow-scrolling:touch;
+  }
+  #appView .nav::-webkit-scrollbar { display:none; }
+  #appView .nav button {
+    display:flex !important;
+    flex:0 0 68px !important;
+    flex-direction:column !important;
+    align-items:center !important;
+    justify-content:center !important;
+    gap:4px !important;
+    min-width:0 !important;
+    min-height:54px !important;
+    height:54px !important;
+    padding:5px 3px !important;
+    border:1px solid transparent !important;
+    border-radius:11px !important;
+    background:transparent !important;
+    color:#91a7bc !important;
+    font-size:9px !important;
+    line-height:1.1 !important;
+    white-space:normal !important;
+    overflow:hidden !important;
+    text-align:center !important;
+  }
+  #appView .nav button span {
+    display:block !important;
+    max-width:100%;
+    font-size:9px !important;
+    line-height:1.1 !important;
+    text-align:center;
+    white-space:normal;
+  }
+  #appView .nav button .ax-nav-icon { width:19px !important;height:19px !important;flex:0 0 19px !important; }
+  #appView .nav button.active {
+    color:#55c8ff !important;
+    background:linear-gradient(180deg,rgba(35,105,151,.28),rgba(19,58,89,.34)) !important;
+    border-color:rgba(56,189,248,.32) !important;
+    box-shadow:inset 0 0 0 1px rgba(56,189,248,.08);
+  }
+  #appView.sidebar-collapsed:not(.hidden) {
+    grid-template-columns:minmax(0,1fr) !important;
+    grid-template-rows:minmax(0,1fr) calc(66px + env(safe-area-inset-bottom)) !important;
+  }
+  #appView.sidebar-collapsed .sidebar {
+    grid-column:1 !important;grid-row:2 !important;
+    width:100% !important;height:calc(66px + env(safe-area-inset-bottom)) !important;
+    padding:0 4px env(safe-area-inset-bottom) !important;
+    border-top:1px solid #29445e !important;overflow:hidden !important;
+  }
+  #appView.sidebar-collapsed .nav { display:flex !important; }
+  #appView.sidebar-collapsed .nav button { font-size:9px !important; }
+  #appView.sidebar-collapsed .sidebar-toggle { display:none !important; }
+  #page-historico .hist-cabecalho { align-items:stretch !important; }
+  #page-historico .data-table { min-width:760px !important; }
+}
+
+@media (max-width:390px) {
+  #appView .content { padding-left:9px !important;padding-right:9px !important; }
+  #appView .nav button { flex-basis:62px !important; }
+  #appView .nav button span { font-size:8px !important; }
+  #appView .panel { padding:12px !important; }
+}
+
+@media (prefers-reduced-motion:reduce) {
+  #appView .page.active { animation:none !important; }
+}
 
 </head>
 <body>
