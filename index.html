@@ -5842,10 +5842,12 @@ function renderizarResultadoCatalogo(dados, destinoId = 'resultadoCatalogo') {
   ).trim();
 
   const referenciaCadastrada = String(
-    primeiraLocalizacao.ref || produto.ref || produto.referencia || ''
+    dados.referencia || produto.ref || primeiraLocalizacao.ref || produto.referencia || ''
   ).trim();
 
-  const matchReferencia = descricaoReferencia.match(/(\d+)\s*$/);
+  // Fallback: referência externa numérica (135201) ou alfanumérica (KI1771)
+  // no último token da descrição. Nunca usar o código interno como referência.
+  const matchReferencia = descricaoReferencia.toUpperCase().match(/(?:^|\s)([A-Z0-9]*[A-Z][A-Z0-9]*\d[A-Z0-9]*|\d{4,})\s*$/);
   const referencia = referenciaCadastrada ||
     (matchReferencia ? matchReferencia[1] : '');
 
@@ -5894,6 +5896,22 @@ function renderizarResultadoCatalogo(dados, destinoId = 'resultadoCatalogo') {
     dadosRapidos.appendChild(item);
   });
   box.appendChild(dadosRapidos);
+
+  // Estado da variação pesquisada, separado da lista completa da referência.
+  const statusItem = document.createElement('div');
+  statusItem.className = 'est-item-status';
+  const saldoItem = Number(dados.saldoItem || 0);
+  if (dados.itemEncontrado && dados.itemComSaldo) {
+    statusItem.textContent = `✓ ITEM PESQUISADO EM ESTOQUE · saldo ${saldoItem.toLocaleString('pt-BR')} un. · ${Number(dados.totalPosicoesItem || 0).toLocaleString('pt-BR')} posição(ões)`;
+    statusItem.style.cssText = 'margin-top:10px;padding:10px 12px;border-radius:10px;background:#123b2e;border:1px solid #286b50;color:#baf5d8;font-weight:700;font-size:13px;';
+  } else if (dados.itemEncontrado) {
+    statusItem.textContent = '⚠ VARIAÇÃO PESQUISADA CADASTRADA NAS POSIÇÕES, MAS COM SALDO ZERADO';
+    statusItem.style.cssText = 'margin-top:10px;padding:10px 12px;border-radius:10px;background:#49351a;border:1px solid #8b642a;color:#ffe0a3;font-weight:700;font-size:13px;';
+  } else {
+    statusItem.textContent = `✕ VARIAÇÃO PESQUISADA NÃO ENCONTRADA NAS POSIÇÕES · ${locais.length.toLocaleString('pt-BR')} registro(s) da referência ${referencia || ''} exibido(s)`;
+    statusItem.style.cssText = 'margin-top:10px;padding:10px 12px;border-radius:10px;background:#421f2a;border:1px solid #843b50;color:#ffc4d2;font-weight:700;font-size:13px;';
+  }
+  box.appendChild(statusItem);
 
   const localResumo = document.createElement('div');
   localResumo.className = 'est-grade-local-resumo';
@@ -5944,8 +5962,8 @@ function renderizarResultadoCatalogo(dados, destinoId = 'resultadoCatalogo') {
 
   const tbody = document.createElement('tbody');
   const filtroLoja = $(destinoId === 'est-catalogo-resultado' ? 'est-catalogo-loja' : '')?.value || '';
-  const itensMesmaRef = referencia && Array.isArray(estoqueCache)
-    ? estoqueCache.filter(item =>
+  const itensMesmaRef = referencia && Array.isArray(locais)
+    ? locais.filter(item =>
         estNorm(item.ref) === estNorm(referencia) &&
         (!filtroLoja || String(item.loja) === String(filtroLoja))
       )
@@ -5955,14 +5973,14 @@ function renderizarResultadoCatalogo(dados, destinoId = 'resultadoCatalogo') {
   for (const item of itensMesmaRef) {
     const chave = [
       estNorm(item.cor), estNorm(item.tamanho),
-      estNorm(item.ean), String(item.loja || '')
+      estNorm(item.ean || item.ean_1 || item.ean_2), String(item.loja || '')
     ].join('|');
 
     if (!grupos.has(chave)) {
       grupos.set(chave, {
         cor: item.cor || '—',
         tamanho: item.tamanho || '—',
-        ean: item.ean || '—',
+        ean: item.ean || item.ean_1 || item.ean_2 || '—',
         loja: item.loja || '—',
         posicoes: new Set(),
         quantidade: 0
