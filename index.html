@@ -4243,7 +4243,7 @@ input::placeholder,textarea::placeholder{color:#a9c1d9!important;opacity:1!impor
 
   #appView .nav {
     display:grid !important;
-    grid-template-columns:repeat(5,minmax(0,1fr)) !important;
+    grid-template-columns:repeat(6,minmax(0,1fr)) !important;
     grid-auto-flow:row !important;
     gap:3px !important;
     width:100% !important;
@@ -4393,12 +4393,12 @@ input::placeholder,textarea::placeholder{color:#a9c1d9!important;opacity:1!impor
 }
 
 
-/* AXION mobile | somente consulta no Estoque; Minha Lista fica exclusiva do desktop */
+/* AXION mobile | Minha Lista tem acesso próprio na navegação inferior.
+   As abas internas ficam ocultas no mobile; desktop preserva as duas abas. */
+.ax-nav-mobile-only{display:none!important}
 @media(max-width:760px){
   #page-estoque .est-minha-lista-tabs{display:none!important}
-  #page-estoque #est-view-lista{display:none!important}
-  #page-estoque #est-view-consulta,
-  #page-estoque #est-view-consulta.hidden{display:block!important}
+  #appView .nav button.ax-nav-mobile-only{display:flex!important}
 }
 
 </style>
@@ -4500,6 +4500,10 @@ input::placeholder,textarea::placeholder{color:#a9c1d9!important;opacity:1!impor
 <button data-page="estoque">
 <svg aria-hidden="true" class="ax-nav-icon" viewbox="0 0 24 24"><path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5z"></path><path d="M3.5 7.8 12 12l8.5-4.2M12 12v9"></path><path d="m7.5 5.2 9 4.5"></path></svg>
 <span>Estoque</span>
+</button>
+<button class="ax-nav-mobile-only" data-page="minha-lista" aria-label="Minha Lista">
+<svg aria-hidden="true" class="ax-nav-icon" viewbox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"></path><path d="m3.5 6 1.2 1.2L6.8 5M3.5 12l1.2 1.2L6.8 11M3.5 18l1.2 1.2L6.8 17"></path></svg>
+<span>Minha Lista</span>
 </button>
 <button data-page="importar-posicoes">
 <svg aria-hidden="true" class="ax-nav-icon" viewbox="0 0 24 24"><path d="M12 16V3"></path><path d="m7 8 5-5 5 5"></path><path d="M4 15v5a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-5"></path></svg>
@@ -5561,7 +5565,7 @@ $("cfg-salvar-desconto").addEventListener("click",async()=>{
 function axionAtivarPagina(pagina) {
   const paginas = document.querySelectorAll("#appView .content section.page");
   const botoes = document.querySelectorAll("#appView [data-page]");
-  const paginaConteudo = pagina === "periodo" ? "abastecimento" : pagina;
+  const paginaConteudo = pagina === "periodo" ? "abastecimento" : (pagina === "minha-lista" ? "estoque" : pagina);
   let encontrada = false;
 
   paginas.forEach(secao => {
@@ -5578,6 +5582,15 @@ function axionAtivarPagina(pagina) {
     botao.classList.toggle("active", ativo);
     botao.setAttribute("aria-current", ativo ? "page" : "false");
   });
+
+  // No mobile, Minha Lista é um destino próprio da barra inferior.
+  // No desktop, o usuário continua alternando pelas abas internas existentes.
+  if (pagina === "minha-lista") {
+    if (typeof axionMinhaListaAlternar === "function") axionMinhaListaAlternar("lista");
+    encontrada = true;
+  } else if (pagina === "estoque") {
+    if (typeof axionMinhaListaAlternar === "function") axionMinhaListaAlternar("consulta");
+  }
 
   const botaoAtivo = document.querySelector(`#appView [data-page="${pagina}"]`);
   if (botaoAtivo) $("tituloPagina").textContent = botaoAtivo.textContent.trim();
