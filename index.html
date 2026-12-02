@@ -4393,6 +4393,54 @@ input::placeholder,textarea::placeholder{color:#a9c1d9!important;opacity:1!impor
 }
 
 </style>
+
+<style id="axion-minha-lista-v1">
+.est-minha-lista-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 18px;padding:5px;border:1px solid #2b4660;border-radius:13px;background:#0e1b2c}
+.est-view-tab{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 12px;border:1px solid transparent;border-radius:10px;background:transparent;color:#a9bdd0;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.est-view-tab.active{background:linear-gradient(135deg,#16466a,#15344e);border-color:#326b91;color:#e8f7ff;box-shadow:0 4px 15px #0002}
+.est-minha-lista-count{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 6px;border-radius:999px;background:#1d8ac0;color:#fff;font-size:11px;font-weight:800}
+.est-minha-lista-panel{margin-top:0}
+.est-minha-lista-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.est-minha-lista-head h2{margin:0 0 7px}
+.est-minha-lista-head .status-line{max-width:720px;margin:0;line-height:1.55}
+#est-minha-lista-limpar{flex:0 0 auto;min-height:42px}
+.est-minha-lista-summary{margin:17px 0;padding:11px 13px;border:1px solid #2e526e;border-radius:10px;background:#10283d;color:#bfe7ff;font-size:12px;font-weight:700}
+.est-minha-lista-items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.est-minha-lista-card{min-width:0;padding:15px;border:1px solid #2b4860;border-radius:13px;background:linear-gradient(145deg,#142b42,#101d30);display:flex;flex-direction:column;gap:10px}
+.est-minha-lista-card-title{font-size:14px;font-weight:750;line-height:1.45;color:#eff8ff;overflow-wrap:anywhere}
+.est-minha-lista-card-meta{font-size:12px;line-height:1.6;color:#a9c5dc;overflow-wrap:anywhere}
+.est-minha-lista-card-stock{font-size:12px;color:#8ee0b9;font-weight:700}
+.est-minha-lista-card-controls{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding-top:10px;border-top:1px solid #2b4058}
+.est-minha-lista-qty{display:flex;align-items:center;gap:8px}
+.est-minha-lista-qty button{display:grid;place-items:center;width:38px;height:38px;border:1px solid #31536e;border-radius:10px;background:#1a364e;color:#c7edff;font-size:20px;font-weight:800}
+.est-minha-lista-qty strong{min-width:20px;text-align:center;font-size:15px;color:#fff}
+.est-minha-lista-remove{min-height:38px;padding:8px 11px;border:1px solid #71343b;border-radius:9px;background:#351d27;color:#fecaca;font-size:12px;font-weight:700}
+.est-minha-lista-empty{grid-column:1/-1;padding:30px 18px;border:1px dashed #3c5872;border-radius:13px;text-align:center;color:#a9bdd0;line-height:1.6}
+.est-grade-table th:nth-child(1){width:17%}
+.est-grade-table th:nth-child(2){width:8%}
+.est-grade-table th:nth-child(3){width:21%}
+.est-grade-table th:nth-child(4){width:8%}
+.est-grade-table th:nth-child(5){width:22%}
+.est-grade-table th:nth-child(6){width:12%;text-align:right}
+.est-grade-table th:nth-child(7){width:12%}
+.est-grade-add{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:34px;padding:7px 10px;border:1px solid #2d789f;border-radius:9px;background:#124b6b;color:#d9f4ff;font-size:11px;font-weight:800;white-space:nowrap;cursor:pointer}
+.est-grade-add:hover{background:#17688f;border-color:#55c9f4}
+.est-grade-add.added{border-color:#2d7358;background:#123d30;color:#baf5d8}
+.est-grade-table td.est-grade-action{text-align:center}
+@media(max-width:760px){
+ .est-minha-lista-tabs{position:sticky;top:0;z-index:8;grid-template-columns:1fr 1fr;margin-bottom:14px;background:#0b1728eF;backdrop-filter:blur(12px)}
+ .est-view-tab{min-height:46px;font-size:12px}
+ .est-minha-lista-panel{padding:14px!important}
+ .est-minha-lista-head{align-items:stretch}
+ #est-minha-lista-limpar{width:100%}
+ .est-minha-lista-items{grid-template-columns:minmax(0,1fr)}
+ .est-minha-lista-card{padding:14px}
+ .est-grade-table tbody td:nth-child(7)::before{content:'AÇÃO'!important}
+ .est-grade-table tbody td:nth-child(7){grid-column:1/-1!important}
+ .est-grade-add{width:100%;min-height:42px;font-size:12px}
+}
+</style>
+
 </head>
 <body>
 <div aria-label="Carregando dados" aria-live="polite" id="axion-loading" role="status">
@@ -4686,6 +4734,11 @@ input::placeholder,textarea::placeholder{color:#a9c1d9!important;opacity:1!impor
 <!-- ESTOQUE V1.6 -->
 <section class="page" id="page-estoque">
 <div class="heading"><h1>Estoque</h1><p>Consulta das posições físicas armazenadas no banco D1. O layout do mapa continua salvo separadamente no R2.</p></div>
+<div class="est-minha-lista-tabs" role="tablist" aria-label="Área de estoque">
+<button class="est-view-tab active" id="est-tab-consulta" type="button" role="tab" aria-selected="true" aria-controls="est-view-consulta">Consultar</button>
+<button class="est-view-tab" id="est-tab-minha-lista" type="button" role="tab" aria-selected="false" aria-controls="est-view-lista">Minha Lista <span class="est-minha-lista-count" id="est-minha-lista-count">0</span></button>
+</div>
+<div id="est-view-consulta">
 <div class="stats est-resumo-base" style="margin-bottom:20px">
 <div class="stat"><div class="label">Linhas cadastradas</div><div class="value blue" id="est-linhas">—</div></div>
 <div class="stat"><div class="label">Produtos</div><div class="value" id="est-produtos">—</div></div>
@@ -4725,6 +4778,15 @@ input::placeholder,textarea::placeholder{color:#a9c1d9!important;opacity:1!impor
 <p class="status-line est-count-row" id="est-resultados">Carregando...</p>
 <div class="table-wrap est-table-wrap"><table class="data-table est-stock-table"><thead><tr><th data-est-col="posicao">Posição</th><th data-est-col="ean">EAN</th><th data-est-col="ref">REF</th><th data-est-col="descricao">Descrição</th><th data-est-col="marca">Marca</th><th data-est-col="cor">Cor</th><th data-est-col="tamanho">Tamanho</th><th data-est-col="quantidade">Qtd.</th><th data-est-col="loja">Loja</th></tr></thead><tbody id="est-lista"></tbody></table></div>
 </div>
+</div><!-- /est-view-consulta -->
+<section class="panel est-minha-lista-panel hidden" id="est-view-lista" role="tabpanel" aria-labelledby="est-tab-minha-lista">
+  <div class="est-minha-lista-head">
+    <div><h2>Minha Lista</h2><p class="status-line">Itens selecionados na consulta de estoque. Esta lista é pessoal e não movimenta nem altera o saldo do D1.</p></div>
+    <button class="secondary" id="est-minha-lista-limpar" type="button">Limpar lista</button>
+  </div>
+  <div class="est-minha-lista-summary" id="est-minha-lista-summary">0 itens · 0 unidades desejadas</div>
+  <div class="est-minha-lista-items" id="est-minha-lista-items" aria-live="polite"></div>
+</section>
 </section>
 <!-- HISTÓRICO -->
 <!-- IMPORTAÇÃO INTEGRAL DE POSIÇÕES -->
@@ -5992,7 +6054,7 @@ function renderizarResultadoCatalogo(dados, destinoId = 'resultadoCatalogo') {
 
   const thead = document.createElement('thead');
   const trHead = document.createElement('tr');
-  ['COR', 'TAMANHO', 'EAN', 'LOJA', 'POSIÇÕES', 'SALDO'].forEach(nome => {
+  ['COR', 'TAMANHO', 'EAN', 'LOJA', 'POSIÇÕES', 'SALDO', 'AÇÃO'].forEach(nome => {
     const th = document.createElement('th');
     th.textContent = nome;
     trHead.appendChild(th);
@@ -6023,12 +6085,17 @@ function renderizarResultadoCatalogo(dados, destinoId = 'resultadoCatalogo') {
         ean: item.ean || item.ean_1 || item.ean_2 || '—',
         loja: item.loja || '—',
         posicoes: new Set(),
-        quantidade: 0
+        quantidade: 0,
+        ref: item.ref || referencia || '',
+        descricao: item.descricao || produto.descricao || '',
+        marca: item.marca || produto.marca || ''
       });
     }
     const grupo = grupos.get(chave);
     if (item.posicao) grupo.posicoes.add(String(item.posicao));
     grupo.quantidade += Number(item.quantidade || 0);
+    if (!grupo.descricao && item.descricao) grupo.descricao = item.descricao;
+    if (!grupo.marca && item.marca) grupo.marca = item.marca;
   }
 
   const linhasGrade = [...grupos.values()].sort((a, b) =>
@@ -6058,12 +6125,30 @@ function renderizarResultadoCatalogo(dados, destinoId = 'resultadoCatalogo') {
         if (indice === 5) td.className = 'est-grade-saldo';
         tr.appendChild(td);
       });
+      const tdAcao = document.createElement('td');
+      tdAcao.className = 'est-grade-action';
+      const adicionar = document.createElement('button');
+      adicionar.type = 'button';
+      adicionar.className = 'est-grade-add';
+      adicionar.textContent = '+ Adicionar';
+      adicionar.setAttribute('aria-label', `Adicionar ${item.cor}, tamanho ${item.tamanho}, loja ${item.loja} à Minha Lista`);
+      adicionar.addEventListener('click', () => {
+        const resultado = axionMinhaListaAdicionar({
+          ref: item.ref || referencia, descricao: item.descricao || produto.descricao || '',
+          marca: item.marca || produto.marca || '', cor: item.cor, tamanho: item.tamanho,
+          ean: item.ean, loja: item.loja, posicoes: [...item.posicoes], saldo: item.quantidade
+        });
+        adicionar.classList.add('added');
+        adicionar.textContent = resultado === 'incrementado' ? '✓ +1 na lista' : '✓ Adicionado';
+      });
+      tdAcao.appendChild(adicionar);
+      tr.appendChild(tdAcao);
       tbody.appendChild(tr);
     }
   } else {
     const tr = document.createElement('tr');
     const td = document.createElement('td');
-    td.colSpan = 6;
+    td.colSpan = 7;
     td.className = 'est-grade-vazio';
     td.textContent = referencia
       ? 'Nenhuma outra variação dessa referência foi encontrada na base de posições.'
@@ -6080,6 +6165,151 @@ function renderizarResultadoCatalogo(dados, destinoId = 'resultadoCatalogo') {
     box.insertAdjacentElement('afterend', grade);
   }
 }
+
+// =====================================================
+// MINHA LISTA | lista pessoal de reposição, sem movimentar estoque
+// =====================================================
+const AXION_MINHA_LISTA_KEY = "AXION_MINHA_LISTA_V1";
+let axionMinhaLista = [];
+try {
+  const salva = JSON.parse(localStorage.getItem(AXION_MINHA_LISTA_KEY) || "[]");
+  if (Array.isArray(salva)) axionMinhaLista = salva.filter(item => item && item.loja);
+} catch (erro) {
+  console.warn("Não foi possível recuperar Minha Lista:", erro);
+}
+
+function axionMinhaListaSalvar() {
+  try {
+    localStorage.setItem(AXION_MINHA_LISTA_KEY, JSON.stringify(axionMinhaLista));
+  } catch (erro) {
+    console.warn("Não foi possível salvar Minha Lista:", erro);
+    const summary = $("est-minha-lista-summary");
+    if (summary) summary.textContent = "Não foi possível salvar no navegador. Verifique o armazenamento disponível.";
+  }
+}
+
+function axionMinhaListaChave(item) {
+  return [String(item.ean || ""), String(item.loja || ""), estNorm(item.ref), estNorm(item.cor), estNorm(item.tamanho)].join("|");
+}
+
+function axionMinhaListaAtualizarContagem() {
+  const totalItens = axionMinhaLista.length;
+  const totalUnidades = axionMinhaLista.reduce((soma, item) => soma + Math.max(1, Number(item.quantidadeDesejada) || 1), 0);
+  const badge = $("est-minha-lista-count");
+  const resumo = $("est-minha-lista-summary");
+  if (badge) badge.textContent = String(totalItens);
+  if (resumo) resumo.textContent = `${totalItens.toLocaleString("pt-BR")} item(ns) · ${totalUnidades.toLocaleString("pt-BR")} unidade(s) desejada(s)`;
+}
+
+function axionMinhaListaAdicionar(item) {
+  const chave = axionMinhaListaChave(item);
+  const existente = axionMinhaLista.find(x => axionMinhaListaChave(x) === chave);
+  let resultado = "adicionado";
+  if (existente) {
+    existente.quantidadeDesejada = Math.max(1, Number(existente.quantidadeDesejada) || 1) + 1;
+    resultado = "incrementado";
+  } else {
+    axionMinhaLista.push({
+      ...item,
+      ean: String(item.ean || ""),
+      loja: String(item.loja || ""),
+      posicoes: Array.isArray(item.posicoes) ? item.posicoes : [],
+      saldo: Number(item.saldo || 0),
+      quantidadeDesejada: 1
+    });
+  }
+  axionMinhaListaSalvar();
+  axionMinhaListaRenderizar();
+  return resultado;
+}
+
+function axionMinhaListaAlterar(chave, delta) {
+  const item = axionMinhaLista.find(x => axionMinhaListaChave(x) === chave);
+  if (!item) return;
+  item.quantidadeDesejada = Math.max(1, (Number(item.quantidadeDesejada) || 1) + delta);
+  axionMinhaListaSalvar();
+  axionMinhaListaRenderizar();
+}
+
+function axionMinhaListaRemover(chave) {
+  axionMinhaLista = axionMinhaLista.filter(x => axionMinhaListaChave(x) !== chave);
+  axionMinhaListaSalvar();
+  axionMinhaListaRenderizar();
+}
+
+function axionMinhaListaRenderizar() {
+  const container = $("est-minha-lista-items");
+  if (!container) return;
+  container.replaceChildren();
+  axionMinhaListaAtualizarContagem();
+  if (!axionMinhaLista.length) {
+    const vazio = document.createElement("div");
+    vazio.className = "est-minha-lista-empty";
+    vazio.textContent = "Sua lista está vazia. Pesquise um produto no Estoque e toque em + Adicionar na grade para começar.";
+    container.appendChild(vazio);
+    return;
+  }
+  axionMinhaLista.forEach(item => {
+    const chave = axionMinhaListaChave(item);
+    const card = document.createElement("article");
+    card.className = "est-minha-lista-card";
+    const titulo = document.createElement("div");
+    titulo.className = "est-minha-lista-card-title";
+    titulo.textContent = item.descricao || `Referência ${item.ref || "—"}`;
+    const meta = document.createElement("div");
+    meta.className = "est-minha-lista-card-meta";
+    meta.textContent = `REF ${item.ref || "—"} · ${item.cor || "—"} · Tam. ${item.tamanho || "—"} · EAN ${item.ean || "—"} · Loja ${item.loja || "—"}`;
+    const posicoes = document.createElement("div");
+    posicoes.className = "est-minha-lista-card-meta";
+    posicoes.textContent = `Posições: ${(item.posicoes || []).join(", ") || "Sem posição cadastrada"}`;
+    const saldo = document.createElement("div");
+    saldo.className = "est-minha-lista-card-stock";
+    saldo.textContent = `Saldo cadastrado: ${Number(item.saldo || 0).toLocaleString("pt-BR")} un.`;
+    const controls = document.createElement("div");
+    controls.className = "est-minha-lista-card-controls";
+    const qty = document.createElement("div");
+    qty.className = "est-minha-lista-qty";
+    const menos = document.createElement("button");
+    menos.type = "button"; menos.textContent = "−"; menos.setAttribute("aria-label", "Diminuir quantidade desejada");
+    menos.addEventListener("click", () => axionMinhaListaAlterar(chave, -1));
+    const valor = document.createElement("strong");
+    valor.textContent = String(Math.max(1, Number(item.quantidadeDesejada) || 1));
+    const mais = document.createElement("button");
+    mais.type = "button"; mais.textContent = "+"; mais.setAttribute("aria-label", "Aumentar quantidade desejada");
+    mais.addEventListener("click", () => axionMinhaListaAlterar(chave, 1));
+    qty.append(menos, valor, mais);
+    const remover = document.createElement("button");
+    remover.type = "button"; remover.className = "est-minha-lista-remove"; remover.textContent = "Remover";
+    remover.addEventListener("click", () => axionMinhaListaRemover(chave));
+    controls.append(qty, remover);
+    card.append(titulo, meta, posicoes, saldo, controls);
+    container.appendChild(card);
+  });
+}
+
+function axionMinhaListaAlternar(modo) {
+  const consulta = $("est-view-consulta");
+  const lista = $("est-view-lista");
+  const tabConsulta = $("est-tab-consulta");
+  const tabLista = $("est-tab-minha-lista");
+  const mostrarLista = modo === "lista";
+  if (consulta) consulta.classList.toggle("hidden", mostrarLista);
+  if (lista) lista.classList.toggle("hidden", !mostrarLista);
+  if (tabConsulta) { tabConsulta.classList.toggle("active", !mostrarLista); tabConsulta.setAttribute("aria-selected", String(!mostrarLista)); }
+  if (tabLista) { tabLista.classList.toggle("active", mostrarLista); tabLista.setAttribute("aria-selected", String(mostrarLista)); }
+  if (mostrarLista) axionMinhaListaRenderizar();
+}
+
+$("est-tab-consulta")?.addEventListener("click", () => axionMinhaListaAlternar("consulta"));
+$("est-tab-minha-lista")?.addEventListener("click", () => axionMinhaListaAlternar("lista"));
+$("est-minha-lista-limpar")?.addEventListener("click", () => {
+  if (!axionMinhaLista.length) return;
+  if (!confirm("Limpar todos os itens da Minha Lista?")) return;
+  axionMinhaLista = [];
+  axionMinhaListaSalvar();
+  axionMinhaListaRenderizar();
+});
+axionMinhaListaRenderizar();
 
 // Consulta compartilhada pelo Abastecimento e pela tela Consultar estoque.
 async function consultarCatalogoPorCodigo(codigoInformado, destinoId = 'resultadoCatalogo', loja = '') {
