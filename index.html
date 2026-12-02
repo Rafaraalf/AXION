@@ -2441,6 +2441,7 @@ button:disabled{filter:saturate(.55);box-shadow:none;transform:none!important}
   }
 }
 
+
 </style>
 <style id="axion-historico-protecao">#hist-limpar-tudo,#hist-limpar-dia{display:none!important}</style>
 <style>
@@ -4365,6 +4366,33 @@ input::placeholder,textarea::placeholder{color:#a9c1d9!important;opacity:1!impor
 }
 </style>
 
+<style id="axion-mobile-stock-consultation-ref">
+/* AXION mobile | Estoque dedicado somente à consulta (desktop preservado) */
+@media(max-width:760px){
+  #page-estoque .est-resumo-base,
+  #page-estoque .est-base-info-panel,
+  #page-estoque .est-refresh-row,
+  #page-estoque .est-actions-row,
+  #page-estoque .est-count-row,
+  #page-estoque .est-table-wrap{display:none!important}
+  #page-estoque > .heading{margin-bottom:14px}
+  #page-estoque > .heading p{display:none!important}
+  #page-estoque .est-header-row{display:block!important;margin-bottom:14px}
+  #page-estoque .est-header-row h2{font-size:18px;margin:0}
+  #page-estoque > .panel:has(.est-catalogo-search){padding:14px;margin:0!important}
+  #page-estoque .est-catalogo-search{margin:0;padding:14px;border-radius:14px}
+  #page-estoque .est-catalogo-copy strong{font-size:14px;line-height:1.4}
+  #page-estoque .est-catalogo-copy span{font-size:12px;line-height:1.55}
+  #page-estoque .est-catalogo-controls{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+  #page-estoque #est-catalogo-codigo,
+  #page-estoque #est-catalogo-loja{grid-column:1/-1;width:100%;min-width:0}
+  #page-estoque .est-catalogo-controls .est-camera-btn{display:inline-flex!important}
+  #page-estoque .est-catalogo-controls button{width:100%;min-width:0;min-height:48px}
+  #page-estoque #est-catalogo-limpar{grid-column:1/-1}
+  #page-estoque .est-catalogo-result{margin-top:12px;padding:12px}
+}
+
+</style>
 </head>
 <body>
 <div aria-label="Carregando dados" aria-live="polite" id="axion-loading" role="status">
@@ -4658,13 +4686,13 @@ input::placeholder,textarea::placeholder{color:#a9c1d9!important;opacity:1!impor
 <!-- ESTOQUE V1.6 -->
 <section class="page" id="page-estoque">
 <div class="heading"><h1>Estoque</h1><p>Consulta das posições físicas armazenadas no banco D1. O layout do mapa continua salvo separadamente no R2.</p></div>
-<div class="stats" style="margin-bottom:20px">
+<div class="stats est-resumo-base" style="margin-bottom:20px">
 <div class="stat"><div class="label">Linhas cadastradas</div><div class="value blue" id="est-linhas">—</div></div>
 <div class="stat"><div class="label">Produtos</div><div class="value" id="est-produtos">—</div></div>
 <div class="stat"><div class="label">EANs</div><div class="value green" id="est-eans">—</div></div>
 <div class="stat"><div class="label">Posições</div><div class="value orange" id="est-posicoes">—</div></div>
 </div>
-<div class="panel" style="margin-bottom:20px">
+<div class="panel est-base-info-panel" style="margin-bottom:20px">
 <h2>Base de estoque</h2>
 <p class="status-line">Fonte: D1 · Tabela posicoes_estoque. Atualização inicial feita a partir da aba DADOSPOSIÇÕES do arquivo de implantação. Os backups de estoque no R2 foram desativados; o R2 permanece ativo para o layout do mapa.</p>
 <p class="status-line" id="est-atualizacao">Consultando base D1...</p>
@@ -4674,11 +4702,11 @@ input::placeholder,textarea::placeholder{color:#a9c1d9!important;opacity:1!impor
 <div class="est-header-row"><h2>Consultar estoque</h2><div class="toolbar est-refresh-row"><button class="secondary" id="est-recarregar" type="button"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M20 7v5h-5M4 17v-5h5M5.5 9A7 7 0 0 1 18 7l2 5M4 12l2 5a7 7 0 0 0 12.5-2"></path></svg><span>Atualizar consulta</span></button></div></div>
 <div aria-label="Busca de produto no catálogo DADOS USE" class="est-catalogo-search">
 <div class="est-catalogo-copy">
-<strong>Buscar por EAN ou código interno</strong>
-<span>Leia o EAN ou informe o código interno para localizar o produto e consultar suas posições.</span>
+<strong>Buscar por EAN, código interno ou REF</strong>
+<span>Leia ou digite o EAN, código interno ou a referência para consultar as posições e a grade do produto.</span>
 </div>
 <div class="est-catalogo-controls">
-<input aria-label="EAN ou código interno" autocomplete="off" id="est-catalogo-codigo" inputmode="numeric" placeholder="Leia ou digite o EAN / código interno" spellcheck="false" type="search"/>
+<input aria-label="EAN, código interno ou REF" autocomplete="off" id="est-catalogo-codigo" inputmode="text" placeholder="Leia ou digite o EAN / código interno / REF" spellcheck="false" type="search"/>
 <select aria-label="Filtrar por loja física" id="est-catalogo-loja">
 <option value="">Todas as lojas</option>
 <option value="66">Loja 66</option>
@@ -5868,7 +5896,9 @@ function renderizarResultadoCatalogo(dados, destinoId = 'resultadoCatalogo') {
   titulo.textContent = produto.descricao || primeiraLocalizacao.descricao || 'Produto identificado';
 
   const codigo = document.createElement('span');
-  codigo.textContent = `Código interno: ${produto.codigo || primeiraLocalizacao.codigoEncontrado || '—'}`;
+  codigo.textContent = dados.consultaPorRef
+    ? `Busca por referência: ${referenciaCadastrada || dados.referencia || '—'}`
+    : `Código interno: ${produto.codigo || primeiraLocalizacao.codigoEncontrado || '—'}`;
 
   identificacao.append(titulo, codigo);
 
@@ -5886,9 +5916,9 @@ function renderizarResultadoCatalogo(dados, destinoId = 'resultadoCatalogo') {
   const dadosRapidos = document.createElement('div');
   dadosRapidos.className = 'est-grade-meta';
   [
-    ['EAN pesquisado', dados.codigoBipado || '—'],
-    ['Cor do item', primeiraLocalizacao.cor || produto.cor || '—'],
-    ['Tamanho do item', primeiraLocalizacao.tamanho || produto.tamanho || '—'],
+    [dados.consultaPorRef ? 'REF pesquisada' : 'EAN pesquisado', dados.codigoBipado || dados.referencia || '—'],
+    ['Cor do item', dados.consultaPorRef ? 'Todas as cores' : (primeiraLocalizacao.cor || produto.cor || '—')],
+    ['Tamanho do item', dados.consultaPorRef ? 'Todos os tamanhos' : (primeiraLocalizacao.tamanho || produto.tamanho || '—')],
     ['Posições da referência', Number(dados.totalLocalizacoes ?? locais.length).toLocaleString('pt-BR')]
   ].forEach(([rotulo, valor]) => {
     const item = document.createElement('div');
@@ -5906,7 +5936,12 @@ function renderizarResultadoCatalogo(dados, destinoId = 'resultadoCatalogo') {
   const statusItem = document.createElement('div');
   statusItem.className = 'est-item-status';
   const saldoItem = Number(dados.saldoItem || 0);
-  if (dados.itemEncontrado && dados.itemComSaldo) {
+  if (dados.consultaPorRef) {
+    statusItem.textContent = locais.length
+      ? `✓ REFERÊNCIA CONSULTADA · ${locais.length.toLocaleString('pt-BR')} registro(s) de posição encontrados`
+      : `⚠ REFERÊNCIA ${referencia || ''} sem posições físicas cadastradas`;
+    statusItem.style.cssText = 'margin-top:10px;padding:10px 12px;border-radius:10px;background:#123b2e;border:1px solid #286b50;color:#baf5d8;font-weight:700;font-size:13px;';
+  } else if (dados.itemEncontrado && dados.itemComSaldo) {
     statusItem.textContent = `✓ ITEM PESQUISADO EM ESTOQUE · saldo ${saldoItem.toLocaleString('pt-BR')} un. · ${Number(dados.totalPosicoesItem || 0).toLocaleString('pt-BR')} posição(ões)`;
     statusItem.style.cssText = 'margin-top:10px;padding:10px 12px;border-radius:10px;background:#123b2e;border:1px solid #286b50;color:#baf5d8;font-weight:700;font-size:13px;';
   } else if (dados.itemEncontrado) {
@@ -6075,15 +6110,66 @@ async function consultarCatalogoPorCodigo(codigoInformado, destinoId = 'resultad
 }
 
 let estCatalogoOcupado = false;
+async function consultarCatalogoPorReferencia(referencia, destinoId = 'est-catalogo-resultado', loja = '') {
+  const box = $(destinoId);
+  const ref = String(referencia || '').trim();
+  if (!ref || ref.length > 80 || /[\u0000-\u001f]/.test(ref)) {
+    box.className = 'feedback error est-catalogo-result';
+    box.textContent = 'Digite uma referência válida.';
+    return false;
+  }
+  box.className = 'feedback est-catalogo-result';
+  box.textContent = `Consultando a referência ${ref} no estoque D1...`;
+  try {
+    const params = new URLSearchParams({ codigo: ref, modo: 'ref' });
+    if (loja) params.set('loja', loja);
+    const dados = await requisicaoAPI(`/api/catalogo/buscar?${params.toString()}`);
+    renderizarResultadoCatalogo(dados, destinoId);
+    return true;
+  } catch (erro) {
+    box.className = 'feedback error est-catalogo-result';
+    box.textContent = erro.message || 'Não foi possível localizar a referência.';
+    return false;
+  }
+}
+
+function atualizarPlaceholderBuscaEstoque(){
+  const campo = $('est-catalogo-codigo');
+  if (!campo) return;
+  const mobile = window.matchMedia('(max-width: 760px)').matches;
+  campo.placeholder = mobile
+    ? 'Leia ou digite o EAN / código interno / REF'
+    : 'Leia ou digite o EAN / código interno';
+  campo.setAttribute('aria-label', mobile ? 'EAN, código interno ou REF' : 'EAN ou código interno');
+  campo.inputMode = mobile ? 'text' : 'numeric';
+  const titulo = document.querySelector('#page-estoque .est-catalogo-copy strong');
+  const descricao = document.querySelector('#page-estoque .est-catalogo-copy span');
+  if (titulo) titulo.textContent = mobile
+    ? 'Buscar por EAN, código interno ou REF'
+    : 'Buscar por EAN ou código interno';
+  if (descricao) descricao.textContent = mobile
+    ? 'Leia ou digite o EAN, código interno ou a referência para consultar as posições e a grade do produto.'
+    : 'Leia o EAN ou informe o código interno para localizar o produto e consultar suas posições.';
+}
+atualizarPlaceholderBuscaEstoque();
+window.addEventListener('resize', atualizarPlaceholderBuscaEstoque);
+
 async function consultarCatalogoEstoque() {
   if (estCatalogoOcupado) return;
   const codigo = $('est-catalogo-codigo').value.trim();
   const loja = $('est-catalogo-loja').value;
   const botao = $('est-catalogo-buscar');
   const box = $('est-catalogo-resultado');
-  if (!/^\d{1,80}$/.test(codigo)) {
+  const mobile = window.matchMedia('(max-width: 760px)').matches;
+  if (!codigo) {
     box.className = 'feedback error est-catalogo-result';
-    box.textContent = 'Digite ou bipe um EAN ou código interno numérico válido.';
+    box.textContent = 'Leia ou digite um EAN, código interno ou REF.';
+    $('est-catalogo-codigo').focus();
+    return;
+  }
+  if (!/^\d{1,80}$/.test(codigo) && !mobile) {
+    box.className = 'feedback error est-catalogo-result';
+    box.textContent = 'No desktop, informe um EAN ou código interno numérico.';
     $('est-catalogo-codigo').focus();
     return;
   }
@@ -6091,7 +6177,11 @@ async function consultarCatalogoEstoque() {
   botao.disabled = true;
   botao.querySelector('span').textContent = 'Pesquisando...';
   try {
-    await consultarCatalogoPorCodigo(codigo, 'est-catalogo-resultado', loja);
+    if (/^\d{1,80}$/.test(codigo)) {
+      await consultarCatalogoPorCodigo(codigo, 'est-catalogo-resultado', loja);
+    } else {
+      await consultarCatalogoPorReferencia(codigo, 'est-catalogo-resultado', loja);
+    }
   } finally {
     estCatalogoOcupado = false;
     botao.disabled = false;
