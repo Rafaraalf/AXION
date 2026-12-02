@@ -6241,31 +6241,28 @@ async function axionMinhaListaCarregarDoD1() {
   if (axionMinhaListaCarregando || !tokenSessao) return;
   axionMinhaListaCarregando = true;
   try {
-    const resposta = await requisicaoAPIInterna("/api/minha-lista", { method: "GET" });
-    const usuarioKey = AXION_MINHA_LISTA_MIGRADA_PREFIX + axionMinhaListaUsuarioCache();
-    let migrada = false;
-    try { migrada = localStorage.getItem(usuarioKey) === "1"; } catch {}
+    let resposta = await requisicaoAPIInterna("/api/minha-lista", { method: "GET" });
+    const itensServidor = Array.isArray(resposta.itens) ? resposta.itens.filter(item => item && item.loja) : [];
 
-    // Migra uma única vez a lista antiga do navegador para o D1, sem ressuscitar
-    // itens locais depois que o usuário usar Limpar lista no servidor.
-    if (!migrada && (!Array.isArray(resposta.itens) || resposta.itens.length === 0) && axionMinhaLista.length) {
+    // Migração de legado baseada em estado do D1, não em uma flag local do navegador.
+    // Isso permite que a lista antiga do desktop seja enviada mesmo que flags de versões
+    // anteriores tenham ficado gravadas. A tabela de estado impede ressuscitar após limpar.
+    if (resposta.inicializada !== true && itensServidor.length === 0 && axionMinhaLista.length > 0) {
       await requisicaoAPIInterna("/api/minha-lista", {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ itens: axionMinhaLista })
       });
-      try { localStorage.setItem(usuarioKey, "1"); } catch {}
-      return;
+      resposta = await requisicaoAPIInterna("/api/minha-lista", { method: "GET" });
     }
 
     axionMinhaLista = Array.isArray(resposta.itens) ? resposta.itens.filter(item => item && item.loja) : [];
     axionMinhaListaSalvarLocal();
-    try { localStorage.setItem(usuarioKey, "1"); } catch {}
     axionMinhaListaRenderizar();
   } catch (erro) {
     console.warn("Não foi possível carregar Minha Lista do D1:", erro);
     const summary = $("est-minha-lista-summary");
-    if (summary) summary.title = "Falha ao carregar a lista compartilhada. Verifique a conexão.";
+    if (summary) summary.title = "Falha ao carregar a lista compartilhada. Verifique a conexão e tente novamente.";
   } finally {
     axionMinhaListaCarregando = false;
   }
