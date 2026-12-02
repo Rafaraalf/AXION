@@ -5621,6 +5621,10 @@ function mostrarPainel(usuario) {
   $("loginView").classList.add("hidden");
   $("appView").classList.remove("hidden");
   axionAtivarPagina("dashboard");
+  // Minha Lista é sincronizada com o D1 para compartilhar desktop e celular.
+  if (typeof axionMinhaListaCarregarDoD1 === "function") {
+    void axionMinhaListaCarregarDoD1();
+  }
 }
 
 function mostrarLogin() {
@@ -6189,24 +6193,81 @@ function renderizarResultadoCatalogo(dados, destinoId = 'resultadoCatalogo') {
 }
 
 // =====================================================
-// MINHA LISTA | lista pessoal de reposição, sem movimentar estoque
+// MINHA LISTA | compartilhada entre dispositivos pelo D1
 // =====================================================
 const AXION_MINHA_LISTA_KEY = "AXION_MINHA_LISTA_V1";
+const AXION_MINHA_LISTA_MIGRADA_PREFIX = "AXION_MINHA_LISTA_MIGRADA_D1_V1_";
 let axionMinhaLista = [];
+let axionMinhaListaSyncFila = Promise.resolve();
+let axionMinhaListaCarregando = false;
 try {
   const salva = JSON.parse(localStorage.getItem(AXION_MINHA_LISTA_KEY) || "[]");
   if (Array.isArray(salva)) axionMinhaLista = salva.filter(item => item && item.loja);
 } catch (erro) {
-  console.warn("Não foi possível recuperar Minha Lista:", erro);
+  console.warn("Não foi possível recuperar o cache local da Minha Lista:", erro);
 }
 
-function axionMinhaListaSalvar() {
+function axionMinhaListaUsuarioCache() {
+  return String($("usuarioLogado")?.textContent || "usuario").trim().toLocaleLowerCase("pt-BR").replace(/[^a-z0-9_-]/g, "_");
+}
+
+function axionMinhaListaSalvarLocal() {
   try {
     localStorage.setItem(AXION_MINHA_LISTA_KEY, JSON.stringify(axionMinhaLista));
   } catch (erro) {
-    console.warn("Não foi possível salvar Minha Lista:", erro);
+    console.warn("Não foi possível salvar o cache local da Minha Lista:", erro);
+  }
+}
+
+function axionMinhaListaSalvar() {
+  axionMinhaListaSalvarLocal();
+  const snapshot = JSON.stringify(axionMinhaLista);
+  axionMinhaListaSyncFila = axionMinhaListaSyncFila
+    .catch(() => {})
+    .then(() => requisicaoAPIInterna("/api/minha-lista", {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ itens: JSON.parse(snapshot) })
+    }))
+    .catch(erro => {
+      console.warn("Falha ao sincronizar Minha Lista com D1:", erro);
+      const summary = $("est-minha-lista-summary");
+      if (summary) summary.title = "Não foi possível sincronizar com o D1. Confira a conexão e tente novamente.";
+    });
+  return axionMinhaListaSyncFila;
+}
+
+async function axionMinhaListaCarregarDoD1() {
+  if (axionMinhaListaCarregando || !tokenSessao) return;
+  axionMinhaListaCarregando = true;
+  try {
+    const resposta = await requisicaoAPIInterna("/api/minha-lista", { method: "GET" });
+    const usuarioKey = AXION_MINHA_LISTA_MIGRADA_PREFIX + axionMinhaListaUsuarioCache();
+    let migrada = false;
+    try { migrada = localStorage.getItem(usuarioKey) === "1"; } catch {}
+
+    // Migra uma única vez a lista antiga do navegador para o D1, sem ressuscitar
+    // itens locais depois que o usuário usar Limpar lista no servidor.
+    if (!migrada && (!Array.isArray(resposta.itens) || resposta.itens.length === 0) && axionMinhaLista.length) {
+      await requisicaoAPIInterna("/api/minha-lista", {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ itens: axionMinhaLista })
+      });
+      try { localStorage.setItem(usuarioKey, "1"); } catch {}
+      return;
+    }
+
+    axionMinhaLista = Array.isArray(resposta.itens) ? resposta.itens.filter(item => item && item.loja) : [];
+    axionMinhaListaSalvarLocal();
+    try { localStorage.setItem(usuarioKey, "1"); } catch {}
+    axionMinhaListaRenderizar();
+  } catch (erro) {
+    console.warn("Não foi possível carregar Minha Lista do D1:", erro);
     const summary = $("est-minha-lista-summary");
-    if (summary) summary.textContent = "Não foi possível salvar no navegador. Verifique o armazenamento disponível.";
+    if (summary) summary.title = "Falha ao carregar a lista compartilhada. Verifique a conexão.";
+  } finally {
+    axionMinhaListaCarregando = false;
   }
 }
 
@@ -6240,7 +6301,7 @@ function axionMinhaListaAdicionar(item) {
       quantidadeDesejada: 1
     });
   }
-  axionMinhaListaSalvar();
+  void axionMinhaListaSalvar();
   axionMinhaListaRenderizar();
   return resultado;
 }
@@ -6249,13 +6310,13 @@ function axionMinhaListaAlterar(chave, delta) {
   const item = axionMinhaLista.find(x => axionMinhaListaChave(x) === chave);
   if (!item) return;
   item.quantidadeDesejada = Math.max(1, (Number(item.quantidadeDesejada) || 1) + delta);
-  axionMinhaListaSalvar();
+  void axionMinhaListaSalvar();
   axionMinhaListaRenderizar();
 }
 
 function axionMinhaListaRemover(chave) {
   axionMinhaLista = axionMinhaLista.filter(x => axionMinhaListaChave(x) !== chave);
-  axionMinhaListaSalvar();
+  void axionMinhaListaSalvar();
   axionMinhaListaRenderizar();
 }
 
@@ -6324,12 +6385,21 @@ function axionMinhaListaAlternar(modo) {
 
 $("est-tab-consulta")?.addEventListener("click", () => axionMinhaListaAlternar("consulta"));
 $("est-tab-minha-lista")?.addEventListener("click", () => axionMinhaListaAlternar("lista"));
-$("est-minha-lista-limpar")?.addEventListener("click", () => {
+$("est-minha-lista-limpar")?.addEventListener("click", async () => {
   if (!axionMinhaLista.length) return;
-  if (!confirm("Limpar todos os itens da Minha Lista?")) return;
-  axionMinhaLista = [];
-  axionMinhaListaSalvar();
-  axionMinhaListaRenderizar();
+  if (!confirm("Limpar todos os itens da Minha Lista em todos os dispositivos?")) return;
+  const botao = $("est-minha-lista-limpar");
+  if (botao) { botao.disabled = true; botao.textContent = "Limpando..."; }
+  try {
+    await requisicaoAPIInterna("/api/minha-lista/limpar", { method: "POST" });
+    axionMinhaLista = [];
+    axionMinhaListaSalvarLocal();
+    axionMinhaListaRenderizar();
+  } catch (erro) {
+    alert("Não foi possível limpar a lista compartilhada no D1: " + (erro.message || "erro de conexão"));
+  } finally {
+    if (botao) { botao.disabled = false; botao.textContent = "Limpar lista"; }
+  }
 });
 axionMinhaListaRenderizar();
 
