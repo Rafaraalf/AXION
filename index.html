@@ -4392,6 +4392,15 @@ input::placeholder,textarea::placeholder{color:#a9c1d9!important;opacity:1!impor
   #page-estoque .est-catalogo-result{margin-top:12px;padding:12px}
 }
 
+
+/* AXION mobile | somente consulta no Estoque; Minha Lista fica exclusiva do desktop */
+@media(max-width:760px){
+  #page-estoque .est-minha-lista-tabs{display:none!important}
+  #page-estoque #est-view-lista{display:none!important}
+  #page-estoque #est-view-consulta,
+  #page-estoque #est-view-consulta.hidden{display:block!important}
+}
+
 </style>
 
 <style id="axion-minha-lista-v1">
