@@ -4692,7 +4692,7 @@ input::placeholder,textarea::placeholder{color:#a9c1d9!important;opacity:1!impor
 <div class="panel">
 <h2>Lista de abastecimento</h2>
 <div class="toolbar">
-<input id="buscaPendentes" placeholder="Buscar por produto, EAN, referência, posição ou loja…" type="search"/>
+<input id="buscaPendentes" placeholder="Buscar produto, EAN, referência, posição ou loja física (coluna Posições / locais)…" type="search"/>
 <button id="atualizarPendentes" type="button">
               ↻ Atualizar lista
             </button>
@@ -6518,6 +6518,17 @@ function posicoesDoItem(item) {
   ].map(x => String(x ?? "").trim()).filter(Boolean))];
 }
 
+// Texto pesquisável da coluna "Posições / locais". A loja do relatório
+// (item.loja) fica fora desta lista; entram somente as lojas físicas
+// associadas às localizações cadastradas para o produto.
+function locaisBuscaDoItem(item) {
+  return localizacoesDoItem(item).flatMap(local => {
+    const loja = String(local?.loja ?? "").trim();
+    const posicao = String(local?.posicao ?? "").trim();
+    return [loja, loja ? `Loja ${loja}` : "", posicao];
+  }).concat(posicoesDoItem(item)).filter(Boolean);
+}
+
 
 // =====================================================
 // SELEÇÃO MÚLTIPLA E ABASTECIMENTO EM LOTE
@@ -6563,8 +6574,8 @@ function selecionarPendentesVisiveis(marcar) {
   const busca = $("buscaPendentes").value.trim().toLowerCase();
   const visiveis = pendentesCache.filter(item => {
     const campos = [
-      item.loja, item.marca, item.descricao, item.ref,
-      item.cor, item.tamanho, ...eansDoItem(item), ...posicoesDoItem(item)
+      item.marca, item.descricao, item.ref,
+      item.cor, item.tamanho, ...eansDoItem(item), ...locaisBuscaDoItem(item)
     ];
     return campos.some(valor => String(valor ?? "").toLowerCase().includes(busca));
   });
@@ -6706,14 +6717,13 @@ function renderizarPendentes() {
 
   const filtrados = pendentesCache.filter(item => {
     const campos = [
-      item.loja,
       item.marca,
       item.descricao,
       item.ref,
       item.cor,
       item.tamanho,
       ...eansDoItem(item),
-      ...posicoesDoItem(item)
+      ...locaisBuscaDoItem(item)
     ];
 
     return campos.some(valor =>
