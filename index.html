@@ -2442,6 +2442,14 @@ button:disabled{filter:saturate(.55);box-shadow:none;transform:none!important}
 }
 
 
+
+.abast-local-item{flex-wrap:wrap}
+.abast-local-tools{display:flex;gap:6px;flex-basis:100%;margin-top:4px}
+.abast-local-tools button{border:1px solid var(--border);border-radius:7px;padding:5px 8px;background:#16324a;color:var(--accent);font-size:11px;font-weight:700}
+.abast-local-tools .abast-zerar{border-color:#71343b;background:#351d27;color:#fecaca}
+.ax-base-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:14px 0}
+.ax-base-actions button{padding:11px 14px}
+
 </style>
 <style id="axion-historico-protecao">#hist-limpar-tudo,#hist-limpar-dia{display:none!important}</style>
 <style>
@@ -4806,8 +4814,15 @@ input::placeholder,textarea::placeholder{color:#a9c1d9!important;opacity:1!impor
 <section class="page" id="page-importar-posicoes">
 <div class="heading"><h1>Atualizar posições</h1><p>Substitui integralmente a base física das lojas 66, 67 e 68. O catálogo USE e os dados operacionais permanecem intactos.</p></div>
 <div class="panel ax-import-panel">
+<h2>Base física atual</h2>
+<p class="status-line">A base abaixo é a fonte das posições e dos saldos consultados pelo AXION. Remover a base faz um backup antes de limpar os registros físicos; catálogo USE e dados de abastecimento não são apagados.</p>
+<div class="ax-base-actions">
+<button class="btn-se" id="ax-posicoes-limpar-base" type="button">Remover base atual</button>
+<span class="status-line" id="ax-posicoes-base-status" style="margin:0">A base atual permanece ativa até uma ação administrativa.</span>
+</div>
+<div aria-live="polite" class="feedback hidden" id="ax-posicoes-base-feedback" role="status"></div>
 <h2>Importar planilha atualizada</h2>
-<p class="status-line">Selecione o arquivo XLSX com a aba DADOSPOSIÇÕES. A importação valida as 11 colunas antes de alterar a base.</p>
+<p class="status-line">Selecione o arquivo XLSX com a aba DADOSPOSIÇÕES. A importação valida as 11 colunas antes de alterar a base. A substituição integral já remove os registros anteriores ao instalar a nova base.</p>
 <label class="ax-import-drop" for="ax-posicoes-arquivo"><strong>⇧ Selecionar arquivo XLSX</strong><span id="ax-posicoes-nome">Nenhum arquivo selecionado</span></label>
 <input accept=".xlsx,.xls" hidden="" id="ax-posicoes-arquivo" type="file"/>
 <div class="ax-import-preview hidden" id="ax-posicoes-preview"></div>
@@ -5485,6 +5500,36 @@ function axPosMostrarConclusao(resultado,d){
   [['66',d.contagem['66']],['67',d.contagem['67']],['68',d.contagem['68']]].forEach(([loja,qtd])=>{const card=document.createElement('div');card.className='ax-import-metric';const strong=document.createElement('strong');strong.textContent=Number(qtd).toLocaleString('pt-BR');const span=document.createElement('span');span.textContent=`Registros da loja ${loja}`;card.append(strong,span);metrics.append(card);});
   box.after(metrics);metrics.id='ax-posicoes-resumo-final';
 }
+
+$("ax-posicoes-limpar-base")?.addEventListener("click", async () => {
+  const botao = $("ax-posicoes-limpar-base");
+  if (!confirm("ATENÇÃO: remover todos os registros da base física atual das lojas 66, 67 e 68?\\n\\nO AXION fará backup antes da limpeza. Catálogo USE, histórico e movimentos de abastecimento serão preservados. A consulta de posições ficará vazia até importar uma nova planilha.")) return;
+  botao.disabled = true;
+  const msg = $("ax-posicoes-base-feedback");
+  msg.className = "feedback";
+  msg.textContent = "Salvando backup e removendo a base física...";
+  try {
+    const resultado = await requisicaoAPI("/api/posicoes/base/limpar", {
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({})
+    });
+    msg.className = "feedback success";
+    msg.textContent = resultado.removidos
+      ? `${Number(resultado.removidos).toLocaleString("pt-BR")} registros removidos. Backup preservado em posicoes_estoque_backup_atualizacao.`
+      : "A base já estava vazia. Nenhum registro foi removido.";
+    $("ax-posicoes-base-status").textContent = "Base física vazia. Importe uma nova planilha para reativar as consultas.";
+    estoqueCarregado = false;
+    await carregarEstoque();
+    await carregarPendentes();
+  } catch (erro) {
+    msg.className = "feedback error";
+    msg.textContent = "Não foi possível remover a base: " + erro.message;
+  } finally {
+    botao.disabled = false;
+  }
+});
+
 $("ax-posicoes-arquivo")?.addEventListener('change',e=>{
   axPosicoesArquivo=e.target.files?.[0]||null; axPosicoesValidadas=null; $("ax-posicoes-conclusao").className="hidden"; $("ax-posicoes-conclusao").replaceChildren(); $("ax-posicoes-resumo-final")?.remove(); $("ax-posicoes-progresso").classList.add("hidden"); $("ax-posicoes-progresso-label").classList.add("hidden");
   $("ax-posicoes-nome").textContent=axPosicoesArquivo?.name||"Nenhum arquivo selecionado";
@@ -6709,6 +6754,68 @@ function totalUnidadesLote(itens) {
 // LISTA DE ABASTECIMENTO
 // =====================================================
 
+
+async function axionSalvarAjustePosicao(item, local, quantidade, operacao) {
+  const payload = {
+    id:Number(local.id),
+    loja:String(local.loja || ""),
+    posicao:String(local.posicao || ""),
+    ref:String(local.ref || item.ref || ""),
+    marca:String(local.marca || item.marca || ""),
+    cor:String(local.cor || item.cor || ""),
+    tamanho:String(local.tamanho || item.tamanho || ""),
+    ean:String(local.ean || ""),
+    quantidade:Number(quantidade),
+    operacao
+  };
+  if (!Number.isSafeInteger(payload.id) || payload.id < 1) {
+    throw new Error("Identificador da posição não disponível. Atualize a lista.");
+  }
+  const resultado = await requisicaoAPI("/api/posicoes/ajustar", {
+    method:"POST",
+    headers:{"Content-Type":"application/json"},
+    body:JSON.stringify(payload)
+  });
+  mostrarFeedback(
+    `${operacao === "ZERAR" ? "Saldo zerado" : "Saldo atualizado"}: Loja ${resultado.loja}, posição ${resultado.posicao}, REF ${resultado.ref}. ${resultado.saldoAnterior} → ${resultado.saldoNovo}.`,
+    "success"
+  );
+  await carregarPendentes();
+  estoqueCarregado = false;
+  await carregarEstoque();
+}
+
+async function axionEditarSaldoPosicao(item, local) {
+  const atual = Number(local.saldo ?? local.quantidade ?? 0);
+  const entrada = prompt(
+    `Novo saldo para ${item.marca || local.marca || ""} ${item.ref || local.ref || ""}\\nLoja ${local.loja} · Posição ${local.posicao}\\nSaldo atual: ${atual}\\n\\nInforme a nova quantidade inteira:`,
+    String(atual)
+  );
+  if (entrada === null) return;
+  const texto = String(entrada).trim().replace(",", ".");
+  if (!/^\\d+$/.test(texto) || !Number.isSafeInteger(Number(texto)) || Number(texto) > 1000000) {
+    mostrarFeedback("Quantidade inválida. Informe um número inteiro entre 0 e 1.000.000.", "error");
+    return;
+  }
+  try {
+    await axionSalvarAjustePosicao(item, local, Number(texto), "ALTERAR");
+  } catch (erro) {
+    mostrarFeedback("Não foi possível alterar o saldo: " + erro.message, "error");
+  }
+}
+
+async function axionZerarSaldoPosicao(item, local) {
+  const atual = Number(local.saldo ?? local.quantidade ?? 0);
+  if (!confirm(
+    `Zerar somente esta posição?\\n\\nProduto: ${item.marca || local.marca || ""} · REF ${item.ref || local.ref || ""}\\nLoja: ${local.loja}\\nPosição: ${local.posicao}\\nSaldo atual: ${atual}\\nNovo saldo: 0\\n\\nAs outras posições do produto não serão alteradas.`
+  )) return;
+  try {
+    await axionSalvarAjustePosicao(item, local, 0, "ZERAR");
+  } catch (erro) {
+    mostrarFeedback("Não foi possível zerar o saldo: " + erro.message, "error");
+  }
+}
+
 function renderizarPendentes() {
   const corpo = $("listaPendentes");
 
@@ -6820,6 +6927,22 @@ function renderizarPendentes() {
         // de posições), não a loja do relatório USE que identifica a venda.
         registro.append(nome, lojaFisica, qtd);
         registro.title = `Loja física ${local.loja || "não informada"} · ${local.posicao || "Sem posição"} · ${Number(local.saldo) || 0} unidades`;
+
+        const ferramentas = document.createElement("div");
+        ferramentas.className = "abast-local-tools";
+        const editar = document.createElement("button");
+        editar.type = "button";
+        editar.textContent = "Alterar saldo";
+        editar.disabled = enviandoMovimento || !Number.isSafeInteger(Number(local.id)) || Number(local.id) < 1;
+        editar.addEventListener("click", () => axionEditarSaldoPosicao(item, local));
+        const zerar = document.createElement("button");
+        zerar.type = "button";
+        zerar.className = "abast-zerar";
+        zerar.textContent = "Zerar";
+        zerar.disabled = enviandoMovimento || !Number.isSafeInteger(Number(local.id)) || Number(local.id) < 1;
+        zerar.addEventListener("click", () => axionZerarSaldoPosicao(item, local));
+        ferramentas.append(editar, zerar);
+        registro.appendChild(ferramentas);
         listaLocais.appendChild(registro);
       });
 
