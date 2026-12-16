@@ -5503,28 +5503,62 @@ function axPosMostrarConclusao(resultado,d){
 
 $("ax-posicoes-limpar-base")?.addEventListener("click", async () => {
   const botao = $("ax-posicoes-limpar-base");
-  if (!confirm("ATENÇÃO: remover todos os registros da base física atual das lojas 66, 67 e 68?\\n\\nO AXION fará backup antes da limpeza. Catálogo USE, histórico e movimentos de abastecimento serão preservados. A consulta de posições ficará vazia até importar uma nova planilha.")) return;
+  if (!confirm("ANTES DE REMOVER: o AXION vai exportar toda a base física para um arquivo Excel (.xlsx), com as lojas 66, 67 e 68. Depois do download, você poderá confirmar ou cancelar a limpeza.\n\nDeseja gerar o Excel agora?")) return;
   botao.disabled = true;
   const msg = $("ax-posicoes-base-feedback");
   msg.className = "feedback";
-  msg.textContent = "Salvando backup e removendo a base física...";
+  msg.textContent = "Gerando Excel com a base física atual...";
   try {
+    if (!window.XLSX) throw new Error("Biblioteca Excel não carregou. Atualize a página e tente novamente.");
+    const exportacao = await requisicaoAPI("/api/posicoes/base/exportar", {method:"GET"});
+    const itens = Array.isArray(exportacao.itens) ? exportacao.itens : [];
+    if (!itens.length) throw new Error("A base física já está vazia. Não há registros para exportar ou remover.");
+
+    const cabecalho = ["POSIÇÃO","EAN","QUANTIDADE","ATUALIZADO_EM","REF","DESCRIÇÃO","MARCA","COR","TAMANHO","EAN","LOJA"];
+    const linhas = itens.map(p => [
+      String(p.posicao ?? ""), String(p.ean_1 ?? ""), Number(p.quantidade ?? 0),
+      String(p.atualizado_em ?? ""), String(p.ref ?? ""), String(p.descricao ?? ""),
+      String(p.marca ?? ""), String(p.cor ?? ""), String(p.tamanho ?? ""),
+      String(p.ean_2 ?? ""), String(p.loja ?? "")
+    ]);
+    const wb = XLSX.utils.book_new();
+    const ws = XLSX.utils.aoa_to_sheet([cabecalho, ...linhas]);
+    ws['!cols'] = [16,20,14,22,18,38,20,18,14,20,10].map(wch => ({wch}));
+    // EANs permanecem como texto para preservar todos os dígitos e zeros iniciais.
+    for (let r = 2; r <= linhas.length + 1; r++) {
+      for (const c of ["B", "J"]) {
+        const cel = ws[`${c}${r}`];
+        if (cel) { cel.t = "s"; cel.v = String(cel.v ?? ""); }
+      }
+    }
+    XLSX.utils.book_append_sheet(wb, ws, "DADOSPOSIÇÕES");
+    const agora = new Date();
+    const data = `${agora.getFullYear()}${String(agora.getMonth()+1).padStart(2,"0")}${String(agora.getDate()).padStart(2,"0")}`;
+    XLSX.writeFile(wb, `AXION_BASE_POSICOES_${data}.xlsx`, {compression:true});
+
+    msg.className = "feedback success";
+    msg.textContent = `Excel gerado com ${itens.length.toLocaleString("pt-BR")} registros. Confira o arquivo baixado antes de continuar.`;
+    if (!confirm(`O arquivo Excel foi gerado com ${itens.length.toLocaleString("pt-BR")} registros.\n\nConfirma agora a remoção da base física? O backup de segurança também será feito no D1.`)) {
+      msg.textContent = "Exportação concluída. A base física continua intacta porque a remoção foi cancelada.";
+      return;
+    }
+
+    msg.className = "feedback";
+    msg.textContent = "Salvando backup de segurança e removendo a base física...";
     const resultado = await requisicaoAPI("/api/posicoes/base/limpar", {
-      method:"POST",
-      headers:{"Content-Type":"application/json"},
-      body:JSON.stringify({})
+      method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({})
     });
     msg.className = "feedback success";
     msg.textContent = resultado.removidos
-      ? `${Number(resultado.removidos).toLocaleString("pt-BR")} registros removidos. Backup preservado em posicoes_estoque_backup_atualizacao.`
+      ? `${Number(resultado.removidos).toLocaleString("pt-BR")} registros removidos. Excel baixado e backup de segurança preservado no D1.`
       : "A base já estava vazia. Nenhum registro foi removido.";
-    $("ax-posicoes-base-status").textContent = "Base física vazia. Importe uma nova planilha para reativar as consultas.";
+    $("ax-posicoes-base-status").textContent = "Base física vazia. Edite o Excel exportado e importe a nova planilha para reativar as consultas.";
     estoqueCarregado = false;
     await carregarEstoque();
     await carregarPendentes();
   } catch (erro) {
     msg.className = "feedback error";
-    msg.textContent = "Não foi possível remover a base: " + erro.message;
+    msg.textContent = "Não foi possível concluir a exportação/remoção: " + erro.message;
   } finally {
     botao.disabled = false;
   }
