@@ -4401,9 +4401,13 @@ input::placeholder,textarea::placeholder{color:#a9c1d9!important;opacity:1!impor
 }
 
 
-/* AXION mobile | Minha Lista tem acesso próprio na navegação inferior.
-   As abas internas ficam ocultas no mobile; desktop preserva as duas abas. */
+/* AXION responsivo | Desktop usa as abas dentro de Estoque.
+   Mobile mantém Minha Lista como atalho independente na navegação inferior. */
 .ax-nav-mobile-only{display:none!important}
+@media(min-width:761px){
+  #appView .nav button.ax-nav-mobile-only{display:none!important}
+  #page-estoque .est-minha-lista-tabs{display:grid!important}
+}
 @media(max-width:760px){
   #page-estoque .est-minha-lista-tabs{display:none!important}
   #appView .nav button.ax-nav-mobile-only{display:flex!important}
