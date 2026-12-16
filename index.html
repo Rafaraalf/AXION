@@ -4490,6 +4490,38 @@ input::placeholder,textarea::placeholder{color:#a9c1d9!important;opacity:1!impor
 }
 </style>
 
+
+<style id="axion-abast-local-tools-alignment-all-screens">
+/* Centraliza Alterar saldo e Zerar dentro de cada bloco de posição,
+   tanto no desktop quanto no mobile. */
+#page-abastecimento .abast-local-tools {
+  display:flex !important;
+  flex:0 0 100% !important;
+  flex-basis:100% !important;
+  width:100% !important;
+  justify-content:center !important;
+  align-items:center !important;
+  gap:8px !important;
+  margin:8px auto 2px !important;
+  padding:0 !important;
+  box-sizing:border-box !important;
+  float:none !important;
+}
+#page-abastecimento .abast-local-tools button {
+  flex:0 0 auto !important;
+  width:auto !important;
+  min-width:0 !important;
+  margin:0 !important;
+  text-align:center !important;
+}
+@media (max-width:760px) {
+  #page-abastecimento .abast-local-tools {
+    justify-content:center !important;
+    flex-wrap:nowrap !important;
+  }
+}
+</style>
+
 </head>
 <body>
 <div aria-label="Carregando dados" aria-live="polite" id="axion-loading" role="status">
