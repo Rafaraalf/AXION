@@ -4614,7 +4614,7 @@ input::placeholder,textarea::placeholder{color:#a9c1d9!important;opacity:1!impor
 <section class="page active" id="page-dashboard">
 <div class="heading">
 <h1>Visão geral</h1>
-<p>Acompanhe o estoque e as operações de abastecimento.</p>
+
 </div>
 <div class="stats">
 <div class="stat">
@@ -4750,10 +4750,7 @@ input::placeholder,textarea::placeholder{color:#a9c1d9!important;opacity:1!impor
 <section class="page" id="page-abastecimento">
 <div class="heading">
 <h1>Abastecimento</h1>
-<p>
-            Localize os produtos e registre o abastecimento
-            diretamente no AXION.
-          </p>
+
 </div>
 <div class="panel" id="painel-controle-periodo" style="display:none;margin-bottom:16px">
   <div class="hist-cabecalho"><div><h2>Consulta temporária por período</h2><p class="status-line">Selecione uma consulta realizada hoje pelo NEXO. Os registros e confirmações serão apagados ao fim do dia e nunca serão enviados ao Google Sheets.</p></div><button class="secondary" id="periodo-atualizar-lista" type="button">↻ Atualizar consultas</button></div>
@@ -4818,7 +4815,7 @@ input::placeholder,textarea::placeholder{color:#a9c1d9!important;opacity:1!impor
 </section>
 <!-- ESTOQUE V1.6 -->
 <section class="page" id="page-estoque">
-<div class="heading"><h1>Estoque</h1><p>Consulta das posições físicas armazenadas no banco D1. O layout do mapa continua salvo separadamente no R2.</p></div>
+<div class="heading"><h1>Estoque</h1></div>
 <div class="est-minha-lista-tabs" role="tablist" aria-label="Área de estoque">
 <button class="est-view-tab active" id="est-tab-consulta" type="button" role="tab" aria-selected="true" aria-controls="est-view-consulta">Consultar</button>
 <button class="est-view-tab" id="est-tab-minha-lista" type="button" role="tab" aria-selected="false" aria-controls="est-view-lista">Minha Lista <span class="est-minha-lista-count" id="est-minha-lista-count">0</span></button>
@@ -4832,7 +4829,7 @@ input::placeholder,textarea::placeholder{color:#a9c1d9!important;opacity:1!impor
 </div>
 <div class="panel est-base-info-panel" style="margin-bottom:20px">
 <h2>Base de estoque</h2>
-<p class="status-line">Fonte: D1 · Tabela posicoes_estoque. Atualização inicial feita a partir da aba DADOSPOSIÇÕES do arquivo de implantação. Os backups de estoque no R2 foram desativados; o R2 permanece ativo para o layout do mapa.</p>
+
 <p class="status-line" id="est-atualizacao">Consultando base D1...</p>
 <div class="feedback hidden" id="est-mensagem" role="status"></div>
 </div>
@@ -4841,7 +4838,7 @@ input::placeholder,textarea::placeholder{color:#a9c1d9!important;opacity:1!impor
 <div aria-label="Busca de produto no catálogo DADOS USE" class="est-catalogo-search">
 <div class="est-catalogo-copy">
 <strong>Buscar por EAN, código interno ou REF</strong>
-<span>Leia ou digite o EAN, código interno ou a referência para consultar as posições e a grade do produto.</span>
+
 </div>
 <div class="est-catalogo-controls">
 <input aria-label="EAN, código interno ou REF" autocomplete="off" id="est-catalogo-codigo" inputmode="text" placeholder="Leia ou digite o EAN / código interno / REF" spellcheck="false" type="search"/>
@@ -4866,7 +4863,7 @@ input::placeholder,textarea::placeholder{color:#a9c1d9!important;opacity:1!impor
 </div><!-- /est-view-consulta -->
 <section class="panel est-minha-lista-panel hidden" id="est-view-lista" role="tabpanel" aria-labelledby="est-tab-minha-lista">
   <div class="est-minha-lista-head">
-    <div><h2>Minha Lista</h2><p class="status-line">Itens selecionados na consulta de estoque. Esta lista é pessoal e não movimenta nem altera o saldo do D1.</p></div>
+    <div><h2>Minha Lista</h2></div>
     <button class="secondary" id="est-minha-lista-limpar" type="button">Limpar lista</button>
   </div>
   <div class="est-minha-lista-summary" id="est-minha-lista-summary">0 itens · 0 unidades desejadas</div>
@@ -4876,32 +4873,30 @@ input::placeholder,textarea::placeholder{color:#a9c1d9!important;opacity:1!impor
 <!-- HISTÓRICO -->
 <!-- IMPORTAÇÃO INTEGRAL DE POSIÇÕES -->
 <section class="page" id="page-importar-posicoes">
-<div class="heading"><h1>Atualizar posições</h1><p>Substitui integralmente a base física das lojas 66, 67 e 68. O catálogo USE e os dados operacionais permanecem intactos.</p></div>
+<div class="heading"><h1>Atualizar posições</h1></div>
 <div class="panel ax-import-panel">
 <h2>Base física atual</h2>
-<p class="status-line">A base abaixo é a fonte das posições e dos saldos consultados pelo AXION. Remover a base faz um backup antes de limpar os registros físicos; catálogo USE e dados de abastecimento não são apagados.</p>
+<p class="status-line">A base atual alimenta as consultas de posições e saldos.</p>
 <div class="ax-base-actions">
 <button class="btn-se" id="ax-posicoes-limpar-base" type="button">Remover base atual</button>
 <span class="status-line" id="ax-posicoes-base-status" style="margin:0">A base atual permanece ativa até uma ação administrativa.</span>
 </div>
 <div aria-live="polite" class="feedback hidden" id="ax-posicoes-base-feedback" role="status"></div>
 <h2>Importar planilha atualizada</h2>
-<p class="status-line">Selecione o arquivo XLSX com a aba DADOSPOSIÇÕES. A importação valida as 11 colunas antes de alterar a base. A substituição integral já remove os registros anteriores ao instalar a nova base.</p>
+<p class="status-line">Selecione a planilha XLSX com a aba DADOSPOSIÇÕES para validar e importar.</p>
 <label class="ax-import-drop" for="ax-posicoes-arquivo"><strong>⇧ Selecionar arquivo XLSX</strong><span id="ax-posicoes-nome">Nenhum arquivo selecionado</span></label>
 <input accept=".xlsx,.xls" hidden="" id="ax-posicoes-arquivo" type="file"/>
 <div class="ax-import-preview hidden" id="ax-posicoes-preview"></div>
 <div aria-live="polite" class="feedback hidden" id="ax-posicoes-feedback" role="status"></div>
 <div class="ax-import-progress hidden" id="ax-posicoes-progresso"><div id="ax-posicoes-barra"></div></div><div class="ax-import-progress-label hidden" id="ax-posicoes-progresso-label"><span id="ax-posicoes-etapa">Aguardando envio</span><strong id="ax-posicoes-percentual">0%</strong></div><div class="hidden" id="ax-posicoes-conclusao"></div>
 <div class="toolbar"><button class="primary" disabled="" id="ax-posicoes-validar" type="button">Validar planilha</button><button class="primary" disabled="" id="ax-posicoes-confirmar" type="button">Confirmar substituição integral</button></div>
-<p class="status-line">A base anterior será copiada para backup antes da troca. Se a validação ou o envio falhar, a base atual continuará ativa. O catálogo USE não será alterado.</p>
+<p class="status-line">A base anterior terá backup. Se a importação falhar, ela continuará ativa e o catálogo USE não será alterado.</p>
 </div>
 </section>
 <section class="page" id="page-historico">
 <div class="heading">
 <h1>Histórico de abastecimentos</h1>
-<p>
-            Consulte o arquivo histórico e acompanhe as movimentações do dia atual.
-          </p>
+
 </div>
 
 
@@ -4923,7 +4918,7 @@ input::placeholder,textarea::placeholder{color:#a9c1d9!important;opacity:1!impor
 <div class="hist-cabecalho">
 <div>
 <h2>Arquivo de abastecimentos por data</h2>
-<p class="status-line">Dias encerrados ficam arquivados no Google Sheets. Somente o dia atual permite editar ou excluir movimentações.</p>
+<p class="status-line">Dias encerrados ficam arquivados. Apenas o dia atual permite edição.</p>
 </div>
 <button class="hist-btn-perigo" disabled="" id="hist-limpar-tudo" style="display:none" type="button">Histórico arquivado automaticamente</button>
 </div>
@@ -4985,11 +4980,11 @@ input::placeholder,textarea::placeholder{color:#a9c1d9!important;opacity:1!impor
 <section class="page" id="page-configuracoes">
 <div class="heading">
 <h1>Configurações</h1>
-<p>Informações do sistema.</p>
+
 </div>
 <div class="panel" style="margin-bottom:20px">
 <h2>Lojas autorizadas a descontar estoque</h2>
-<p class="status-line">Somente as lojas marcadas poderão registrar abastecimentos que geram desconto. A validação também acontece no Worker, então não depende apenas desta tela.</p>
+<p class="status-line">Selecione quais lojas podem gerar desconto no estoque.</p>
 <div id="cfg-desconto-lojas" style="display:grid;gap:12px;margin:18px 0">
 <label style="display:flex;align-items:center;gap:10px"><input checked="" type="checkbox" value="66"/> Loja 66</label>
 <label style="display:flex;align-items:center;gap:10px"><input type="checkbox" value="67"/> Loja 67</label>
