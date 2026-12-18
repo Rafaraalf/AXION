@@ -6668,6 +6668,45 @@ function locaisBuscaDoItem(item) {
   }).concat(posicoesDoItem(item)).filter(Boolean);
 }
 
+// Filtro especial da reposição: identifica produtos sem posição física.
+// A verificação considera todas as posições/localizações recebidas do D1.
+function axionItemSemPosicao(item) {
+  return posicoesDoItem(item).length === 0;
+}
+
+function axionNormalizarBusca(texto) {
+  return String(texto || "")
+    .trim()
+    .toLocaleLowerCase("pt-BR")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "");
+}
+
+function axionFiltrarPendentes(busca) {
+  const termo = axionNormalizarBusca(busca);
+
+  // SEM POSIÇÃO é um comando de filtro, não uma pesquisa textual.
+  if (termo === "sem posicao") {
+    return pendentesCache.filter(axionItemSemPosicao);
+  }
+
+  return pendentesCache.filter(item => {
+    const campos = [
+      item.marca,
+      item.descricao,
+      item.ref,
+      item.cor,
+      item.tamanho,
+      ...eansDoItem(item),
+      ...locaisBuscaDoItem(item)
+    ];
+
+    return campos.some(valor =>
+      String(valor ?? "").toLocaleLowerCase("pt-BR").includes(termo)
+    );
+  });
+}
+
 
 // =====================================================
 // SELEÇÃO MÚLTIPLA E ABASTECIMENTO EM LOTE
@@ -6710,14 +6749,8 @@ function atualizarControlesSelecaoPendentes(filtrados = null) {
 }
 
 function selecionarPendentesVisiveis(marcar) {
-  const busca = $("buscaPendentes").value.trim().toLowerCase();
-  const visiveis = pendentesCache.filter(item => {
-    const campos = [
-      item.marca, item.descricao, item.ref,
-      item.cor, item.tamanho, ...eansDoItem(item), ...locaisBuscaDoItem(item)
-    ];
-    return campos.some(valor => String(valor ?? "").toLowerCase().includes(busca));
-  });
+  const busca = $("buscaPendentes").value.trim();
+  const visiveis = axionFiltrarPendentes(busca);
 
   for (const item of visiveis) {
     const chave = chavePendente(item);
@@ -6912,25 +6945,9 @@ async function axionZerarSaldoPosicao(item, local) {
 
 function renderizarPendentes() {
   const corpo = $("listaPendentes");
+  const busca = $("buscaPendentes").value.trim();
 
-  const busca = $("buscaPendentes")
-    .value.trim().toLowerCase();
-
-  const filtrados = pendentesCache.filter(item => {
-    const campos = [
-      item.marca,
-      item.descricao,
-      item.ref,
-      item.cor,
-      item.tamanho,
-      ...eansDoItem(item),
-      ...locaisBuscaDoItem(item)
-    ];
-
-    return campos.some(valor =>
-      String(valor ?? "").toLowerCase().includes(busca)
-    );
-  }).slice().sort((a, b) => {
+  const filtrados = axionFiltrarPendentes(busca).slice().sort((a, b) => {
     const A = axionPrioridadePosicaoItem(a);
     const B = axionPrioridadePosicaoItem(b);
     return A.localizado - B.localizado ||
@@ -8129,6 +8146,12 @@ $("buscaPendentes").addEventListener(
 
 $("buscaPendentes").addEventListener("keydown", event => {
   if (event.key === "Enter") {
+    const termo = axionNormalizarBusca($("buscaPendentes").value);
+    if (termo === "sem posicao") {
+      event.preventDefault();
+      renderizarPendentes();
+      return;
+    }
     event.preventDefault();
     consultarCatalogoPorCodigo();
   }
