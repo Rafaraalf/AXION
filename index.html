@@ -6931,7 +6931,7 @@ async function axionSalvarAjustePosicao(item, local, quantidade, operacao) {
 async function axionEditarSaldoPosicao(item, local) {
   const atual = Number(local.saldo ?? local.quantidade ?? 0);
   const entrada = prompt(
-    `Novo saldo para ${item.marca || local.marca || ""} ${item.ref || local.ref || ""}\\nLoja ${local.loja} · Posição ${local.posicao}\\nSaldo atual: ${atual}\\n\\nInforme a nova quantidade inteira:`,
+    `Novo saldo para ${item.marca || local.marca || ""} ${item.ref || local.ref || ""}\nLoja ${local.loja} · Posição ${local.posicao}\nSaldo atual: ${atual}\n\nInforme a nova quantidade inteira:`,
     String(atual)
   );
   if (entrada === null) return;
@@ -6950,7 +6950,7 @@ async function axionEditarSaldoPosicao(item, local) {
 async function axionZerarSaldoPosicao(item, local) {
   const atual = Number(local.saldo ?? local.quantidade ?? 0);
   if (!confirm(
-    `Zerar somente esta posição?\\n\\nProduto: ${item.marca || local.marca || ""} · REF ${item.ref || local.ref || ""}\\nLoja: ${local.loja}\\nPosição: ${local.posicao}\\nSaldo atual: ${atual}\\nNovo saldo: 0\\n\\nAs outras posições do produto não serão alteradas.`
+    `Zerar somente esta posição?\n\nProduto: ${item.marca || local.marca || ""} · REF ${item.ref || local.ref || ""}\nLoja: ${local.loja}\nPosição: ${local.posicao}\nSaldo atual: ${atual}\nNovo saldo: 0\n\nAs outras posições do produto não serão alteradas.`
   )) return;
   try {
     await axionSalvarAjustePosicao(item, local, 0, "ZERAR");
