@@ -2325,7 +2325,7 @@ button:disabled{filter:saturate(.55);box-shadow:none;transform:none!important}
 }
 
 
-/* AXION | Modal de confirmação com seleção exata da posição física */
+/* AXION | Modal simplificado de confirmação de abastecimento */
 .modal-card{
   width:min(100%,1040px);
   max-width:1040px;
@@ -2342,7 +2342,7 @@ button:disabled{filter:saturate(.55);box-shadow:none;transform:none!important}
 .ax-modal-mark{display:grid;place-items:center;width:42px;height:42px;border-radius:13px;background:#123c56;color:#48cafa;font-size:22px}
 .ax-modal-close{width:38px;height:38px;border:1px solid #34536d;border-radius:10px;background:#14283d;color:#bdeaff;font-size:22px}
 .ax-modal-body{padding:22px 26px 26px}
-.modal-product{padding:15px 17px;margin:0 0 22px!important;border:1px solid #34536d;border-radius:14px;background:#101f31;color:#c0d0df;font-size:14px;line-height:1.7}
+.modal-product{padding:13px 16px;margin:0 0 16px!important;border:1px solid #34536d;border-radius:12px;background:#101f31;color:#c0d0df;font-size:13px;line-height:1.55;white-space:pre-line}
 .ax-origem-heading{display:flex;align-items:flex-start;gap:12px;margin:0 0 13px}
 .ax-origem-heading .ax-origem-icon{font-size:23px;color:#7ddcff}
 .ax-origem-heading strong{display:block;font-size:17px;color:#f3f8ff}
@@ -2363,6 +2363,7 @@ button:disabled{filter:saturate(.55);box-shadow:none;transform:none!important}
 .ax-origem-saldo{flex:0 0 auto;padding:6px 9px;border-radius:8px;background:#14532d;color:#bbf7d0;font-weight:800;font-size:12px}
 .ax-origem-saldo.zero{background:#54252b;color:#fecaca}
 .ax-origem-aviso{padding:12px 14px;margin:12px 0 18px;border:1px solid #345b78;border-radius:11px;background:#122b40;color:#bfeaff;font-size:12px;line-height:1.55}
+.ax-auto-baixa{display:flex;align-items:center;gap:9px;margin:0 0 14px;padding:10px 12px;border:1px solid #28516b;border-radius:10px;background:#10283b;color:#bfeaff;font-size:12px;line-height:1.4}.ax-auto-baixa strong{color:#e7f7ff;font-weight:750}.ax-auto-baixa .ax-auto-icon{color:#5ed2ff;font-size:16px;flex:0 0 auto}.ax-auto-baixa #origemEstoqueLista,.ax-auto-baixa #origemEstoqueAviso{display:none}.ax-auto-baixa.escolha-manual{display:block}.ax-auto-baixa.escolha-manual #origemEstoqueLista,.ax-auto-baixa.escolha-manual #origemEstoqueAviso{display:grid}
 .ax-qtd-area{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:16px 0;border-top:1px solid #2b435b}
 .ax-qtd-area label{font-weight:750}
 .ax-qtd-control{display:flex;align-items:center;overflow:hidden;border:1px solid #3a5b76;border-radius:12px;background:#0b1727}
@@ -5034,18 +5035,11 @@ input::placeholder,textarea::placeholder{color:#a9c1d9!important;opacity:1!impor
 </div>
 <div class="ax-modal-body">
 <div class="modal-product" id="modalProduto"></div>
-<section id="origemEstoqueWrap">
-<div class="ax-origem-heading">
-<span aria-hidden="true" class="ax-origem-icon">⌖</span>
-<div>
-<strong>Posição física de origem</strong>
-<small id="lojaOrigemDetalhe">Você pode selecionar posições de qualquer loja. A configuração define somente quais lojas podem ter o saldo descontado.</small>
-</div>
-</div>
+<section aria-live="polite" class="ax-auto-baixa hidden" id="origemEstoqueWrap">
+<span aria-hidden="true" class="ax-auto-icon">↘</span>
+<strong id="lojaOrigemDetalhe">Baixa automática no estoque da loja correspondente.</strong>
 <div aria-live="polite" class="ax-origem-lista" id="origemEstoqueLista"></div>
-<div class="ax-origem-aviso" id="origemEstoqueAviso">
-          Todas as lojas podem ser selecionadas como origem física. Somente lojas autorizadas terão baixa de quantidade.
-        </div>
+<div class="ax-origem-aviso" id="origemEstoqueAviso"></div>
 </section>
 <form id="formAbastecimento">
 <div class="ax-qtd-area">
@@ -7505,12 +7499,14 @@ function abrirConfirmacao(item, tipo) {
     ? "Confirmar abastecimento"
     : "Confirmar sem estoque";
   $("modalProduto").textContent =
-    `${item.descricao || item.marca || "Produto"} · REF ${item.ref} · ${item.cor} · ${item.tamanho} · ` +
-    `Loja USE ${item.loja} · Pendente: ${quantidade}`;
+    `${item.descricao || item.marca || "Produto"} · REF ${item.ref}\n` +
+    `${item.cor || "Cor não informada"} · ${item.tamanho || "Tamanho não informado"} · Loja ${item.loja} · Pendente ${quantidade}`;
 
   $("origemEstoqueWrap").classList.toggle("hidden", tipo !== "OK");
-  if (tipo === "OK") renderizarPreviaPosicoes(item);
-  else $("origemEstoqueLista").replaceChildren();
+  $("origemEstoqueWrap").classList.remove("escolha-manual");
+  $("lojaOrigemDetalhe").textContent = `Baixa automática nas posições da Loja ${item.loja}.`;
+  $("origemEstoqueLista").replaceChildren();
+  $("origemEstoqueAviso").textContent = "";
 
   $("quantidadeAbastecimento").value = quantidade;
   $("quantidadeAbastecimento").max = quantidade;
@@ -7627,6 +7623,8 @@ async function confirmarMovimento(evento) {
         ? dadosErro.opcoesPosicao.find(opcao => chavePosicao(opcao.loja, opcao.posicao) === atual.posicaoOrigemChave)
         : null;
       atual.posicaoOrigemId = opcaoPreSelecionada ? Number(opcaoPreSelecionada.id) : null;
+      $("origemEstoqueWrap").classList.add("escolha-manual");
+      $("lojaOrigemDetalhe").textContent = "Selecione uma posição de origem:";
       renderizarOpcoesPosicao(dadosErro.opcoesPosicao, atual.posicaoOrigemId);
       if (opcaoPreSelecionada) {
         $("modalErro").textContent = `Posição Loja ${opcaoPreSelecionada.loja} · ${opcaoPreSelecionada.posicao} selecionada. Confirme novamente para registrar. A autorização de desconto continua sendo verificada pelo servidor.`;
