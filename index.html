@@ -6775,11 +6775,6 @@ function selecionarPendentesVisiveis(marcar) {
 
 async function registrarPendentesEmLote(tipo) {
   if (enviandoMovimento || movimentoAtual) return;
-  if (tipo === "OK") {
-    mostrarFeedback("Para registrar OK, abra cada produto individualmente e escolha a loja de origem em DADOS/POSIÇÕES. O registro em lote continua disponível para S/E.", "error");
-    return;
-  }
-
   const selecionados = itensSelecionadosPendentes();
   if (!selecionados.length) {
     mostrarFeedback("Selecione pelo menos um produto.", "error");
@@ -7386,6 +7381,7 @@ function renderizarPreviaPosicoes(item) {
   lista.replaceChildren();
 
   const locais = localizacoesDoItem(item)
+    .filter(local => String(local.loja || "").trim() === String(item.loja || "").trim())
     .map(local => ({
       id: Number(local.id),
       loja: String(local.loja || "").trim(),
@@ -7408,7 +7404,8 @@ function renderizarPreviaPosicoes(item) {
       card.dataset.posicaoChave = chavePosicao(local.loja, local.posicao);
       card.dataset.posicaoId = Number.isSafeInteger(local.id) && local.id > 0 ? String(local.id) : "";
       card.setAttribute("aria-pressed", "false");
-      card.setAttribute("aria-label", `Selecionar loja ${local.loja}, posição ${local.posicao}, saldo ${local.saldo}`);
+      card.disabled = true;
+      card.setAttribute("aria-label", `Loja ${local.loja}, posição ${local.posicao}, saldo ${local.saldo}. Baixa automática distribuída nesta loja.`);
 
       const radio = document.createElement("span");
       radio.className = "ax-origem-radio";
@@ -7418,33 +7415,18 @@ function renderizarPreviaPosicoes(item) {
       const nome = document.createElement("strong");
       nome.textContent = `Loja ${local.loja} · ${local.posicao}`;
       const detalhe = document.createElement("small");
-      detalhe.textContent = "Toque para selecionar esta posição";
+      detalhe.textContent = "Disponível para baixa automática";
       const saldo = document.createElement("span");
       saldo.className = "ax-origem-saldo" + (local.saldo <= 0 ? " zero" : "");
       saldo.textContent = formatarSaldoOrigem(local.saldo);
       info.append(nome, detalhe);
       card.append(radio, info, saldo);
-      card.addEventListener("click", () => {
-        if (enviandoMovimento || !movimentoAtual) return;
-        movimentoAtual.posicaoOrigemChave = card.dataset.posicaoChave;
-        movimentoAtual.posicaoOrigemId = card.dataset.posicaoId ? Number(card.dataset.posicaoId) : null;
-        lista.querySelectorAll(".ax-origem-previa").forEach(outro => {
-          const ativa = outro === card;
-          outro.classList.toggle("selecionada", ativa);
-          outro.setAttribute("aria-pressed", ativa ? "true" : "false");
-          const texto = outro.querySelector(".ax-origem-info small");
-          if (texto) texto.textContent = ativa ? "Posição selecionada · confirme para validar" : "Toque para selecionar esta posição";
-        });
-        $("modalErro").textContent = "";
-        $("confirmarAbastecimento").textContent = movimentoAtual.posicaoOrigemId
-          ? "Confirmar posição selecionada"
-          : "Validar posição selecionada";
-      });
+
       lista.appendChild(card);
     }
   }
 
-  aviso.textContent = "Selecione uma posição física tocando no cartão. Depois confirme para validar a posição no servidor. Qualquer loja pode ser escolhida; somente lojas autorizadas terão baixa de quantidade.";
+  aviso.textContent = `O desconto será distribuído automaticamente entre as posições da Loja ${item.loja}. As posições de outras lojas não serão utilizadas.`;
 }
 
 function renderizarOpcoesPosicao(opcoes, posicaoSelecionadaId = null) {
@@ -7532,7 +7514,7 @@ function abrirConfirmacao(item, tipo) {
 
   $("quantidadeAbastecimento").value = quantidade;
   $("quantidadeAbastecimento").max = quantidade;
-  $("confirmarAbastecimento").textContent = tipo === "OK" ? "Verificar posições e confirmar" : "Confirmar S/E";
+  $("confirmarAbastecimento").textContent = tipo === "OK" ? "Confirmar OK e baixar estoque" : "Confirmar S/E";
   $("modalErro").textContent = "";
   $("modalAbastecimento").classList.remove("hidden");
   $("quantidadeAbastecimento").focus();
@@ -7564,7 +7546,7 @@ function bloquearConfirmacao(bloquear) {
   $("confirmarAbastecimento").textContent = bloquear
     ? "Registrando..."
     : movimentoAtual?.tipo === "OK"
-      ? (movimentoAtual?.posicaoOrigemId ? "Confirmar posição selecionada" : (movimentoAtual?.posicaoOrigemChave ? "Validar posição selecionada" : "Selecione a posição de origem"))
+      ? "Confirmar OK e baixar estoque"
       : "Confirmar S/E";
 }
 
@@ -7581,25 +7563,6 @@ async function confirmarMovimento(evento) {
     return;
   }
 
-  if (atual.tipo === "OK") {
-    const possuiPosicoesNaPrevia = localizacoesDoItem(atual.item).some(local =>
-      String(local.loja || "").trim() && String(local.posicao || "").trim()
-    );
-    if (possuiPosicoesNaPrevia &&
-        (atual.posicaoOrigemId == null ||
-         !Number.isSafeInteger(Number(atual.posicaoOrigemId)) ||
-         Number(atual.posicaoOrigemId) < 1)) {
-      $("modalErro").textContent = "Toque em uma posição física para selecionar de qual estoque está retirando o item.";
-      return;
-    }
-    if (Array.isArray(atual.opcoesPosicao) && atual.opcoesPosicao.length > 0 &&
-        (atual.posicaoOrigemId == null ||
-         !Number.isSafeInteger(Number(atual.posicaoOrigemId)) ||
-         Number(atual.posicaoOrigemId) < 1)) {
-      $("modalErro").textContent = "Selecione uma posição física antes de confirmar.";
-      return;
-    }
-  }
 
   if (atual.quantidadeEnviada !== quantidade) {
     atual.id = crypto.randomUUID().replaceAll("-", "");
@@ -7610,11 +7573,7 @@ async function confirmarMovimento(evento) {
     id_movimento: atual.id,
     loja: String(atual.item.loja),
     loja_origem: "",
-    posicao_origem_id: atual.tipo === "OK" && atual.posicaoOrigemId != null &&
-      atual.posicaoOrigemId !== "" && Number.isSafeInteger(Number(atual.posicaoOrigemId)) &&
-      Number(atual.posicaoOrigemId) > 0
-      ? Number(atual.posicaoOrigemId)
-      : null,
+    posicao_origem_id: null,
     marca: String(atual.item.marca ?? ""),
     ref: String(atual.item.ref),
     cor: String(atual.item.cor ?? ""),
