@@ -22,6 +22,20 @@
 
 * { box-sizing:border-box; }
 
+/* iOS Safari: evita zoom automático ao focar campos pequenos.
+   Mantém o zoom manual por pinça disponível para acessibilidade. */
+@media (hover:none) and (pointer:coarse) {
+  input, select, textarea {
+    font-size:16px !important;
+  }
+  .login-card input {
+    font-size:29px !important;
+  }
+  button, a, input, select, textarea {
+    touch-action:manipulation;
+  }
+}
+
 body {
   margin:0;
   background:var(--bg);
@@ -6922,7 +6936,7 @@ async function axionEditarSaldoPosicao(item, local) {
   );
   if (entrada === null) return;
   const texto = String(entrada).trim().replace(",", ".");
-  if (!/^\\d+$/.test(texto) || !Number.isSafeInteger(Number(texto)) || Number(texto) > 1000000) {
+  if (!/^\d+$/.test(texto) || !Number.isSafeInteger(Number(texto)) || Number(texto) > 1000000) {
     mostrarFeedback("Quantidade inválida. Informe um número inteiro entre 0 e 1.000.000.", "error");
     return;
   }
