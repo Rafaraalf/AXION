@@ -4996,6 +4996,133 @@ input::placeholder,textarea::placeholder{color:#a9c1d9!important;opacity:1!impor
   }
 }
 </style>
+
+<style id="axion-mobile-v3-refinement">
+@media (max-width:760px) {
+  #page-abastecimento .table-wrap > .data-table tbody tr.abast-item-row {
+    gap:7px 9px !important;
+    padding:11px 12px !important;
+    border-radius:15px !important;
+    min-height:0 !important;
+    touch-action:pan-y !important;
+    -webkit-user-select:none !important;
+    user-select:none !important;
+    -webkit-user-drag:none !important;
+    transition:transform 190ms cubic-bezier(.22,.8,.25,1),
+               border-color 190ms ease,
+               background 190ms ease,
+               box-shadow 190ms ease !important;
+  }
+
+  #page-abastecimento .abast-mobile-meta {
+    display:block !important;
+    margin-top:4px !important;
+    line-height:1.2 !important;
+  }
+  #page-abastecimento .abast-mobile-meta-line {
+    display:flex !important;
+    flex-wrap:wrap !important;
+    align-items:center !important;
+    gap:3px 7px !important;
+    min-height:13px !important;
+  }
+  #page-abastecimento .abast-mobile-meta-line.subline {
+    display:none !important;
+    margin-top:5px !important;
+    padding-top:5px !important;
+    border-top:1px solid rgba(114,163,196,.18) !important;
+    color:#9db8cc !important;
+  }
+  #page-abastecimento .abast-mobile-meta-line .ax-meta-brand {
+    color:#bfeaff !important;
+    font-weight:850 !important;
+  }
+  #page-abastecimento .abast-mobile-meta-line:not(.subline) span {
+    font-size:9px !important;
+    letter-spacing:.015em !important;
+  }
+  #page-abastecimento .table-wrap > .data-table tbody tr.abast-item-row.is-expanded .abast-mobile-meta-line.subline {
+    display:flex !important;
+  }
+  #page-abastecimento .table-wrap > .data-table tbody tr.abast-item-row > td.abast-cell-ean,
+  #page-abastecimento .table-wrap > .data-table tbody tr.abast-item-row > td.abast-cell-posicoes,
+  #page-abastecimento .table-wrap > .data-table tbody tr.abast-item-row > td.abast-cell-acoes {
+    display:none !important;
+  }
+  #page-abastecimento .table-wrap > .data-table tbody tr.abast-item-row.is-expanded > td.abast-cell-ean {
+    display:block !important;
+  }
+  #page-abastecimento .table-wrap > .data-table tbody tr.abast-item-row.is-expanded > td.abast-cell-posicoes {
+    display:block !important;
+  }
+  #page-abastecimento .table-wrap > .data-table tbody tr.abast-item-row.is-expanded > td.abast-cell-acoes {
+    display:block !important;
+  }
+  #page-abastecimento .table-wrap > .data-table tbody tr.abast-item-row .abast-mobile-toggle {
+    width:31px !important;
+    min-width:31px !important;
+    height:31px !important;
+    min-height:31px !important;
+    border-radius:10px !important;
+    background:linear-gradient(145deg,#1b4968,#102b43) !important;
+    box-shadow:0 3px 10px rgba(0,0,0,.18),inset 0 1px 0 rgba(255,255,255,.08) !important;
+    transition:transform 180ms ease,background 180ms ease,border-color 180ms ease !important;
+  }
+  #page-abastecimento .table-wrap > .data-table tbody tr.abast-item-row.is-expanded .abast-mobile-toggle {
+    transform:rotate(180deg) !important;
+    background:linear-gradient(145deg,#245c7d,#15364f) !important;
+    border-color:rgba(56,189,248,.62) !important;
+  }
+  #page-abastecimento .table-wrap > .data-table tbody tr.abast-item-row > td.abast-cell-descricao {
+    padding-bottom:7px !important;
+  }
+  #page-abastecimento .table-wrap > .data-table tbody tr.abast-item-row > td.abast-cell-saldo,
+  #page-abastecimento .table-wrap > .data-table tbody tr.abast-item-row > td.abast-cell-pendente {
+    min-height:34px !important;
+    padding:5px 7px !important;
+    border-radius:9px !important;
+    font-size:13px !important;
+  }
+  #page-abastecimento .table-wrap > .data-table tbody tr.abast-item-row > td.abast-cell-saldo::before,
+  #page-abastecimento .table-wrap > .data-table tbody tr.abast-item-row > td.abast-cell-pendente::before {
+    margin-bottom:2px !important;
+    font-size:7px !important;
+  }
+  #page-abastecimento .table-wrap > .data-table tbody tr.abast-item-row > td.abast-cell-selecao {
+    min-height:34px !important;
+    gap:5px !important;
+  }
+  #page-abastecimento .table-wrap > .data-table tbody tr.abast-item-row .abast-check-item {
+    width:18px !important;
+    height:18px !important;
+  }
+  #page-abastecimento .table-wrap > .data-table tbody tr.abast-item-row.ax-swipe-ok::before,
+  #page-abastecimento .table-wrap > .data-table tbody tr.abast-item-row.ax-swipe-se::after {
+    opacity:1 !important;
+    top:50% !important;
+    padding:6px 8px !important;
+    border-radius:8px !important;
+    background:rgba(2,16,27,.82) !important;
+    backdrop-filter:blur(6px) !important;
+  }
+  #page-abastecimento .table-wrap > .data-table tbody tr.abast-item-row.ax-swipe-ok::before {
+    content:"✓ OK" !important;
+  }
+  #page-abastecimento .table-wrap > .data-table tbody tr.abast-item-row.ax-swipe-se::after {
+    content:"S/E" !important;
+  }
+  #page-abastecimento .table-wrap > .data-table tbody tr.abast-item-row.ax-swipe-active {
+    will-change:transform;
+  }
+}
+@media (prefers-reduced-motion:reduce) {
+  #page-abastecimento .table-wrap > .data-table tbody tr.abast-item-row,
+  #page-abastecimento .abast-mobile-toggle {
+    transition:none !important;
+  }
+}
+</style>
+
 </head>
 <body>
 <div aria-label="Carregando dados" aria-live="polite" id="axion-loading" role="status">
@@ -7592,71 +7719,112 @@ function axionMobileAnexarSwipe(linha, item) {
   linha.dataset.axionSwipeBound = "1";
   linha.__axionSwipeItem = item;
 
+  // Touch Events são mais previsíveis no Safari do iPhone para este gesto:
+  // o eixo vertical continua pertencendo à rolagem da página, enquanto o
+  // horizontal é capturado pelo cartão depois de poucos pixels.
   let gesto = null;
-  const limiteMinimo = 78;
+  const iniciarEmControle = alvo => !!alvo?.closest(
+    "button, input, select, textarea, a, label, .abast-local-tools"
+  );
 
-  linha.addEventListener("pointerdown", evento => {
-    if (!axionMobileListaAtiva() || evento.pointerType === "mouse" || enviandoMovimento || movimentoAtual) return;
-    if (evento.button !== undefined && evento.button !== 0) return;
-    if (evento.target.closest("button, input, select, textarea, a, label, .abast-local-tools")) return;
+  const localizarToque = (lista, identificador) => {
+    if (!lista) return null;
+    for (let i = 0; i < lista.length; i++) {
+      if (lista[i].identifier === identificador) return lista[i];
+    }
+    return null;
+  };
+
+  const voltarAoLugar = () => {
+    linha.style.transition = "transform 190ms cubic-bezier(.2,.8,.2,1), border-color 190ms ease, box-shadow 190ms ease";
+    linha.style.transform = "translate3d(0,0,0)";
+    linha.classList.remove("ax-swipe-ok", "ax-swipe-se");
+    window.setTimeout(() => axionMobileResetarSwipe(linha), 200);
+  };
+
+  linha.addEventListener("touchstart", evento => {
+    if (!axionMobileListaAtiva() || enviandoMovimento || movimentoAtual) return;
+    if (evento.touches.length !== 1 || iniciarEmControle(evento.target)) {
+      gesto = null;
+      return;
+    }
+
+    const toque = evento.touches[0];
     gesto = {
-      pointerId: evento.pointerId,
-      x: evento.clientX,
-      y: evento.clientY,
+      id: toque.identifier,
+      x: toque.clientX,
+      y: toque.clientY,
       dx: 0,
       dy: 0,
-      eixo: null
+      eixo: null,
+      iniciouEm: Date.now()
     };
   }, { passive: true });
 
-  linha.addEventListener("pointermove", evento => {
-    if (!gesto || evento.pointerId !== gesto.pointerId || !axionMobileListaAtiva()) return;
-    gesto.dx = evento.clientX - gesto.x;
-    gesto.dy = evento.clientY - gesto.y;
+  linha.addEventListener("touchmove", evento => {
+    if (!gesto || !axionMobileListaAtiva()) return;
+    if (evento.touches.length !== 1) {
+      gesto.eixo = "cancelado";
+      return;
+    }
+
+    const toque = localizarToque(evento.touches, gesto.id);
+    if (!toque) return;
+    gesto.dx = toque.clientX - gesto.x;
+    gesto.dy = toque.clientY - gesto.y;
+
+    const absX = Math.abs(gesto.dx);
+    const absY = Math.abs(gesto.dy);
 
     if (!gesto.eixo) {
-      if (Math.abs(gesto.dx) < 9 && Math.abs(gesto.dy) < 9) return;
-      if (Math.abs(gesto.dy) > Math.abs(gesto.dx) * 1.15) {
+      // Detecção rápida, mas com proteção contra a rolagem vertical.
+      if (absX < 6 && absY < 6) return;
+      if (absY > absX * 1.08) {
         gesto.eixo = "vertical";
         return;
       }
-      if (Math.abs(gesto.dx) > Math.abs(gesto.dy) * 1.2) {
+      if (absX > absY * 1.08) {
         gesto.eixo = "horizontal";
-        try { linha.setPointerCapture(evento.pointerId); } catch (_) {}
+        linha.classList.add("ax-swipe-active");
+      } else {
+        return;
       }
     }
 
     if (gesto.eixo !== "horizontal") return;
     if (evento.cancelable) evento.preventDefault();
 
-    const maximo = Math.min(132, Math.max(96, linha.clientWidth * 0.34));
+    const maximo = Math.min(118, Math.max(82, linha.clientWidth * 0.32));
     const deslocamento = Math.max(-maximo, Math.min(maximo, gesto.dx));
     linha.style.transition = "none";
-    linha.style.setProperty("--axion-swipe-x", `${deslocamento}px`);
     linha.style.transform = `translate3d(${deslocamento}px,0,0)`;
     linha.classList.toggle("ax-swipe-ok", deslocamento > 0);
     linha.classList.toggle("ax-swipe-se", deslocamento < 0);
+    linha.style.setProperty("--axion-swipe-progress", String(Math.min(1, Math.abs(deslocamento) / Math.max(44, linha.clientWidth * 0.14))));
   }, { passive: false });
 
-  const finalizar = evento => {
-    if (!gesto || evento.pointerId !== gesto.pointerId) return;
+  linha.addEventListener("touchend", evento => {
+    if (!gesto) return;
+    const toque = localizarToque(evento.changedTouches, gesto.id);
+    if (!toque && gesto.eixo !== "cancelado") return;
+
     const atual = gesto;
     gesto = null;
+    linha.classList.remove("ax-swipe-active");
 
-    const confirmouGesto = atual.eixo === "horizontal" && Math.abs(atual.dx) >= Math.max(limiteMinimo, linha.clientWidth * 0.21);
+    // 36–44 px na maioria dos celulares: gesto curto, sem exigir arrasto longo.
+    const limite = Math.max(36, Math.min(44, linha.clientWidth * 0.11));
+    const confirmouGesto = atual.eixo === "horizontal" && Math.abs(atual.dx) >= limite;
     if (!confirmouGesto) {
-      linha.style.transition = "transform 180ms cubic-bezier(.2,.8,.2,1), background-color 180ms ease, box-shadow 180ms ease";
-      linha.style.transform = "translate3d(0,0,0)";
-      linha.classList.remove("ax-swipe-ok", "ax-swipe-se");
-      window.setTimeout(() => axionMobileResetarSwipe(linha), 190);
+      voltarAoLugar();
       return;
     }
 
     const tipo = atual.dx > 0 ? "OK" : "S/E";
-    linha.style.transition = "transform 150ms ease-out";
+    linha.style.transition = "transform 130ms cubic-bezier(.2,.8,.2,1), box-shadow 130ms ease";
     linha.classList.remove("ax-swipe-ok", "ax-swipe-se");
     linha.classList.add(tipo === "OK" ? "ax-swipe-commit-ok" : "ax-swipe-commit-se");
-    linha.style.transform = `translate3d(${tipo === "OK" ? 18 : -18}px,0,0)`;
+    linha.style.transform = `translate3d(${tipo === "OK" ? 22 : -22}px,0,0)`;
 
     window.setTimeout(() => {
       axionMobileResetarSwipe(linha);
@@ -7665,22 +7833,15 @@ function axionMobileAnexarSwipe(linha, item) {
           !enviandoMovimento && !movimentoAtual) {
         abrirConfirmacao(item, tipo);
       }
-    }, 145);
-  };
+    }, 115);
+  }, { passive: true });
 
-  linha.addEventListener("pointerup", finalizar);
-  linha.addEventListener("pointercancel", evento => {
-    if (!gesto || evento.pointerId !== gesto.pointerId) return;
-    gesto = null;
-    linha.style.transition = "transform 180ms ease-out";
-    linha.style.transform = "translate3d(0,0,0)";
-    window.setTimeout(() => axionMobileResetarSwipe(linha), 190);
-  });
-  linha.addEventListener("lostpointercapture", () => {
+  linha.addEventListener("touchcancel", () => {
     if (!gesto) return;
     gesto = null;
-    axionMobileResetarSwipe(linha);
-  });
+    linha.classList.remove("ax-swipe-active");
+    voltarAoLugar();
+  }, { passive: true });
 }
 
 function renderizarPendentes() {
@@ -7766,18 +7927,21 @@ function renderizarPendentes() {
           parte.textContent = texto;
           metaPrimaria.appendChild(parte);
         };
+        // Recolhido: marca, referência e tamanho para identificar rapidamente.
         criarMeta(String(item.marca || ""), "ax-meta-brand");
         criarMeta(item.ref ? `REF ${item.ref}` : "");
-        criarMeta(item.loja ? `LOJA ${item.loja}` : "");
+        criarMeta(item.tamanho ? `TAM ${item.tamanho}` : "");
+
+        // Expandido: informações complementares que não precisam ocupar a lista.
+        if (item.loja) {
+          const parteLoja = document.createElement("span");
+          parteLoja.textContent = `LOJA ${item.loja}`;
+          metaSecundaria.appendChild(parteLoja);
+        }
         if (item.cor) {
           const parteCor = document.createElement("span");
           parteCor.textContent = `COR ${item.cor}`;
           metaSecundaria.appendChild(parteCor);
-        }
-        if (item.tamanho) {
-          const parteTamanho = document.createElement("span");
-          parteTamanho.textContent = `TAM ${item.tamanho}`;
-          metaSecundaria.appendChild(parteTamanho);
         }
         metaLinha.append(metaPrimaria, metaSecundaria);
         celula.appendChild(metaLinha);
@@ -7793,7 +7957,7 @@ function renderizarPendentes() {
     celulaEAN.classList.add("abast-cell-ean");
 
     if (eans.length) {
-      celulaEAN.className = "abast-eans";
+      celulaEAN.className = "abast-eans abast-cell-ean";
       const listaEans = document.createElement("div");
       listaEans.className = "abast-ean-list";
 
@@ -7808,7 +7972,7 @@ function renderizarPendentes() {
       celulaEAN.appendChild(listaEans);
     } else {
       celulaEAN.textContent = "Não cadastrado";
-      celulaEAN.className = "not-found";
+      celulaEAN.className = "not-found abast-cell-ean";
     }
 
     // POSIÇÕES: uma linha por local, sem repetir etiquetas e resumo.
@@ -7818,7 +7982,7 @@ function renderizarPendentes() {
     const locais = ordenarLocaisDoItem(item);
 
     if (locais.length) {
-      celulaPosicao.className = "abast-locais";
+      celulaPosicao.className = "abast-locais abast-cell-posicoes";
       const listaLocais = document.createElement("div");
       listaLocais.className = "abast-local-list";
 
@@ -7863,7 +8027,7 @@ function renderizarPendentes() {
 
       celulaPosicao.appendChild(listaLocais);
     } else if (posicoes.length) {
-      celulaPosicao.className = "abast-locais";
+      celulaPosicao.className = "abast-locais abast-cell-posicoes";
       const listaLocais = document.createElement("div");
       listaLocais.className = "abast-local-list";
 
@@ -7880,7 +8044,7 @@ function renderizarPendentes() {
       celulaPosicao.appendChild(listaLocais);
     } else {
       celulaPosicao.textContent = "Sem posição cadastrada";
-      celulaPosicao.className = "not-found";
+      celulaPosicao.className = "not-found abast-cell-posicoes";
     }
 
     // SALDO NÃO CONFERIDO
@@ -7897,7 +8061,7 @@ function renderizarPendentes() {
         ? Number(item.saldoTotal).toLocaleString("pt-BR")
         : "—";
 
-    celulaSaldo.className = "stock-amount";
+    celulaSaldo.className = "stock-amount abast-cell-saldo";
     celulaSaldo.title =
       "Quantidade cadastrada, ainda não conferida por balanço.";
 
@@ -7909,7 +8073,7 @@ function renderizarPendentes() {
     celulaQtd.textContent =
       Number(item.quantidade || 0).toLocaleString("pt-BR");
 
-    celulaQtd.className = "qty";
+    celulaQtd.className = "qty abast-cell-pendente";
 
     // BOTÕES
 
