@@ -4547,6 +4547,455 @@ input::placeholder,textarea::placeholder{color:#a9c1d9!important;opacity:1!impor
 }
 </style>
 
+<style id="axion-mobile-compact-list-v2">
+/* AXION Mobile V2: lista compacta. Os estilos desktop permanecem inalterados. */
+.abast-mobile-hint { display:none; }
+.abast-mobile-toggle { display:none; }
+.abast-mobile-title-line { display:contents; }
+.abast-mobile-meta { display:none; }
+
+@media (max-width:760px) {
+  #page-abastecimento .abast-mobile-hint {
+    display:block !important;
+    margin: -5px 0 12px !important;
+    padding: 9px 11px !important;
+    border: 1px solid rgba(56,189,248,.22) !important;
+    border-radius: 10px !important;
+    background: linear-gradient(110deg,rgba(8,47,73,.58),rgba(10,28,48,.45)) !important;
+    color:#a9d9f3 !important;
+    font-size:11px !important;
+    line-height:1.4 !important;
+    letter-spacing:.01em !important;
+  }
+
+  #page-abastecimento .table-wrap {
+    width:100% !important;
+    max-width:100% !important;
+    overflow:visible !important;
+    border:0 !important;
+    border-radius:0 !important;
+    background:transparent !important;
+    box-shadow:none !important;
+  }
+
+  #page-abastecimento .table-wrap > .data-table {
+    display:block !important;
+    width:100% !important;
+    min-width:0 !important;
+    max-width:100% !important;
+    table-layout:fixed !important;
+    border:0 !important;
+    border-collapse:separate !important;
+    border-spacing:0 !important;
+    background:transparent !important;
+  }
+
+  #page-abastecimento .table-wrap > .data-table thead { display:none !important; }
+  #page-abastecimento .table-wrap > .data-table tbody {
+    display:grid !important;
+    grid-template-columns:minmax(0,1fr) !important;
+    gap:10px !important;
+    width:100% !important;
+  }
+
+  #page-abastecimento .table-wrap > .data-table tbody tr.abast-item-row {
+    position:relative !important;
+    display:grid !important;
+    grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto !important;
+    grid-template-areas:
+      "descricao descricao descricao"
+      "saldo pendente selecao" !important;
+    align-items:center !important;
+    gap:8px 10px !important;
+    width:100% !important;
+    min-width:0 !important;
+    margin:0 !important;
+    padding:12px 13px !important;
+    border:1px solid rgba(91,157,197,.42) !important;
+    border-left:3px solid #38bdf8 !important;
+    border-radius:14px !important;
+    background:linear-gradient(145deg,rgba(17,48,74,.96),rgba(9,27,46,.98)) !important;
+    box-shadow:0 7px 18px rgba(0,0,0,.16),inset 0 1px 0 rgba(255,255,255,.035) !important;
+    overflow:hidden !important;
+    transform:translate3d(0,0,0);
+    transition:transform 190ms cubic-bezier(.2,.8,.2,1),border-color 190ms ease,background 190ms ease,box-shadow 190ms ease;
+    touch-action:pan-y !important;
+    -webkit-tap-highlight-color:transparent !important;
+    will-change:transform;
+  }
+
+  #page-abastecimento .table-wrap > .data-table tbody tr.abast-item-row::before,
+  #page-abastecimento .table-wrap > .data-table tbody tr.abast-item-row::after {
+    position:absolute !important;
+    top:50% !important;
+    z-index:0 !important;
+    transform:translateY(-50%) !important;
+    opacity:0 !important;
+    pointer-events:none !important;
+    font-size:11px !important;
+    font-weight:900 !important;
+    letter-spacing:.04em !important;
+    white-space:nowrap !important;
+    transition:opacity 120ms ease !important;
+  }
+  #page-abastecimento .table-wrap > .data-table tbody tr.abast-item-row::before { left:13px !important; }
+  #page-abastecimento .table-wrap > .data-table tbody tr.abast-item-row::after { right:13px !important; }
+  #page-abastecimento .table-wrap > .data-table tbody tr.abast-item-row.ax-swipe-ok::before {
+    content:"→ SOLTAR PARA OK" !important; color:#86efac !important; opacity:1 !important;
+  }
+  #page-abastecimento .table-wrap > .data-table tbody tr.abast-item-row.ax-swipe-se::after {
+    content:"SOLTAR PARA S/E ←" !important; color:#fda4af !important; opacity:1 !important;
+  }
+  #page-abastecimento .table-wrap > .data-table tbody tr.abast-item-row.ax-swipe-ok {
+    border-color:rgba(52,211,153,.8) !important;
+    background:linear-gradient(100deg,rgba(6,95,70,.44),rgba(9,36,51,.98) 58%) !important;
+    box-shadow:0 0 0 1px rgba(52,211,153,.16),0 8px 22px rgba(16,185,129,.13) !important;
+  }
+  #page-abastecimento .table-wrap > .data-table tbody tr.abast-item-row.ax-swipe-se {
+    border-color:rgba(251,113,133,.8) !important;
+    background:linear-gradient(260deg,rgba(136,19,55,.42),rgba(9,36,51,.98) 58%) !important;
+    box-shadow:0 0 0 1px rgba(251,113,133,.16),0 8px 22px rgba(225,29,72,.12) !important;
+  }
+  #page-abastecimento .table-wrap > .data-table tbody tr.abast-item-row.ax-swipe-commit-ok {
+    border-color:#34d399 !important;
+    box-shadow:0 0 0 2px rgba(52,211,153,.22),0 0 24px rgba(16,185,129,.24) !important;
+  }
+  #page-abastecimento .table-wrap > .data-table tbody tr.abast-item-row.ax-swipe-commit-se {
+    border-color:#fb7185 !important;
+    box-shadow:0 0 0 2px rgba(251,113,133,.2),0 0 24px rgba(225,29,72,.2) !important;
+  }
+
+  #page-abastecimento .table-wrap > .data-table tbody tr.abast-item-row > td {
+    position:relative !important;
+    z-index:1 !important;
+    display:block !important;
+    min-width:0 !important;
+    min-height:0 !important;
+    width:auto !important;
+    margin:0 !important;
+    padding:0 !important;
+    border:0 !important;
+    border-radius:0 !important;
+    background:transparent !important;
+    color:#e7f2fb !important;
+    font-size:12px !important;
+    font-weight:600 !important;
+    line-height:1.28 !important;
+    white-space:normal !important;
+    overflow-wrap:anywhere !important;
+    box-shadow:none !important;
+  }
+
+  #page-abastecimento .table-wrap > .data-table tbody tr.abast-item-row > td::before {
+    display:block !important;
+    margin:0 0 3px !important;
+    color:#8eabc2 !important;
+    font-size:8px !important;
+    font-weight:800 !important;
+    line-height:1.1 !important;
+    letter-spacing:.085em !important;
+    text-transform:uppercase !important;
+    white-space:nowrap !important;
+  }
+
+  #page-abastecimento .table-wrap > .data-table tbody tr.abast-item-row > td.abast-cell-descricao {
+    grid-area:descricao !important;
+    display:block !important;
+    min-height:0 !important;
+    padding:0 0 8px !important;
+    border-bottom:1px solid rgba(114,163,196,.27) !important;
+    color:#f5fbff !important;
+    overflow-wrap:anywhere !important;
+  }
+  #page-abastecimento .table-wrap > .data-table tbody tr.abast-item-row > td.abast-cell-descricao::before { display:none !important; }
+  #page-abastecimento .abast-mobile-title-line {
+    display:flex !important;
+    align-items:center !important;
+    justify-content:space-between !important;
+    gap:9px !important;
+    min-width:0 !important;
+  }
+  #page-abastecimento .abast-mobile-product-name {
+    display:block !important;
+    flex:1 1 auto !important;
+    min-width:0 !important;
+    color:#f5fbff !important;
+    font-size:13px !important;
+    font-weight:850 !important;
+    line-height:1.18 !important;
+    letter-spacing:.005em !important;
+    overflow-wrap:anywhere !important;
+  }
+  #page-abastecimento .abast-mobile-meta {
+    display:grid !important;
+    gap:3px !important;
+    margin-top:5px !important;
+    color:#a8c4d8 !important;
+    font-size:9px !important;
+    font-weight:650 !important;
+    line-height:1.25 !important;
+  }
+  #page-abastecimento .abast-mobile-meta-line {
+    display:flex !important;
+    flex-wrap:wrap !important;
+    align-items:center !important;
+    gap:3px 8px !important;
+    min-width:0 !important;
+  }
+  #page-abastecimento .abast-mobile-meta-line.subline { color:#8faec4 !important; }
+  #page-abastecimento .abast-mobile-meta-line .ax-meta-brand { color:#b9e8ff !important; font-weight:850 !important; }
+  #page-abastecimento .table-wrap > .data-table tbody tr.abast-item-row > td.abast-cell-loja,
+  #page-abastecimento .table-wrap > .data-table tbody tr.abast-item-row > td.abast-cell-marca,
+  #page-abastecimento .table-wrap > .data-table tbody tr.abast-item-row > td.abast-cell-ref,
+  #page-abastecimento .table-wrap > .data-table tbody tr.abast-item-row > td.abast-cell-cor,
+  #page-abastecimento .table-wrap > .data-table tbody tr.abast-item-row > td.abast-cell-tamanho { display:none !important; }
+  #page-abastecimento .table-wrap > .data-table tbody tr.abast-item-row > td.abast-cell-saldo { grid-area:saldo !important; }
+  #page-abastecimento .table-wrap > .data-table tbody tr.abast-item-row > td.abast-cell-pendente { grid-area:pendente !important; }
+  #page-abastecimento .table-wrap > .data-table tbody tr.abast-item-row > td.abast-cell-selecao { grid-area:selecao !important; }
+
+  #page-abastecimento .table-wrap > .data-table tbody tr.abast-item-row > td.abast-cell-loja::before { content:"LOJA" !important; }
+  #page-abastecimento .table-wrap > .data-table tbody tr.abast-item-row > td.abast-cell-marca::before { content:"MARCA" !important; }
+  #page-abastecimento .table-wrap > .data-table tbody tr.abast-item-row > td.abast-cell-ref::before { content:"REFERÊNCIA" !important; }
+  #page-abastecimento .table-wrap > .data-table tbody tr.abast-item-row > td.abast-cell-cor::before { content:"COR" !important; }
+  #page-abastecimento .table-wrap > .data-table tbody tr.abast-item-row > td.abast-cell-tamanho::before { content:"TAMANHO" !important; }
+
+  #page-abastecimento .table-wrap > .data-table tbody tr.abast-item-row > td.abast-cell-saldo,
+  #page-abastecimento .table-wrap > .data-table tbody tr.abast-item-row > td.abast-cell-pendente {
+    min-height:37px !important;
+    padding:5px 8px !important;
+    border:1px solid rgba(56,189,248,.35) !important;
+    border-radius:9px !important;
+    background:linear-gradient(145deg,rgba(8,68,91,.78),rgba(12,44,65,.8)) !important;
+    color:#67e8f9 !important;
+    font-size:14px !important;
+    font-weight:900 !important;
+    font-variant-numeric:tabular-nums !important;
+    text-align:center !important;
+  }
+  #page-abastecimento .table-wrap > .data-table tbody tr.abast-item-row > td.abast-cell-saldo::before { content:"SALDO" !important; }
+  #page-abastecimento .table-wrap > .data-table tbody tr.abast-item-row > td.abast-cell-pendente {
+    border-color:rgba(245,158,11,.48) !important;
+    background:linear-gradient(145deg,rgba(100,65,16,.72),rgba(61,43,21,.78)) !important;
+    color:#fcd34d !important;
+  }
+  #page-abastecimento .table-wrap > .data-table tbody tr.abast-item-row > td.abast-cell-pendente::before { content:"PENDENTE" !important; }
+
+  #page-abastecimento .table-wrap > .data-table tbody tr.abast-item-row > td.abast-cell-selecao {
+    display:flex !important;
+    align-items:center !important;
+    justify-content:flex-end !important;
+    gap:7px !important;
+    min-height:37px !important;
+    color:#a9c6db !important;
+    font-size:10px !important;
+    font-weight:800 !important;
+  }
+  #page-abastecimento .table-wrap > .data-table tbody tr.abast-item-row > td.abast-cell-selecao::before {
+    content:"SELECIONAR" !important;
+    margin:0 3px 0 0 !important;
+    font-size:8px !important;
+  }
+  #page-abastecimento .table-wrap > .data-table tbody tr.abast-item-row .abast-check-item {
+    width:19px !important;
+    height:19px !important;
+    margin:0 !important;
+    accent-color:#38bdf8 !important;
+  }
+
+  #page-abastecimento .table-wrap > .data-table tbody tr.abast-item-row .abast-mobile-toggle {
+    display:inline-flex !important;
+    flex:0 0 29px !important;
+    align-items:center !important;
+    justify-content:center !important;
+    width:29px !important;
+    min-width:29px !important;
+    height:29px !important;
+    min-height:29px !important;
+    margin:0 !important;
+    padding:0 0 2px !important;
+    border:1px solid rgba(86,174,221,.38) !important;
+    border-radius:9px !important;
+    background:linear-gradient(145deg,#173d58,#102b43) !important;
+    color:#8bdcff !important;
+    font-size:20px !important;
+    font-weight:500 !important;
+    line-height:1 !important;
+    box-shadow:0 3px 9px rgba(0,0,0,.14) !important;
+  }
+
+  /* EAN e posições ficam realmente recolhidos até tocar na seta. */
+  #page-abastecimento .table-wrap > .data-table tbody tr.abast-item-row > td.abast-cell-ean,
+  #page-abastecimento .table-wrap > .data-table tbody tr.abast-item-row > td.abast-cell-posicoes,
+  #page-abastecimento .table-wrap > .data-table tbody tr.abast-item-row > td.abast-cell-acoes {
+    display:none !important;
+  }
+  #page-abastecimento .table-wrap > .data-table tbody tr.abast-item-row.is-expanded {
+    grid-template-areas:
+      "descricao descricao descricao"
+      "saldo pendente selecao"
+      "ean ean ean"
+      "posicoes posicoes posicoes"
+      "acoes acoes acoes" !important;
+    box-shadow:0 10px 25px rgba(0,0,0,.22),0 0 0 1px rgba(56,189,248,.12) !important;
+  }
+  #page-abastecimento .table-wrap > .data-table tbody tr.abast-item-row.is-expanded > td.abast-cell-ean {
+    display:block !important;
+    grid-area:ean !important;
+    margin-top:3px !important;
+    padding:10px 0 0 !important;
+    border-top:1px solid rgba(114,163,196,.2) !important;
+  }
+  #page-abastecimento .table-wrap > .data-table tbody tr.abast-item-row.is-expanded > td.abast-cell-ean::before { content:"EAN" !important; }
+  #page-abastecimento .table-wrap > .data-table tbody tr.abast-item-row.is-expanded > td.abast-cell-ean .abast-ean-list {
+    display:flex !important;
+    flex-wrap:wrap !important;
+    gap:5px !important;
+  }
+  #page-abastecimento .table-wrap > .data-table tbody tr.abast-item-row.is-expanded > td.abast-cell-ean .abast-ean-item {
+    display:inline-flex !important;
+    max-width:100% !important;
+    padding:5px 7px !important;
+    border:1px solid rgba(56,189,248,.35) !important;
+    border-radius:7px !important;
+    background:#143a56 !important;
+    color:#d5f3ff !important;
+    font-size:10px !important;
+    overflow-wrap:anywhere !important;
+  }
+  #page-abastecimento .table-wrap > .data-table tbody tr.abast-item-row.is-expanded > td.abast-cell-posicoes {
+    display:block !important;
+    grid-area:posicoes !important;
+    min-width:0 !important;
+    margin-top:2px !important;
+    padding:10px !important;
+    border:1px solid rgba(80,148,188,.4) !important;
+    border-radius:11px !important;
+    background:rgba(4,23,40,.72) !important;
+  }
+  #page-abastecimento .table-wrap > .data-table tbody tr.abast-item-row.is-expanded > td.abast-cell-posicoes::before {
+    content:"POSIÇÕES / LOCAIS" !important;
+    margin-bottom:8px !important;
+  }
+  #page-abastecimento .table-wrap > .data-table tbody tr.abast-item-row.is-expanded > td.abast-cell-posicoes .abast-local-list {
+    display:grid !important;
+    gap:7px !important;
+  }
+  #page-abastecimento .table-wrap > .data-table tbody tr.abast-item-row.is-expanded > td.abast-cell-posicoes .abast-local-item {
+    display:grid !important;
+    grid-template-columns:minmax(0,1fr) auto auto !important;
+    align-items:center !important;
+    gap:7px !important;
+    padding:8px 9px !important;
+    border:1px solid rgba(71,130,166,.36) !important;
+    border-radius:9px !important;
+    background:rgba(18,49,73,.83) !important;
+  }
+  #page-abastecimento .table-wrap > .data-table tbody tr.abast-item-row.is-expanded > td.abast-cell-posicoes .abast-local-name {
+    min-width:0 !important;
+    color:#e0f2fe !important;
+    font-size:11px !important;
+    font-weight:800 !important;
+  }
+  #page-abastecimento .table-wrap > .data-table tbody tr.abast-item-row.is-expanded > td.abast-cell-posicoes .abast-local-store {
+    padding:3px 5px !important;
+    border-radius:5px !important;
+    background:rgba(161,98,7,.23) !important;
+    color:#fcd34d !important;
+    font-size:9px !important;
+    font-weight:800 !important;
+  }
+  #page-abastecimento .table-wrap > .data-table tbody tr.abast-item-row.is-expanded > td.abast-cell-posicoes .abast-local-qty {
+    color:#bae6fd !important;
+    font-size:10px !important;
+    font-weight:800 !important;
+    white-space:nowrap !important;
+  }
+  #page-abastecimento .table-wrap > .data-table tbody tr.abast-item-row.is-expanded > td.abast-cell-posicoes .abast-local-tools {
+    grid-column:1/-1 !important;
+    display:flex !important;
+    justify-content:flex-end !important;
+    gap:7px !important;
+    padding-top:4px !important;
+  }
+  #page-abastecimento .table-wrap > .data-table tbody tr.abast-item-row.is-expanded > td.abast-cell-posicoes .abast-local-tools button {
+    min-height:34px !important;
+    padding:6px 10px !important;
+    border-radius:8px !important;
+    font-size:11px !important;
+  }
+
+  /* Os botões individuais continuam no DOM e no desktop; no mobile a
+     confirmação principal é pelo gesto. Ações em lote continuam acessíveis. */
+  #page-abastecimento .table-wrap > .data-table tbody tr.abast-item-row > td.abast-cell-acoes { display:none !important; }
+  #page-abastecimento .table-wrap > .data-table tbody tr.abast-item-row.is-expanded > td.abast-cell-acoes {
+    display:block !important;
+    grid-area:acoes !important;
+    padding:10px 0 0 !important;
+    border-top:1px solid rgba(114,163,196,.2) !important;
+  }
+  #page-abastecimento .table-wrap > .data-table tbody tr.abast-item-row.is-expanded > td.abast-cell-acoes .actions {
+    display:grid !important;
+    grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+    gap:8px !important;
+    width:100% !important;
+  }
+  #page-abastecimento .table-wrap > .data-table tbody tr.abast-item-row.is-expanded > td.abast-cell-acoes .btn-ok,
+  #page-abastecimento .table-wrap > .data-table tbody tr.abast-item-row.is-expanded > td.abast-cell-acoes .btn-se {
+    display:flex !important;
+    align-items:center !important;
+    justify-content:center !important;
+    min-height:38px !important;
+    width:100% !important;
+    padding:7px 10px !important;
+    border-radius:9px !important;
+    font-size:12px !important;
+  }
+
+  #page-abastecimento .abast-selecao-toolbar {
+    display:flex !important;
+    flex-wrap:wrap !important;
+    align-items:center !important;
+    gap:8px !important;
+    padding:10px !important;
+    border:1px solid rgba(80,148,188,.3) !important;
+    border-radius:12px !important;
+    background:rgba(8,25,43,.58) !important;
+  }
+  #page-abastecimento .abast-acoes-lote {
+    display:grid !important;
+    grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+    gap:7px !important;
+    width:100% !important;
+  }
+  #page-abastecimento .abast-acoes-lote button {
+    min-width:0 !important;
+    min-height:39px !important;
+    padding:7px 8px !important;
+    font-size:10px !important;
+    line-height:1.25 !important;
+    white-space:normal !important;
+  }
+
+  #page-abastecimento .table-wrap > .data-table tbody tr:not(.abast-item-row) td[colspan] {
+    display:block !important;
+    width:100% !important;
+    padding:18px 12px !important;
+    border:1px dashed rgba(91,157,197,.4) !important;
+    border-radius:12px !important;
+    background:rgba(12,34,55,.7) !important;
+    color:#b8ccdc !important;
+    text-align:center !important;
+  }
+}
+
+@media (prefers-reduced-motion:reduce) {
+  #page-abastecimento .table-wrap > .data-table tbody tr.abast-item-row,
+  #page-abastecimento .table-wrap > .data-table tbody tr.abast-item-row * {
+    transition-duration:.01ms !important;
+    animation-duration:.01ms !important;
+  }
+}
+</style>
 </head>
 <body>
 <div aria-label="Carregando dados" aria-live="polite" id="axion-loading" role="status">
@@ -4810,6 +5259,7 @@ input::placeholder,textarea::placeholder{color:#a9c1d9!important;opacity:1!impor
 <p class="status-line" id="estadoPendentes" role="status">
             Aguardando consulta...
           </p>
+<p class="abast-mobile-hint" id="abast-mobile-hint">Deslize para a direita para OK · para a esquerda para S/E. Toque na seta para ver os detalhes.</p>
 <div class="table-wrap">
 <table class="data-table">
 <thead>
@@ -4835,7 +5285,6 @@ input::placeholder,textarea::placeholder{color:#a9c1d9!important;opacity:1!impor
 </tbody>
 </table>
 </div>
-<div id="listaPendentesMobile" class="ax-pendentes-mobile" aria-label="Lista compacta de abastecimento"></div>
 <p class="status-line" style="margin-top:16px">
             * Saldo cadastrado, ainda não conferido por inventário.
             Não impede o abastecimento.
@@ -7065,61 +7514,6 @@ function axionImprimirAbastecimento() {
   }
   @media print { .acoes { display:none; } }
 </style>
-
-<style id="axion-mobile-swipe-list">
-/* AXION mobile: lista compacta e gestos exclusivos para telas touch */
-.ax-pendentes-mobile { display:none; }
-@media (max-width:760px) {
-  #page-abastecimento .table-wrap { display:none !important; }
-  #page-abastecimento .ax-pendentes-mobile {
-    display:grid; gap:9px; width:100%; margin-top:10px;
-  }
-  .ax-swipe-card {
-    position:relative; overflow:hidden; border:1px solid #315575;
-    border-radius:14px; background:#0b1b2d; isolation:isolate;
-  }
-  .ax-swipe-reveal {
-    position:absolute; inset:0; display:grid; grid-template-columns:1fr 1fr;
-    align-items:stretch; overflow:hidden;
-  }
-  .ax-swipe-label {
-    display:flex; align-items:center; font-size:14px; font-weight:900;
-    color:#fff; padding:12px;
-  }
-  .ax-swipe-label-ok { justify-content:flex-start; background:linear-gradient(90deg,#08794f,#075d43); }
-  .ax-swipe-label-se { justify-content:flex-end; background:linear-gradient(90deg,#7d1d31,#a51e43); }
-  .ax-swipe-content {
-    position:relative; z-index:1; display:flex; flex-direction:column;
-    gap:7px; min-width:0; padding:12px; border-left:4px solid #22b9e9;
-    background:linear-gradient(145deg,#132d47,#0d2035);
-    touch-action:pan-y; will-change:transform; user-select:none; -webkit-user-select:none;
-  }
-  .ax-mobile-card-top { display:flex; align-items:flex-start; justify-content:space-between; gap:9px; }
-  .ax-mobile-description { min-width:0; color:#f2f8ff; font-size:14px; line-height:1.3; font-weight:850; overflow-wrap:anywhere; }
-  .ax-mobile-pending { flex-shrink:0; padding:4px 7px; border:1px solid #9a641d; border-radius:7px; background:#493319; color:#ffd083; font-size:10px; font-weight:850; white-space:nowrap; }
-  .ax-mobile-meta,.ax-mobile-variant { color:#c2d3e3; font-size:11px; line-height:1.35; overflow-wrap:anywhere; }
-  .ax-mobile-variant { color:#9eb8ce; }
-  .ax-mobile-summary { display:flex; justify-content:flex-end; color:#58d9f7; font-size:12px; font-weight:850; padding-top:2px; }
-  .ax-mobile-details { border-top:1px solid #294963; padding-top:7px; color:#d7e7f4; }
-  .ax-mobile-details summary { color:#55c9f1; font-size:11px; font-weight:800; cursor:pointer; padding:3px 0; touch-action:manipulation; }
-  .ax-mobile-details-body { display:grid; gap:7px; padding-top:8px; }
-  .ax-mobile-detail-line { color:#afc4d7; font-size:11px; line-height:1.45; overflow-wrap:anywhere; }
-  .ax-mobile-detail-heading { color:#8daec7; font-size:10px; letter-spacing:.05em; }
-  .ax-mobile-location { display:grid; gap:7px; padding:8px; border:1px solid #294b67; border-radius:9px; background:#102940; color:#d9e9f6; font-size:11px; }
-  .ax-mobile-location-tools { display:flex; gap:7px; }
-  .ax-mobile-location-tools button { min-height:34px; padding:6px 9px; border:1px solid #315c7a; border-radius:7px; background:#173b58; color:#72d7f7; font-size:11px; font-weight:750; }
-  .ax-mobile-location-tools button.abast-zerar { border-color:#873d4a; background:#48232e; color:#ffc2cb; }
-  .ax-mobile-card-footer { display:flex; align-items:center; justify-content:space-between; gap:8px; padding-top:7px; border-top:1px solid #294963; }
-  .ax-mobile-select { display:flex; align-items:center; gap:7px; color:#a9c2d7; font-size:11px; font-weight:700; }
-  .ax-mobile-select input { width:18px; height:18px; accent-color:#22b9e9; }
-  .ax-mobile-swipe-hint { color:#7896af; font-size:10px; font-weight:800; letter-spacing:.02em; white-space:nowrap; }
-  .ax-mobile-empty { padding:22px 14px; border:1px dashed #315575; border-radius:12px; color:#9fb5c9; text-align:center; font-size:13px; }
-}
-@media (min-width:761px) {
-  #page-abastecimento .ax-pendentes-mobile { display:none !important; }
-}
-</style>
-
 </head>
 <body>
 <div class="acoes"><button onclick="window.print()">Imprimir / Salvar como PDF</button></div>
@@ -7147,185 +7541,146 @@ function axionImprimirAbastecimento() {
   janela.document.close();
 }
 
-function renderizarPendentesMobile(filtrados) {
-  const lista = $("listaPendentesMobile");
-  if (!lista) return;
-  lista.replaceChildren();
+// =====================================================
+// AXION MOBILE V2 | LISTA COMPACTA E GESTOS LATERAIS
+// A interface mobile reutiliza o fluxo de confirmação atual.
+// O gesto escolhe OK/S/E e abre o modal existente; o envio só ocorre
+// após a confirmação explícita do usuário no modal.
+// =====================================================
 
-  if (!filtrados.length) {
-    const vazio = document.createElement("div");
-    vazio.className = "ax-mobile-empty";
-    vazio.textContent = $("buscaPendentes").value.trim()
-      ? "Nenhum produto encontrado."
-      : "Nenhum abastecimento pendente.";
-    lista.appendChild(vazio);
-    return;
-  }
+function axionMobileListaAtiva() {
+  return window.matchMedia("(max-width: 760px)").matches;
+}
 
-  for (const item of filtrados) {
-    const card = document.createElement("article");
-    card.className = "ax-swipe-card";
+function axionMobileFecharDetalhesIrmãos(linhaAtual) {
+  const corpo = linhaAtual?.parentElement;
+  if (!corpo) return;
+  corpo.querySelectorAll("tr.abast-item-row.is-expanded").forEach(linha => {
+    if (linha === linhaAtual) return;
+    linha.classList.remove("is-expanded");
+    const botao = linha.querySelector(".abast-mobile-toggle");
+    if (botao) {
+      botao.setAttribute("aria-expanded", "false");
+      botao.textContent = "⌄";
+      botao.setAttribute("aria-label", "Expandir detalhes do produto");
+    }
+  });
+}
 
-    const fundo = document.createElement("div");
-    fundo.className = "ax-swipe-reveal";
-    const acaoOk = document.createElement("span");
-    acaoOk.className = "ax-swipe-label ax-swipe-label-ok";
-    acaoOk.textContent = "✓ OK";
-    const acaoSe = document.createElement("span");
-    acaoSe.className = "ax-swipe-label ax-swipe-label-se";
-    acaoSe.textContent = "S/E";
-    fundo.append(acaoOk, acaoSe);
+function axionMobileAlternarDetalhes(linha, botao) {
+  if (!axionMobileListaAtiva()) return;
+  const abrir = !linha.classList.contains("is-expanded");
+  if (abrir) axionMobileFecharDetalhesIrmãos(linha);
+  linha.classList.toggle("is-expanded", abrir);
+  botao.setAttribute("aria-expanded", String(abrir));
+  botao.textContent = abrir ? "⌃" : "⌄";
+  botao.setAttribute(
+    "aria-label",
+    abrir ? "Recolher detalhes do produto" : "Expandir detalhes do produto"
+  );
+}
 
-    const conteudo = document.createElement("div");
-    conteudo.className = "ax-swipe-content";
+function axionMobileResetarSwipe(linha) {
+  linha.classList.remove("ax-swipe-ok", "ax-swipe-se", "ax-swipe-commit-ok", "ax-swipe-commit-se");
+  linha.style.removeProperty("--axion-swipe-x");
+  linha.style.removeProperty("transition");
+  linha.style.removeProperty("transform");
+}
 
-    const topo = document.createElement("div");
-    topo.className = "ax-mobile-card-top";
-    const descricao = document.createElement("strong");
-    descricao.className = "ax-mobile-description";
-    descricao.textContent = item.descricao || item.marca || item.ref || "Produto sem descrição";
-    const pendente = document.createElement("span");
-    pendente.className = "ax-mobile-pending";
-    pendente.textContent = `${Number(item.quantidade || 0).toLocaleString("pt-BR")} pend.`;
-    topo.append(descricao, pendente);
+function axionMobileAnexarSwipe(linha, item) {
+  if (!linha || linha.dataset.axionSwipeBound === "1") return;
+  linha.dataset.axionSwipeBound = "1";
+  linha.__axionSwipeItem = item;
 
-    const linhaMarca = document.createElement("div");
-    linhaMarca.className = "ax-mobile-meta";
-    linhaMarca.textContent = `${item.marca || "Marca —"} · REF: ${item.ref || "—"}`;
+  let gesto = null;
+  const limiteMinimo = 78;
 
-    const linhaVariante = document.createElement("div");
-    linhaVariante.className = "ax-mobile-variant";
-    linhaVariante.textContent = `Loja ${item.loja || "—"} · ${item.cor || "Cor —"} · Tam. ${item.tamanho || "—"}`;
+  linha.addEventListener("pointerdown", evento => {
+    if (!axionMobileListaAtiva() || evento.pointerType === "mouse" || enviandoMovimento || movimentoAtual) return;
+    if (evento.button !== undefined && evento.button !== 0) return;
+    if (evento.target.closest("button, input, select, textarea, a, label, .abast-local-tools")) return;
+    gesto = {
+      pointerId: evento.pointerId,
+      x: evento.clientX,
+      y: evento.clientY,
+      dx: 0,
+      dy: 0,
+      eixo: null
+    };
+  }, { passive: true });
 
-    const resumo = document.createElement("div");
-    resumo.className = "ax-mobile-summary";
-    const locais = ordenarLocaisDoItem(item);
-    const temSaldo = item.cadastrado === true || locais.length > 0;
-    const saldo = document.createElement("span");
-    saldo.textContent = `Saldo: ${temSaldo && Number.isFinite(Number(item.saldoTotal)) ? Number(item.saldoTotal).toLocaleString("pt-BR") : "—"}`;
-    resumo.appendChild(saldo);
+  linha.addEventListener("pointermove", evento => {
+    if (!gesto || evento.pointerId !== gesto.pointerId || !axionMobileListaAtiva()) return;
+    gesto.dx = evento.clientX - gesto.x;
+    gesto.dy = evento.clientY - gesto.y;
 
-    const detalhes = document.createElement("details");
-    detalhes.className = "ax-mobile-details";
-    const abrir = document.createElement("summary");
-    abrir.textContent = "Detalhes, EAN e posições";
-    detalhes.appendChild(abrir);
-
-    const corpoDetalhes = document.createElement("div");
-    corpoDetalhes.className = "ax-mobile-details-body";
-
-    const eans = eansDoItem(item);
-    const ean = document.createElement("div");
-    ean.className = "ax-mobile-detail-line";
-    ean.textContent = `EAN: ${eans.length ? eans.join(" · ") : "Não cadastrado"}`;
-    corpoDetalhes.appendChild(ean);
-
-    const tituloLocais = document.createElement("strong");
-    tituloLocais.className = "ax-mobile-detail-heading";
-    tituloLocais.textContent = "POSIÇÕES / LOCAIS";
-    corpoDetalhes.appendChild(tituloLocais);
-
-    if (locais.length) {
-      for (const local of locais) {
-        const localLinha = document.createElement("div");
-        localLinha.className = "ax-mobile-location";
-        const nome = document.createElement("span");
-        nome.textContent = `${local.posicao || "Sem posição"} · Loja ${local.loja || "—"} · ${Number(local.saldo ?? local.quantidade ?? 0)} un.`;
-        localLinha.appendChild(nome);
-
-        const ferramentas = document.createElement("div");
-        ferramentas.className = "ax-mobile-location-tools";
-        const editar = document.createElement("button");
-        editar.type = "button";
-        editar.textContent = "Alterar saldo";
-        editar.disabled = enviandoMovimento || !Number.isSafeInteger(Number(local.id)) || Number(local.id) < 1;
-        editar.addEventListener("click", () => axionEditarSaldoPosicao(item, local));
-        const zerar = document.createElement("button");
-        zerar.type = "button";
-        zerar.className = "abast-zerar";
-        zerar.textContent = "Zerar";
-        zerar.disabled = enviandoMovimento || !Number.isSafeInteger(Number(local.id)) || Number(local.id) < 1;
-        zerar.addEventListener("click", () => axionZerarSaldoPosicao(item, local));
-        ferramentas.append(editar, zerar);
-        localLinha.appendChild(ferramentas);
-        corpoDetalhes.appendChild(localLinha);
+    if (!gesto.eixo) {
+      if (Math.abs(gesto.dx) < 9 && Math.abs(gesto.dy) < 9) return;
+      if (Math.abs(gesto.dy) > Math.abs(gesto.dx) * 1.15) {
+        gesto.eixo = "vertical";
+        return;
       }
-    } else {
-      const semLocal = document.createElement("div");
-      semLocal.className = "ax-mobile-detail-line";
-      semLocal.textContent = "Sem posição cadastrada";
-      corpoDetalhes.appendChild(semLocal);
+      if (Math.abs(gesto.dx) > Math.abs(gesto.dy) * 1.2) {
+        gesto.eixo = "horizontal";
+        try { linha.setPointerCapture(evento.pointerId); } catch (_) {}
+      }
     }
 
-    detalhes.appendChild(corpoDetalhes);
+    if (gesto.eixo !== "horizontal") return;
+    if (evento.cancelable) evento.preventDefault();
 
-    const rodape = document.createElement("div");
-    rodape.className = "ax-mobile-card-footer";
-    const selecionarLabel = document.createElement("label");
-    selecionarLabel.className = "ax-mobile-select";
-    const check = document.createElement("input");
-    check.type = "checkbox";
-    check.className = "abast-check-item";
-    check.checked = pendentesSelecionados.has(chavePendente(item));
-    check.disabled = enviandoMovimento;
-    check.setAttribute("aria-label", `Selecionar ${item.descricao || item.ref || "produto"}`);
-    check.addEventListener("change", () => {
-      const chave = chavePendente(item);
-      if (check.checked) pendentesSelecionados.add(chave);
-      else pendentesSelecionados.delete(chave);
-      atualizarControlesSelecaoPendentes(filtrados);
-    });
-    const textoSelecionar = document.createElement("span");
-    textoSelecionar.textContent = "Selecionar";
-    selecionarLabel.append(check, textoSelecionar);
-    const dica = document.createElement("span");
-    dica.className = "ax-mobile-swipe-hint";
-    dica.textContent = "← S/E  ·  OK →";
-    rodape.append(selecionarLabel, dica);
+    const maximo = Math.min(132, Math.max(96, linha.clientWidth * 0.34));
+    const deslocamento = Math.max(-maximo, Math.min(maximo, gesto.dx));
+    linha.style.transition = "none";
+    linha.style.setProperty("--axion-swipe-x", `${deslocamento}px`);
+    linha.style.transform = `translate3d(${deslocamento}px,0,0)`;
+    linha.classList.toggle("ax-swipe-ok", deslocamento > 0);
+    linha.classList.toggle("ax-swipe-se", deslocamento < 0);
+  }, { passive: false });
 
-    conteudo.append(topo, linhaMarca, linhaVariante, resumo, detalhes, rodape);
-    card.append(fundo, conteudo);
-    lista.appendChild(card);
+  const finalizar = evento => {
+    if (!gesto || evento.pointerId !== gesto.pointerId) return;
+    const atual = gesto;
+    gesto = null;
 
-    // O gesto abre o mesmo modal usado pelos botões desktop; não envia direto.
-    let inicioX = 0, inicioY = 0, deslocamento = 0;
-    let arrastando = false, eixoHorizontal = false;
+    const confirmouGesto = atual.eixo === "horizontal" && Math.abs(atual.dx) >= Math.max(limiteMinimo, linha.clientWidth * 0.21);
+    if (!confirmouGesto) {
+      linha.style.transition = "transform 180ms cubic-bezier(.2,.8,.2,1), background-color 180ms ease, box-shadow 180ms ease";
+      linha.style.transform = "translate3d(0,0,0)";
+      linha.classList.remove("ax-swipe-ok", "ax-swipe-se");
+      window.setTimeout(() => axionMobileResetarSwipe(linha), 190);
+      return;
+    }
 
-    conteudo.addEventListener("pointerdown", event => {
-      if (event.pointerType === "mouse" && event.button !== 0) return;
-      if (event.target.closest("button, input, summary, a, select, textarea, label")) return;
-      inicioX = event.clientX;
-      inicioY = event.clientY;
-      deslocamento = 0;
-      arrastando = true;
-      eixoHorizontal = false;
-      conteudo.style.transition = "none";
-      try { conteudo.setPointerCapture(event.pointerId); } catch (_) {}
-    });
+    const tipo = atual.dx > 0 ? "OK" : "S/E";
+    linha.style.transition = "transform 150ms ease-out";
+    linha.classList.remove("ax-swipe-ok", "ax-swipe-se");
+    linha.classList.add(tipo === "OK" ? "ax-swipe-commit-ok" : "ax-swipe-commit-se");
+    linha.style.transform = `translate3d(${tipo === "OK" ? 18 : -18}px,0,0)`;
 
-    conteudo.addEventListener("pointermove", event => {
-      if (!arrastando) return;
-      const dx = event.clientX - inicioX;
-      const dy = event.clientY - inicioY;
-      if (!eixoHorizontal && Math.abs(dx) > 9 && Math.abs(dx) > Math.abs(dy) * 1.2) eixoHorizontal = true;
-      if (!eixoHorizontal) return;
-      deslocamento = Math.max(-132, Math.min(132, dx));
-      conteudo.style.transform = `translateX(${deslocamento}px)`;
-      event.preventDefault();
-    });
+    window.setTimeout(() => {
+      axionMobileResetarSwipe(linha);
+      if (document.body.contains(linha) &&
+          linha.closest("#page-abastecimento")?.classList.contains("active") &&
+          !enviandoMovimento && !movimentoAtual) {
+        abrirConfirmacao(item, tipo);
+      }
+    }, 145);
+  };
 
-    const finalizarGesto = () => {
-      if (!arrastando) return;
-      arrastando = false;
-      conteudo.style.transition = "transform 180ms ease";
-      conteudo.style.transform = "translateX(0)";
-      if (!eixoHorizontal || Math.abs(deslocamento) < 92 || enviandoMovimento || movimentoAtual) return;
-      abrirConfirmacao(item, deslocamento > 0 ? "OK" : "S/E");
-    };
-    conteudo.addEventListener("pointerup", finalizarGesto);
-    conteudo.addEventListener("pointercancel", finalizarGesto);
-    conteudo.addEventListener("lostpointercapture", finalizarGesto);
-  }
+  linha.addEventListener("pointerup", finalizar);
+  linha.addEventListener("pointercancel", evento => {
+    if (!gesto || evento.pointerId !== gesto.pointerId) return;
+    gesto = null;
+    linha.style.transition = "transform 180ms ease-out";
+    linha.style.transform = "translate3d(0,0,0)";
+    window.setTimeout(() => axionMobileResetarSwipe(linha), 190);
+  });
+  linha.addEventListener("lostpointercapture", () => {
+    if (!gesto) return;
+    gesto = null;
+    axionMobileResetarSwipe(linha);
+  });
 }
 
 function renderizarPendentes() {
@@ -7340,7 +7695,6 @@ function renderizarPendentes() {
       A.posicao.localeCompare(B.posicao, "pt-BR", { numeric: true });
   });
 
-  renderizarPendentesMobile(filtrados);
   corpo.replaceChildren();
 
   if (!filtrados.length) {
@@ -7355,6 +7709,7 @@ function renderizarPendentes() {
 
   for (const item of filtrados) {
     const linha = corpo.insertRow();
+    linha.className = "abast-item-row";
 
     const campos = [
       item.loja,
@@ -7364,16 +7719,78 @@ function renderizarPendentes() {
       item.cor,
       item.tamanho
     ];
+    const classesMobile = [
+      "abast-cell-loja",
+      "abast-cell-marca",
+      "abast-cell-descricao",
+      "abast-cell-ref",
+      "abast-cell-cor",
+      "abast-cell-tamanho"
+    ];
 
-    for (const valor of campos) {
-      linha.insertCell().textContent =
-        String(valor ?? "");
-    }
+    campos.forEach((valor, indice) => {
+      const celula = linha.insertCell();
+      celula.className = classesMobile[indice];
+
+      if (indice === 2) {
+        const tituloLinha = document.createElement("div");
+        tituloLinha.className = "abast-mobile-title-line";
+        const tituloProduto = document.createElement("span");
+        tituloProduto.className = "abast-mobile-product-name";
+        tituloProduto.textContent = String(valor ?? "Produto sem descrição");
+
+        const alternar = document.createElement("button");
+        alternar.type = "button";
+        alternar.className = "abast-mobile-toggle";
+        alternar.textContent = "⌄";
+        alternar.setAttribute("aria-expanded", "false");
+        alternar.setAttribute("aria-label", "Expandir detalhes do produto");
+        alternar.addEventListener("click", evento => {
+          evento.preventDefault();
+          evento.stopPropagation();
+          axionMobileAlternarDetalhes(linha, alternar);
+        });
+        tituloLinha.append(tituloProduto, alternar);
+        celula.appendChild(tituloLinha);
+
+        const metaLinha = document.createElement("div");
+        metaLinha.className = "abast-mobile-meta";
+        const metaPrimaria = document.createElement("div");
+        metaPrimaria.className = "abast-mobile-meta-line";
+        const metaSecundaria = document.createElement("div");
+        metaSecundaria.className = "abast-mobile-meta-line subline";
+        const criarMeta = (texto, classe = "") => {
+          if (!texto) return;
+          const parte = document.createElement("span");
+          if (classe) parte.className = classe;
+          parte.textContent = texto;
+          metaPrimaria.appendChild(parte);
+        };
+        criarMeta(String(item.marca || ""), "ax-meta-brand");
+        criarMeta(item.ref ? `REF ${item.ref}` : "");
+        criarMeta(item.loja ? `LOJA ${item.loja}` : "");
+        if (item.cor) {
+          const parteCor = document.createElement("span");
+          parteCor.textContent = `COR ${item.cor}`;
+          metaSecundaria.appendChild(parteCor);
+        }
+        if (item.tamanho) {
+          const parteTamanho = document.createElement("span");
+          parteTamanho.textContent = `TAM ${item.tamanho}`;
+          metaSecundaria.appendChild(parteTamanho);
+        }
+        metaLinha.append(metaPrimaria, metaSecundaria);
+        celula.appendChild(metaLinha);
+      } else {
+        celula.textContent = String(valor ?? "");
+      }
+    });
 
     // EAN
 
     const eans = eansDoItem(item);
     const celulaEAN = linha.insertCell();
+    celulaEAN.classList.add("abast-cell-ean");
 
     if (eans.length) {
       celulaEAN.className = "abast-eans";
@@ -7397,6 +7814,7 @@ function renderizarPendentes() {
     // POSIÇÕES: uma linha por local, sem repetir etiquetas e resumo.
     const posicoes = posicoesDoItem(item);
     const celulaPosicao = linha.insertCell();
+    celulaPosicao.classList.add("abast-cell-posicoes");
     const locais = ordenarLocaisDoItem(item);
 
     if (locais.length) {
@@ -7468,6 +7886,7 @@ function renderizarPendentes() {
     // SALDO NÃO CONFERIDO
 
     const celulaSaldo = linha.insertCell();
+    celulaSaldo.classList.add("abast-cell-saldo");
 
     const cadastrado =
       item.cadastrado === true || locais.length > 0;
@@ -7485,6 +7904,7 @@ function renderizarPendentes() {
     // QUANTIDADE PENDENTE
 
     const celulaQtd = linha.insertCell();
+    celulaQtd.classList.add("abast-cell-pendente");
 
     celulaQtd.textContent =
       Number(item.quantidade || 0).toLocaleString("pt-BR");
@@ -7494,6 +7914,7 @@ function renderizarPendentes() {
     // BOTÕES
 
     const celulaAcoes = linha.insertCell();
+    celulaAcoes.classList.add("abast-cell-acoes");
     const acoes = document.createElement("div");
 
     acoes.className = "actions";
@@ -7525,7 +7946,7 @@ function renderizarPendentes() {
 
     // SELEÇÃO PARA OPERAÇÕES EM LOTE
     const celulaSelecao = linha.insertCell();
-    celulaSelecao.className = "abast-celula-selecao";
+    celulaSelecao.className = "abast-celula-selecao abast-cell-selecao";
     const checkSelecao = document.createElement("input");
     checkSelecao.type = "checkbox";
     checkSelecao.className = "abast-check-item";
@@ -7542,6 +7963,10 @@ function renderizarPendentes() {
       atualizarControlesSelecaoPendentes(filtrados);
     });
     celulaSelecao.appendChild(checkSelecao);
+
+    // O gesto existe somente no layout mobile. No desktop os botões continuam
+    // chamando exatamente a mesma função abrirConfirmacao(item, tipo).
+    axionMobileAnexarSwipe(linha, item);
   }
 
   atualizarControlesSelecaoPendentes(filtrados);
@@ -8728,6 +9153,10 @@ axionRestaurarSessao();
 
 
 </script>
+
+
+
+
 
 
 
