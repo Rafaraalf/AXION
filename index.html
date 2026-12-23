@@ -6114,6 +6114,221 @@ input::placeholder,textarea::placeholder{color:#a9c1d9!important;opacity:1!impor
 }
 </style>
 
+
+<style>
+/* AXION V6 | Desktop: tabela compacta e posições com rolagem interna.
+   Este bloco é estritamente desktop. O layout mobile V5 permanece intacto. */
+@media (min-width: 761px) {
+  #page-abastecimento .table-wrap {
+    overflow-x: auto !important;
+    overflow-y: visible !important;
+    scrollbar-width: thin;
+    scrollbar-color: #3e82ad #0b2034;
+  }
+
+  #page-abastecimento .table-wrap > .data-table {
+    width: 100% !important;
+    min-width: max(100%, 1320px) !important;
+    table-layout: fixed !important;
+    border-collapse: separate !important;
+    border-spacing: 0 !important;
+  }
+
+  /* Rebalanceia as colunas para dar espaço real à localização física. */
+  #page-abastecimento .data-table th:nth-child(1),
+  #page-abastecimento .data-table td:nth-child(1) { width: 4% !important; }
+  #page-abastecimento .data-table th:nth-child(2),
+  #page-abastecimento .data-table td:nth-child(2) { width: 7% !important; }
+  #page-abastecimento .data-table th:nth-child(3),
+  #page-abastecimento .data-table td:nth-child(3) { width: 12% !important; }
+  #page-abastecimento .data-table th:nth-child(4),
+  #page-abastecimento .data-table td:nth-child(4) { width: 7% !important; }
+  #page-abastecimento .data-table th:nth-child(5),
+  #page-abastecimento .data-table td:nth-child(5) { width: 7% !important; }
+  #page-abastecimento .data-table th:nth-child(6),
+  #page-abastecimento .data-table td:nth-child(6) { width: 4% !important; }
+  #page-abastecimento .data-table th:nth-child(7),
+  #page-abastecimento .data-table td:nth-child(7) { width: 8% !important; }
+  #page-abastecimento .data-table th:nth-child(8),
+  #page-abastecimento .data-table td:nth-child(8) { width: 18% !important; }
+  #page-abastecimento .data-table th:nth-child(9),
+  #page-abastecimento .data-table td:nth-child(9) { width: 4% !important; }
+  #page-abastecimento .data-table th:nth-child(10),
+  #page-abastecimento .data-table td:nth-child(10) { width: 5% !important; }
+  #page-abastecimento .data-table th:nth-child(11),
+  #page-abastecimento .data-table td:nth-child(11) { width: 20% !important; }
+  #page-abastecimento .data-table th:nth-child(12),
+  #page-abastecimento .data-table td:nth-child(12) { width: 4% !important; }
+
+  #page-abastecimento .data-table thead th {
+    vertical-align: middle !important;
+    text-align: center !important;
+    padding: 12px 8px !important;
+    line-height: 1.3 !important;
+    white-space: normal !important;
+  }
+
+  #page-abastecimento .data-table tbody tr.abast-item-row {
+    height: auto !important;
+    min-height: 66px !important;
+    background: rgba(12, 34, 55, .76) !important;
+    transition: background-color 160ms ease, box-shadow 160ms ease !important;
+  }
+  #page-abastecimento .data-table tbody tr.abast-item-row:nth-child(even) {
+    background: rgba(17, 47, 72, .72) !important;
+  }
+  #page-abastecimento .data-table tbody tr.abast-item-row:hover {
+    background: rgba(28, 69, 99, .74) !important;
+  }
+  #page-abastecimento .data-table tbody tr.abast-item-row > td {
+    vertical-align: middle !important;
+    padding: 9px 8px !important;
+    line-height: 1.35 !important;
+  }
+
+  /* Cada localização vira uma linha compacta; várias posições não esticam
+     a linha inteira do produto. A lista rola dentro da própria célula. */
+  #page-abastecimento .data-table tbody tr.abast-item-row > td.abast-cell-posicoes {
+    vertical-align: top !important;
+    padding: 7px 7px !important;
+    min-width: 0 !important;
+  }
+  #page-abastecimento .abast-local-list {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 4px !important;
+    width: 100% !important;
+    max-height: 132px !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    padding: 1px 4px 1px 1px !important;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: #397ba3 rgba(5, 20, 34, .35);
+  }
+  #page-abastecimento .abast-local-item {
+    display: grid !important;
+    grid-template-columns: minmax(32px, 1fr) auto auto auto !important;
+    align-items: center !important;
+    justify-content: initial !important;
+    gap: 4px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding: 4px 5px !important;
+    border: 1px solid rgba(91, 147, 181, .22) !important;
+    border-radius: 7px !important;
+    background: linear-gradient(100deg, rgba(12, 38, 59, .94), rgba(17, 49, 73, .82)) !important;
+    box-sizing: border-box !important;
+  }
+  #page-abastecimento .abast-local-name {
+    display: block !important;
+    min-width: 0 !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    white-space: nowrap !important;
+    color: #e2f1fb !important;
+    font-size: 9px !important;
+    line-height: 1.2 !important;
+    font-weight: 800 !important;
+  }
+  #page-abastecimento .abast-local-store {
+    justify-self: end !important;
+    padding: 2px 4px !important;
+    border-radius: 5px !important;
+    font-size: 8px !important;
+    line-height: 1.2 !important;
+  }
+  #page-abastecimento .abast-local-qty {
+    font-size: 9px !important;
+    line-height: 1.2 !important;
+    white-space: nowrap !important;
+  }
+  /* Sobrescreve o estilo antigo que forçava as ferramentas a ocupar 100%
+     da linha e empilhava Alterar saldo / Zerar em cada local. */
+  #page-abastecimento .abast-local-tools {
+    display: flex !important;
+    flex: 0 0 auto !important;
+    flex-basis: auto !important;
+    width: auto !important;
+    max-width: none !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    flex-wrap: nowrap !important;
+    gap: 3px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    float: none !important;
+  }
+  #page-abastecimento .abast-local-tools button {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: auto !important;
+    min-width: 0 !important;
+    min-height: 23px !important;
+    height: 23px !important;
+    margin: 0 !important;
+    padding: 2px 5px !important;
+    border-radius: 5px !important;
+    font-size: 8px !important;
+    line-height: 1 !important;
+    white-space: nowrap !important;
+  }
+
+  #page-abastecimento .data-table tbody tr.abast-item-row > td.abast-cell-ean .abast-ean-list {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    gap: 4px !important;
+    max-height: 72px !important;
+    overflow-y: auto !important;
+  }
+  #page-abastecimento .data-table tbody tr.abast-item-row > td.abast-cell-acoes .actions {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex-wrap: nowrap !important;
+    gap: 7px !important;
+    width: 100% !important;
+  }
+  #page-abastecimento .data-table tbody tr.abast-item-row > td.abast-cell-acoes .btn-ok,
+  #page-abastecimento .data-table tbody tr.abast-item-row > td.abast-cell-acoes .btn-se {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex: 1 1 0 !important;
+    width: auto !important;
+    min-width: 68px !important;
+    min-height: 34px !important;
+    margin: 0 !important;
+    padding: 7px 10px !important;
+    font-size: 10px !important;
+  }
+  #page-abastecimento .data-table tbody tr.abast-item-row > td.abast-cell-selecao {
+    text-align: center !important;
+    vertical-align: middle !important;
+  }
+  #page-abastecimento .data-table tbody tr.abast-item-row > td.abast-cell-selecao input {
+    width: 17px !important;
+    height: 17px !important;
+    margin: 0 auto !important;
+  }
+
+  /* Scrollbar discreta para a lista interna de posições. */
+  #page-abastecimento .abast-local-list::-webkit-scrollbar { width: 5px; }
+  #page-abastecimento .abast-local-list::-webkit-scrollbar-track {
+    background: rgba(5, 20, 34, .28);
+    border-radius: 8px;
+  }
+  #page-abastecimento .abast-local-list::-webkit-scrollbar-thumb {
+    background: rgba(72, 147, 190, .58);
+    border-radius: 8px;
+  }
+}
+</style>
+
 </head>
 <body>
 <div aria-label="Carregando dados" aria-live="polite" id="axion-loading" role="status">
