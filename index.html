@@ -4835,6 +4835,7 @@ input::placeholder,textarea::placeholder{color:#a9c1d9!important;opacity:1!impor
 </tbody>
 </table>
 </div>
+<div id="listaPendentesMobile" class="ax-pendentes-mobile" aria-label="Lista compacta de abastecimento"></div>
 <p class="status-line" style="margin-top:16px">
             * Saldo cadastrado, ainda não conferido por inventário.
             Não impede o abastecimento.
@@ -7064,6 +7065,61 @@ function axionImprimirAbastecimento() {
   }
   @media print { .acoes { display:none; } }
 </style>
+
+<style id="axion-mobile-swipe-list">
+/* AXION mobile: lista compacta e gestos exclusivos para telas touch */
+.ax-pendentes-mobile { display:none; }
+@media (max-width:760px) {
+  #page-abastecimento .table-wrap { display:none !important; }
+  #page-abastecimento .ax-pendentes-mobile {
+    display:grid; gap:9px; width:100%; margin-top:10px;
+  }
+  .ax-swipe-card {
+    position:relative; overflow:hidden; border:1px solid #315575;
+    border-radius:14px; background:#0b1b2d; isolation:isolate;
+  }
+  .ax-swipe-reveal {
+    position:absolute; inset:0; display:grid; grid-template-columns:1fr 1fr;
+    align-items:stretch; overflow:hidden;
+  }
+  .ax-swipe-label {
+    display:flex; align-items:center; font-size:14px; font-weight:900;
+    color:#fff; padding:12px;
+  }
+  .ax-swipe-label-ok { justify-content:flex-start; background:linear-gradient(90deg,#08794f,#075d43); }
+  .ax-swipe-label-se { justify-content:flex-end; background:linear-gradient(90deg,#7d1d31,#a51e43); }
+  .ax-swipe-content {
+    position:relative; z-index:1; display:flex; flex-direction:column;
+    gap:7px; min-width:0; padding:12px; border-left:4px solid #22b9e9;
+    background:linear-gradient(145deg,#132d47,#0d2035);
+    touch-action:pan-y; will-change:transform; user-select:none; -webkit-user-select:none;
+  }
+  .ax-mobile-card-top { display:flex; align-items:flex-start; justify-content:space-between; gap:9px; }
+  .ax-mobile-description { min-width:0; color:#f2f8ff; font-size:14px; line-height:1.3; font-weight:850; overflow-wrap:anywhere; }
+  .ax-mobile-pending { flex-shrink:0; padding:4px 7px; border:1px solid #9a641d; border-radius:7px; background:#493319; color:#ffd083; font-size:10px; font-weight:850; white-space:nowrap; }
+  .ax-mobile-meta,.ax-mobile-variant { color:#c2d3e3; font-size:11px; line-height:1.35; overflow-wrap:anywhere; }
+  .ax-mobile-variant { color:#9eb8ce; }
+  .ax-mobile-summary { display:flex; justify-content:flex-end; color:#58d9f7; font-size:12px; font-weight:850; padding-top:2px; }
+  .ax-mobile-details { border-top:1px solid #294963; padding-top:7px; color:#d7e7f4; }
+  .ax-mobile-details summary { color:#55c9f1; font-size:11px; font-weight:800; cursor:pointer; padding:3px 0; touch-action:manipulation; }
+  .ax-mobile-details-body { display:grid; gap:7px; padding-top:8px; }
+  .ax-mobile-detail-line { color:#afc4d7; font-size:11px; line-height:1.45; overflow-wrap:anywhere; }
+  .ax-mobile-detail-heading { color:#8daec7; font-size:10px; letter-spacing:.05em; }
+  .ax-mobile-location { display:grid; gap:7px; padding:8px; border:1px solid #294b67; border-radius:9px; background:#102940; color:#d9e9f6; font-size:11px; }
+  .ax-mobile-location-tools { display:flex; gap:7px; }
+  .ax-mobile-location-tools button { min-height:34px; padding:6px 9px; border:1px solid #315c7a; border-radius:7px; background:#173b58; color:#72d7f7; font-size:11px; font-weight:750; }
+  .ax-mobile-location-tools button.abast-zerar { border-color:#873d4a; background:#48232e; color:#ffc2cb; }
+  .ax-mobile-card-footer { display:flex; align-items:center; justify-content:space-between; gap:8px; padding-top:7px; border-top:1px solid #294963; }
+  .ax-mobile-select { display:flex; align-items:center; gap:7px; color:#a9c2d7; font-size:11px; font-weight:700; }
+  .ax-mobile-select input { width:18px; height:18px; accent-color:#22b9e9; }
+  .ax-mobile-swipe-hint { color:#7896af; font-size:10px; font-weight:800; letter-spacing:.02em; white-space:nowrap; }
+  .ax-mobile-empty { padding:22px 14px; border:1px dashed #315575; border-radius:12px; color:#9fb5c9; text-align:center; font-size:13px; }
+}
+@media (min-width:761px) {
+  #page-abastecimento .ax-pendentes-mobile { display:none !important; }
+}
+</style>
+
 </head>
 <body>
 <div class="acoes"><button onclick="window.print()">Imprimir / Salvar como PDF</button></div>
@@ -7091,6 +7147,187 @@ function axionImprimirAbastecimento() {
   janela.document.close();
 }
 
+function renderizarPendentesMobile(filtrados) {
+  const lista = $("listaPendentesMobile");
+  if (!lista) return;
+  lista.replaceChildren();
+
+  if (!filtrados.length) {
+    const vazio = document.createElement("div");
+    vazio.className = "ax-mobile-empty";
+    vazio.textContent = $("buscaPendentes").value.trim()
+      ? "Nenhum produto encontrado."
+      : "Nenhum abastecimento pendente.";
+    lista.appendChild(vazio);
+    return;
+  }
+
+  for (const item of filtrados) {
+    const card = document.createElement("article");
+    card.className = "ax-swipe-card";
+
+    const fundo = document.createElement("div");
+    fundo.className = "ax-swipe-reveal";
+    const acaoOk = document.createElement("span");
+    acaoOk.className = "ax-swipe-label ax-swipe-label-ok";
+    acaoOk.textContent = "✓ OK";
+    const acaoSe = document.createElement("span");
+    acaoSe.className = "ax-swipe-label ax-swipe-label-se";
+    acaoSe.textContent = "S/E";
+    fundo.append(acaoOk, acaoSe);
+
+    const conteudo = document.createElement("div");
+    conteudo.className = "ax-swipe-content";
+
+    const topo = document.createElement("div");
+    topo.className = "ax-mobile-card-top";
+    const descricao = document.createElement("strong");
+    descricao.className = "ax-mobile-description";
+    descricao.textContent = item.descricao || item.marca || item.ref || "Produto sem descrição";
+    const pendente = document.createElement("span");
+    pendente.className = "ax-mobile-pending";
+    pendente.textContent = `${Number(item.quantidade || 0).toLocaleString("pt-BR")} pend.`;
+    topo.append(descricao, pendente);
+
+    const linhaMarca = document.createElement("div");
+    linhaMarca.className = "ax-mobile-meta";
+    linhaMarca.textContent = `${item.marca || "Marca —"} · REF: ${item.ref || "—"}`;
+
+    const linhaVariante = document.createElement("div");
+    linhaVariante.className = "ax-mobile-variant";
+    linhaVariante.textContent = `Loja ${item.loja || "—"} · ${item.cor || "Cor —"} · Tam. ${item.tamanho || "—"}`;
+
+    const resumo = document.createElement("div");
+    resumo.className = "ax-mobile-summary";
+    const locais = ordenarLocaisDoItem(item);
+    const temSaldo = item.cadastrado === true || locais.length > 0;
+    const saldo = document.createElement("span");
+    saldo.textContent = `Saldo: ${temSaldo && Number.isFinite(Number(item.saldoTotal)) ? Number(item.saldoTotal).toLocaleString("pt-BR") : "—"}`;
+    resumo.appendChild(saldo);
+
+    const detalhes = document.createElement("details");
+    detalhes.className = "ax-mobile-details";
+    const abrir = document.createElement("summary");
+    abrir.textContent = "Detalhes, EAN e posições";
+    detalhes.appendChild(abrir);
+
+    const corpoDetalhes = document.createElement("div");
+    corpoDetalhes.className = "ax-mobile-details-body";
+
+    const eans = eansDoItem(item);
+    const ean = document.createElement("div");
+    ean.className = "ax-mobile-detail-line";
+    ean.textContent = `EAN: ${eans.length ? eans.join(" · ") : "Não cadastrado"}`;
+    corpoDetalhes.appendChild(ean);
+
+    const tituloLocais = document.createElement("strong");
+    tituloLocais.className = "ax-mobile-detail-heading";
+    tituloLocais.textContent = "POSIÇÕES / LOCAIS";
+    corpoDetalhes.appendChild(tituloLocais);
+
+    if (locais.length) {
+      for (const local of locais) {
+        const localLinha = document.createElement("div");
+        localLinha.className = "ax-mobile-location";
+        const nome = document.createElement("span");
+        nome.textContent = `${local.posicao || "Sem posição"} · Loja ${local.loja || "—"} · ${Number(local.saldo ?? local.quantidade ?? 0)} un.`;
+        localLinha.appendChild(nome);
+
+        const ferramentas = document.createElement("div");
+        ferramentas.className = "ax-mobile-location-tools";
+        const editar = document.createElement("button");
+        editar.type = "button";
+        editar.textContent = "Alterar saldo";
+        editar.disabled = enviandoMovimento || !Number.isSafeInteger(Number(local.id)) || Number(local.id) < 1;
+        editar.addEventListener("click", () => axionEditarSaldoPosicao(item, local));
+        const zerar = document.createElement("button");
+        zerar.type = "button";
+        zerar.className = "abast-zerar";
+        zerar.textContent = "Zerar";
+        zerar.disabled = enviandoMovimento || !Number.isSafeInteger(Number(local.id)) || Number(local.id) < 1;
+        zerar.addEventListener("click", () => axionZerarSaldoPosicao(item, local));
+        ferramentas.append(editar, zerar);
+        localLinha.appendChild(ferramentas);
+        corpoDetalhes.appendChild(localLinha);
+      }
+    } else {
+      const semLocal = document.createElement("div");
+      semLocal.className = "ax-mobile-detail-line";
+      semLocal.textContent = "Sem posição cadastrada";
+      corpoDetalhes.appendChild(semLocal);
+    }
+
+    detalhes.appendChild(corpoDetalhes);
+
+    const rodape = document.createElement("div");
+    rodape.className = "ax-mobile-card-footer";
+    const selecionarLabel = document.createElement("label");
+    selecionarLabel.className = "ax-mobile-select";
+    const check = document.createElement("input");
+    check.type = "checkbox";
+    check.className = "abast-check-item";
+    check.checked = pendentesSelecionados.has(chavePendente(item));
+    check.disabled = enviandoMovimento;
+    check.setAttribute("aria-label", `Selecionar ${item.descricao || item.ref || "produto"}`);
+    check.addEventListener("change", () => {
+      const chave = chavePendente(item);
+      if (check.checked) pendentesSelecionados.add(chave);
+      else pendentesSelecionados.delete(chave);
+      atualizarControlesSelecaoPendentes(filtrados);
+    });
+    const textoSelecionar = document.createElement("span");
+    textoSelecionar.textContent = "Selecionar";
+    selecionarLabel.append(check, textoSelecionar);
+    const dica = document.createElement("span");
+    dica.className = "ax-mobile-swipe-hint";
+    dica.textContent = "← S/E  ·  OK →";
+    rodape.append(selecionarLabel, dica);
+
+    conteudo.append(topo, linhaMarca, linhaVariante, resumo, detalhes, rodape);
+    card.append(fundo, conteudo);
+    lista.appendChild(card);
+
+    // O gesto abre o mesmo modal usado pelos botões desktop; não envia direto.
+    let inicioX = 0, inicioY = 0, deslocamento = 0;
+    let arrastando = false, eixoHorizontal = false;
+
+    conteudo.addEventListener("pointerdown", event => {
+      if (event.pointerType === "mouse" && event.button !== 0) return;
+      if (event.target.closest("button, input, summary, a, select, textarea, label")) return;
+      inicioX = event.clientX;
+      inicioY = event.clientY;
+      deslocamento = 0;
+      arrastando = true;
+      eixoHorizontal = false;
+      conteudo.style.transition = "none";
+      try { conteudo.setPointerCapture(event.pointerId); } catch (_) {}
+    });
+
+    conteudo.addEventListener("pointermove", event => {
+      if (!arrastando) return;
+      const dx = event.clientX - inicioX;
+      const dy = event.clientY - inicioY;
+      if (!eixoHorizontal && Math.abs(dx) > 9 && Math.abs(dx) > Math.abs(dy) * 1.2) eixoHorizontal = true;
+      if (!eixoHorizontal) return;
+      deslocamento = Math.max(-132, Math.min(132, dx));
+      conteudo.style.transform = `translateX(${deslocamento}px)`;
+      event.preventDefault();
+    });
+
+    const finalizarGesto = () => {
+      if (!arrastando) return;
+      arrastando = false;
+      conteudo.style.transition = "transform 180ms ease";
+      conteudo.style.transform = "translateX(0)";
+      if (!eixoHorizontal || Math.abs(deslocamento) < 92 || enviandoMovimento || movimentoAtual) return;
+      abrirConfirmacao(item, deslocamento > 0 ? "OK" : "S/E");
+    };
+    conteudo.addEventListener("pointerup", finalizarGesto);
+    conteudo.addEventListener("pointercancel", finalizarGesto);
+    conteudo.addEventListener("lostpointercapture", finalizarGesto);
+  }
+}
+
 function renderizarPendentes() {
   const corpo = $("listaPendentes");
   const busca = $("buscaPendentes").value.trim();
@@ -7103,6 +7340,7 @@ function renderizarPendentes() {
       A.posicao.localeCompare(B.posicao, "pt-BR", { numeric: true });
   });
 
+  renderizarPendentesMobile(filtrados);
   corpo.replaceChildren();
 
   if (!filtrados.length) {
