@@ -5123,6 +5123,358 @@ input::placeholder,textarea::placeholder{color:#a9c1d9!important;opacity:1!impor
 }
 </style>
 
+
+<style id="axion-mobile-v4-visual-refinement">
+/* AXION MOBILE V4 | hierarchy, compactness and tactile polish.
+   Scoped to the mobile replenishment screen. Desktop and business logic are untouched. */
+@media (max-width:760px) {
+  #page-abastecimento > .panel {
+    padding:12px 10px 18px !important;
+    border-radius:18px !important;
+    background:linear-gradient(155deg,rgba(17,42,66,.96),rgba(8,22,39,.98)) !important;
+    border-color:rgba(83,145,185,.25) !important;
+    box-shadow:0 16px 35px rgba(0,0,0,.18),inset 0 1px 0 rgba(255,255,255,.035) !important;
+  }
+  #page-abastecimento > .panel > h2 {
+    margin:0 0 11px !important;
+    font-size:15px !important;
+    letter-spacing:.01em !important;
+  }
+  #page-abastecimento .toolbar {
+    gap:8px !important;
+    margin-bottom:10px !important;
+  }
+  #page-abastecimento #buscaPendentes {
+    min-height:43px !important;
+    border-radius:12px !important;
+    padding:11px 13px !important;
+    background:rgba(3,16,30,.74) !important;
+    border-color:rgba(93,159,198,.30) !important;
+    box-shadow:inset 0 1px 3px rgba(0,0,0,.18) !important;
+  }
+  #page-abastecimento #atualizarPendentes,
+  #page-abastecimento #imprimirAbastecimento {
+    min-height:39px !important;
+    border-radius:10px !important;
+    font-size:11px !important;
+    padding:8px 10px !important;
+  }
+  #page-abastecimento #estadoPendentes {
+    display:inline-flex !important;
+    align-items:center !important;
+    width:max-content !important;
+    max-width:100% !important;
+    margin:0 0 9px !important;
+    padding:5px 9px !important;
+    border:1px solid rgba(67,154,197,.22) !important;
+    border-radius:999px !important;
+    background:rgba(11,39,61,.56) !important;
+    color:#b8d8ed !important;
+    font-size:10px !important;
+    line-height:1.25 !important;
+    font-weight:700 !important;
+  }
+  #page-abastecimento .abast-mobile-hint {
+    display:flex !important;
+    align-items:center !important;
+    justify-content:center !important;
+    min-height:29px !important;
+    margin:0 0 10px !important;
+    padding:6px 9px !important;
+    border:1px solid rgba(62,151,194,.20) !important;
+    border-radius:9px !important;
+    background:rgba(8,34,54,.52) !important;
+    color:#a8c9df !important;
+    font-size:9px !important;
+    line-height:1.3 !important;
+    letter-spacing:.015em !important;
+    text-align:center !important;
+  }
+
+  /* The bulk controls become a slim utility bar. Batch actions appear only
+     after at least one product is selected. */
+  #page-abastecimento .abast-selecao-toolbar {
+    display:grid !important;
+    grid-template-columns:minmax(0,1fr) auto !important;
+    align-items:center !important;
+    gap:5px 9px !important;
+    margin:0 0 10px !important;
+    padding:8px 10px !important;
+    min-height:39px !important;
+    border:1px solid rgba(79,147,188,.22) !important;
+    border-radius:11px !important;
+    background:linear-gradient(100deg,rgba(10,33,53,.78),rgba(12,28,47,.76)) !important;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.025) !important;
+  }
+  #page-abastecimento .abast-selecionar-visiveis {
+    min-width:0 !important;
+    gap:7px !important;
+    color:#d7e9f6 !important;
+    font-size:10px !important;
+    font-weight:750 !important;
+  }
+  #page-abastecimento .abast-selecionar-visiveis input {
+    width:17px !important;
+    height:17px !important;
+    flex:0 0 17px !important;
+  }
+  #page-abastecimento .abast-contador-selecao {
+    color:#8eabc2 !important;
+    font-size:9px !important;
+    font-variant-numeric:tabular-nums !important;
+  }
+  #page-abastecimento .abast-acoes-lote {
+    display:none !important;
+    grid-column:1/-1 !important;
+    grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+    width:100% !important;
+    gap:7px !important;
+    margin:3px 0 0 !important;
+  }
+  #page-abastecimento .abast-selecao-toolbar.has-selection .abast-acoes-lote {
+    display:grid !important;
+    animation:axV4SlideIn 180ms ease-out both !important;
+  }
+  #page-abastecimento .abast-acoes-lote button {
+    min-height:36px !important;
+    padding:7px 8px !important;
+    border-radius:9px !important;
+    font-size:10px !important;
+    font-weight:800 !important;
+    line-height:1.2 !important;
+  }
+
+  /* Product cards: quieter surface, stronger hierarchy and less height. */
+  #page-abastecimento .table-wrap > .data-table tbody {
+    gap:8px !important;
+  }
+  #page-abastecimento .table-wrap > .data-table tbody tr.abast-item-row {
+    grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(57px,auto) !important;
+    grid-template-areas:
+      "descricao descricao descricao"
+      "saldo pendente selecao" !important;
+    gap:6px 8px !important;
+    padding:9px 10px !important;
+    border:1px solid rgba(91,157,197,.30) !important;
+    border-left:3px solid #35b9e9 !important;
+    border-radius:13px !important;
+    background:linear-gradient(145deg,rgba(16,42,65,.94),rgba(8,25,43,.98)) !important;
+    box-shadow:0 5px 13px rgba(0,0,0,.13),inset 0 1px 0 rgba(255,255,255,.035) !important;
+  }
+  #page-abastecimento .table-wrap > .data-table tbody tr.abast-item-row > td.abast-cell-descricao {
+    padding-bottom:6px !important;
+    border-bottom:1px solid rgba(114,163,196,.17) !important;
+  }
+  #page-abastecimento .abast-mobile-title-line {
+    gap:8px !important;
+  }
+  #page-abastecimento .abast-mobile-product-name {
+    font-size:12px !important;
+    font-weight:850 !important;
+    line-height:1.2 !important;
+    letter-spacing:.008em !important;
+    white-space:nowrap !important;
+    overflow:hidden !important;
+    text-overflow:ellipsis !important;
+  }
+  #page-abastecimento .abast-mobile-meta {
+    margin-top:4px !important;
+    overflow:hidden !important;
+  }
+  #page-abastecimento .abast-mobile-meta-line:not(.subline) {
+    flex-wrap:nowrap !important;
+    gap:3px 7px !important;
+    overflow:hidden !important;
+    white-space:nowrap !important;
+  }
+  #page-abastecimento .abast-mobile-meta-line:not(.subline) span {
+    flex:0 0 auto !important;
+    max-width:100% !important;
+    font-size:8px !important;
+    line-height:1.2 !important;
+    color:#9fbcd0 !important;
+  }
+  #page-abastecimento .abast-mobile-meta-line:not(.subline) .ax-meta-brand {
+    color:#c8edff !important;
+  }
+  #page-abastecimento .table-wrap > .data-table tbody tr.abast-item-row.is-expanded .abast-mobile-product-name {
+    white-space:normal !important;
+    overflow:visible !important;
+    text-overflow:clip !important;
+  }
+  #page-abastecimento .table-wrap > .data-table tbody tr.abast-item-row.is-expanded .abast-mobile-meta-line.subline {
+    display:flex !important;
+    margin-top:5px !important;
+    padding-top:5px !important;
+  }
+  #page-abastecimento .table-wrap > .data-table tbody tr.abast-item-row .abast-mobile-toggle {
+    width:28px !important;
+    min-width:28px !important;
+    height:28px !important;
+    min-height:28px !important;
+    flex-basis:28px !important;
+    border:1px solid rgba(91,174,216,.35) !important;
+    border-radius:9px !important;
+    background:linear-gradient(145deg,#17415d,#102b43) !important;
+    color:#a5e5ff !important;
+    font-size:17px !important;
+    box-shadow:0 2px 7px rgba(0,0,0,.14),inset 0 1px 0 rgba(255,255,255,.07) !important;
+  }
+
+  /* Compact horizontal metric chips. Labels sit beside values, not above them. */
+  #page-abastecimento .table-wrap > .data-table tbody tr.abast-item-row > td.abast-cell-saldo,
+  #page-abastecimento .table-wrap > .data-table tbody tr.abast-item-row > td.abast-cell-pendente {
+    display:flex !important;
+    flex-direction:row !important;
+    align-items:center !important;
+    justify-content:center !important;
+    gap:5px !important;
+    min-height:30px !important;
+    padding:4px 6px !important;
+    border-radius:8px !important;
+    font-size:12px !important;
+    line-height:1 !important;
+    font-weight:900 !important;
+  }
+  #page-abastecimento .table-wrap > .data-table tbody tr.abast-item-row > td.abast-cell-saldo::before,
+  #page-abastecimento .table-wrap > .data-table tbody tr.abast-item-row > td.abast-cell-pendente::before {
+    display:inline !important;
+    margin:0 !important;
+    font-size:7px !important;
+    letter-spacing:.06em !important;
+    opacity:.78 !important;
+  }
+  #page-abastecimento .table-wrap > .data-table tbody tr.abast-item-row > td.abast-cell-pendente::before {
+    content:"PEND." !important;
+  }
+  #page-abastecimento .table-wrap > .data-table tbody tr.abast-item-row > td.abast-cell-selecao {
+    min-height:30px !important;
+    justify-content:flex-end !important;
+    gap:4px !important;
+    font-size:8px !important;
+    letter-spacing:.015em !important;
+    color:#91abc0 !important;
+  }
+  #page-abastecimento .table-wrap > .data-table tbody tr.abast-item-row > td.abast-cell-selecao::before {
+    content:"MARCAR" !important;
+    font-size:7px !important;
+    margin:0 1px 0 0 !important;
+  }
+  #page-abastecimento .table-wrap > .data-table tbody tr.abast-item-row .abast-check-item {
+    width:17px !important;
+    height:17px !important;
+    flex:0 0 17px !important;
+  }
+
+  /* Expanded section: organized detail panel with a soft reveal. */
+  #page-abastecimento .table-wrap > .data-table tbody tr.abast-item-row.is-expanded {
+    grid-template-areas:
+      "descricao descricao descricao"
+      "saldo pendente selecao"
+      "ean ean ean"
+      "posicoes posicoes posicoes"
+      "acoes acoes acoes" !important;
+    padding-bottom:11px !important;
+    border-color:rgba(67,177,224,.52) !important;
+    background:linear-gradient(150deg,rgba(18,51,77,.98),rgba(8,26,44,.99)) !important;
+    box-shadow:0 11px 26px rgba(0,0,0,.22),0 0 0 1px rgba(56,189,248,.10) !important;
+  }
+  #page-abastecimento .table-wrap > .data-table tbody tr.abast-item-row.is-expanded > td.abast-cell-ean,
+  #page-abastecimento .table-wrap > .data-table tbody tr.abast-item-row.is-expanded > td.abast-cell-posicoes,
+  #page-abastecimento .table-wrap > .data-table tbody tr.abast-item-row.is-expanded > td.abast-cell-acoes {
+    animation:axV4DetailIn 190ms cubic-bezier(.2,.75,.25,1) both !important;
+  }
+  #page-abastecimento .table-wrap > .data-table tbody tr.abast-item-row.is-expanded > td.abast-cell-ean {
+    display:block !important;
+    margin-top:1px !important;
+    padding:8px 0 2px !important;
+    border-top:1px solid rgba(114,163,196,.16) !important;
+  }
+  #page-abastecimento .table-wrap > .data-table tbody tr.abast-item-row.is-expanded > td.abast-cell-ean::before,
+  #page-abastecimento .table-wrap > .data-table tbody tr.abast-item-row.is-expanded > td.abast-cell-posicoes::before {
+    margin-bottom:7px !important;
+    color:#8fb5ce !important;
+    font-size:8px !important;
+    letter-spacing:.10em !important;
+  }
+  #page-abastecimento .table-wrap > .data-table tbody tr.abast-item-row.is-expanded > td.abast-cell-posicoes {
+    margin-top:1px !important;
+    padding:9px !important;
+    border:1px solid rgba(80,148,188,.30) !important;
+    border-radius:10px !important;
+    background:linear-gradient(145deg,rgba(5,22,38,.76),rgba(9,31,50,.85)) !important;
+  }
+  #page-abastecimento .table-wrap > .data-table tbody tr.abast-item-row.is-expanded > td.abast-cell-posicoes .abast-local-list {
+    gap:6px !important;
+  }
+  #page-abastecimento .table-wrap > .data-table tbody tr.abast-item-row.is-expanded > td.abast-cell-posicoes .abast-local-item {
+    grid-template-columns:minmax(0,1fr) auto auto !important;
+    gap:6px !important;
+    padding:8px 9px !important;
+    border-radius:8px !important;
+    background:rgba(18,48,71,.72) !important;
+    border-color:rgba(76,137,173,.27) !important;
+  }
+  #page-abastecimento .table-wrap > .data-table tbody tr.abast-item-row.is-expanded > td.abast-cell-posicoes .abast-local-tools {
+    padding-top:3px !important;
+  }
+  #page-abastecimento .table-wrap > .data-table tbody tr.abast-item-row.is-expanded > td.abast-cell-posicoes .abast-local-tools button {
+    min-height:32px !important;
+    border-radius:8px !important;
+  }
+  #page-abastecimento .table-wrap > .data-table tbody tr.abast-item-row.is-expanded > td.abast-cell-acoes {
+    padding-top:8px !important;
+    border-top:1px solid rgba(114,163,196,.16) !important;
+  }
+  #page-abastecimento .table-wrap > .data-table tbody tr.abast-item-row.is-expanded > td.abast-cell-acoes::before {
+    content:"REGISTRAR RESULTADO" !important;
+    display:block !important;
+    margin:0 0 7px !important;
+    color:#8fb5ce !important;
+    font-size:8px !important;
+    font-weight:850 !important;
+    letter-spacing:.10em !important;
+  }
+  #page-abastecimento .table-wrap > .data-table tbody tr.abast-item-row.is-expanded > td.abast-cell-acoes .btn-ok,
+  #page-abastecimento .table-wrap > .data-table tbody tr.abast-item-row.is-expanded > td.abast-cell-acoes .btn-se {
+    min-height:37px !important;
+    border-radius:9px !important;
+    font-size:11px !important;
+    letter-spacing:.015em !important;
+  }
+
+  /* More deliberate swipe feedback, without covering the product title. */
+  #page-abastecimento .table-wrap > .data-table tbody tr.abast-item-row::before,
+  #page-abastecimento .table-wrap > .data-table tbody tr.abast-item-row::after {
+    top:50% !important;
+    padding:7px 9px !important;
+    border-radius:9px !important;
+    background:rgba(3,15,26,.90) !important;
+    box-shadow:0 4px 14px rgba(0,0,0,.25) !important;
+    backdrop-filter:blur(9px) !important;
+    font-size:9px !important;
+  }
+  #page-abastecimento .table-wrap > .data-table tbody tr.abast-item-row.ax-swipe-ok,
+  #page-abastecimento .table-wrap > .data-table tbody tr.abast-item-row.ax-swipe-se {
+    box-shadow:0 0 0 1px rgba(255,255,255,.07),0 8px 22px rgba(0,0,0,.20) !important;
+  }
+}
+@keyframes axV4DetailIn {
+  from { opacity:0; transform:translateY(-4px); }
+  to { opacity:1; transform:translateY(0); }
+}
+@keyframes axV4SlideIn {
+  from { opacity:0; transform:translateY(-4px); }
+  to { opacity:1; transform:translateY(0); }
+}
+@media (prefers-reduced-motion:reduce) {
+  #page-abastecimento .table-wrap > .data-table tbody tr.abast-item-row.is-expanded > td,
+  #page-abastecimento .abast-selecao-toolbar.has-selection .abast-acoes-lote {
+    animation:none !important;
+  }
+}
+</style>
+
 </head>
 <body>
 <div aria-label="Carregando dados" aria-live="polite" id="axion-loading" role="status">
@@ -5386,7 +5738,7 @@ input::placeholder,textarea::placeholder{color:#a9c1d9!important;opacity:1!impor
 <p class="status-line" id="estadoPendentes" role="status">
             Aguardando consulta...
           </p>
-<p class="abast-mobile-hint" id="abast-mobile-hint">Deslize para a direita para OK · para a esquerda para S/E. Toque na seta para ver os detalhes.</p>
+<p class="abast-mobile-hint" id="abast-mobile-hint">← S/E  ·  Arraste → OK  ·  Toque na seta para ver os detalhes.</p>
 <div class="table-wrap">
 <table class="data-table">
 <thead>
@@ -7334,6 +7686,11 @@ function atualizarControlesSelecaoPendentes(filtrados = null) {
   const selecionarVisiveis = $("abast-selecionar-visiveis");
 
   if (contador) contador.textContent = `${quantidade} selecionado(s)`;
+  const barraSelecao = document.querySelector("#page-abastecimento .abast-selecao-toolbar");
+  if (barraSelecao) {
+    barraSelecao.classList.toggle("has-selection", quantidade > 0);
+    barraSelecao.setAttribute("data-selection-count", String(quantidade));
+  }
   if (botaoOK) botaoOK.disabled = enviandoMovimento || quantidade === 0;
   if (botaoSE) botaoSE.disabled = enviandoMovimento || quantidade === 0;
 
@@ -7931,6 +8288,7 @@ function renderizarPendentes() {
         criarMeta(String(item.marca || ""), "ax-meta-brand");
         criarMeta(item.ref ? `REF ${item.ref}` : "");
         criarMeta(item.tamanho ? `TAM ${item.tamanho}` : "");
+        criarMeta(item.loja ? `LOJA ${item.loja}` : "");
 
         // Expandido: informações complementares que não precisam ocupar a lista.
         if (item.loja) {
