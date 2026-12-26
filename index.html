@@ -4744,6 +4744,28 @@ input::placeholder,textarea::placeholder{color:#a9c1d9!important;opacity:1!impor
   }
   #page-abastecimento .abast-mobile-meta-line.subline { color:#8faec4 !important; }
   #page-abastecimento .abast-mobile-meta-line .ax-meta-brand { color:#b9e8ff !important; font-weight:850 !important; }
+  #page-abastecimento .abast-mobile-meta-line .ax-meta-position {
+    display:inline-flex !important;
+    align-items:center !important;
+    padding:2px 6px !important;
+    border:1px solid rgba(56,189,248,.25) !important;
+    border-radius:6px !important;
+    background:rgba(14,116,144,.24) !important;
+    color:#8bdcff !important;
+    font-weight:850 !important;
+    white-space:nowrap !important;
+  }
+  #page-abastecimento .abast-mobile-meta-line .ax-meta-no-position {
+    display:inline-flex !important;
+    align-items:center !important;
+    padding:2px 6px !important;
+    border:1px solid rgba(245,158,11,.28) !important;
+    border-radius:6px !important;
+    background:rgba(120,75,12,.2) !important;
+    color:#fbbf24 !important;
+    font-weight:850 !important;
+    white-space:nowrap !important;
+  }
   #page-abastecimento .table-wrap > .data-table tbody tr.abast-item-row > td.abast-cell-loja,
   #page-abastecimento .table-wrap > .data-table tbody tr.abast-item-row > td.abast-cell-marca,
   #page-abastecimento .table-wrap > .data-table tbody tr.abast-item-row > td.abast-cell-ref,
@@ -9447,6 +9469,28 @@ function renderizarPendentes() {
         criarMeta(String(item.marca || ""), "ax-meta-brand");
         criarMeta(item.ref ? `REF ${item.ref}` : "");
         criarMeta(item.tamanho ? `TAM ${item.tamanho}` : "");
+
+        // Posição resumida sempre visível no cartão recolhido.
+        // Prioriza as localizações ordenadas e inclui eventuais posições
+        // recebidas no campo simples/legado do item.
+        const posicoesResumo = [...new Set([
+          ...ordenarLocaisDoItem(item).map(local =>
+            String(local?.posicao ?? "").trim()
+          ),
+          ...posicoesDoItem(item)
+        ])].filter(Boolean);
+
+        if (posicoesResumo.length === 1) {
+          criarMeta(`POS ${posicoesResumo[0]}`, "ax-meta-position");
+        } else if (posicoesResumo.length > 1) {
+          criarMeta(
+            `POS ${posicoesResumo[0]} +${posicoesResumo.length - 1}`,
+            "ax-meta-position"
+          );
+        } else {
+          criarMeta("SEM POS", "ax-meta-no-position");
+        }
+
         criarMeta(item.loja ? `LOJA ${item.loja}` : "");
 
         // Expandido: somente a cor fica nesta segunda linha.
@@ -10885,3 +10929,4 @@ axionRestaurarSessao();
 
 </body>
 </html>
+
