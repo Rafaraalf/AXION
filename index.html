@@ -5801,6 +5801,10 @@ input::placeholder,textarea::placeholder{color:#a9c1d9!important;opacity:1!impor
     color:#c5edff !important;
     font-weight:850 !important;
   }
+  #page-abastecimento .abast-mobile-meta-line:not(.subline) .ax-meta-color {
+    color:#86efac !important;
+    font-weight:800 !important;
+  }
   #page-abastecimento .abast-mobile-meta-line.subline { display:none !important; }
   #page-abastecimento .table-wrap > .data-table tbody tr.abast-item-row.is-expanded .abast-mobile-meta-line.subline {
     display:flex !important;
@@ -9469,6 +9473,8 @@ function renderizarPendentes() {
         criarMeta(String(item.marca || ""), "ax-meta-brand");
         criarMeta(item.ref ? `REF ${item.ref}` : "");
         criarMeta(item.tamanho ? `TAM ${item.tamanho}` : "");
+        // A cor também fica no resumo principal, visível com o cartão recolhido.
+        criarMeta(item.cor ? `COR ${item.cor}` : "", "ax-meta-color");
 
         // Posição resumida sempre visível no cartão recolhido.
         // Prioriza as localizações ordenadas e inclui eventuais posições
@@ -9493,14 +9499,8 @@ function renderizarPendentes() {
 
         criarMeta(item.loja ? `LOJA ${item.loja}` : "");
 
-        // Expandido: somente a cor fica nesta segunda linha.
-        // A loja já aparece na linha principal; repetir a informação criava
-        // um segundo alinhamento desnecessário no cartão mobile.
-        if (item.cor) {
-          const parteCor = document.createElement("span");
-          parteCor.textContent = `COR ${item.cor}`;
-          metaSecundaria.appendChild(parteCor);
-        }
+        // A cor já aparece no resumo principal, tanto recolhido quanto expandido.
+        // Mantém a linha secundária vazia para preservar a estrutura visual existente.
         metaLinha.append(metaPrimaria, metaSecundaria);
         celula.appendChild(metaLinha);
       } else {
