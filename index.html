@@ -6591,38 +6591,45 @@ input::placeholder,textarea::placeholder{color:#a9c1d9!important;opacity:1!impor
     letter-spacing:.10em !important;
     text-align:left !important;
   }
+  /* Descrição à esquerda, marca próxima dela e seta preservada à direita. */
   #page-abastecimento .abast-mobile-title-line {
     display:flex !important;
     align-items:center !important;
-    justify-content:space-between !important;
+    justify-content:flex-start !important;
     width:100% !important;
     min-width:0 !important;
-    gap:9px !important;
+    gap:8px !important;
   }
   #page-abastecimento .abast-mobile-product-name {
-    flex:1 1 auto !important;
+    flex:0 1 auto !important;
     min-width:0 !important;
+    max-width:calc(100% - 105px) !important;
     text-align:left !important;
-  }
-  #page-abastecimento .abast-mobile-brand-line {
-    display:flex !important;
-    align-items:center !important;
-    justify-content:center !important;
-    width:100% !important;
-    margin:5px 0 1px !important;
-    text-align:center !important;
+    white-space:nowrap !important;
+    overflow:hidden !important;
+    text-overflow:ellipsis !important;
   }
   #page-abastecimento .abast-mobile-title-brand {
     display:inline-block !important;
-    max-width:100% !important;
+    flex:0 1 auto !important;
+    min-width:0 !important;
+    max-width:110px !important;
+    margin-left:auto !important;
     color:#bfeaff !important;
     font-size:9px !important;
     line-height:1.2 !important;
     font-weight:900 !important;
-    letter-spacing:.035em !important;
-    text-align:center !important;
-    overflow-wrap:anywhere !important;
+    letter-spacing:.02em !important;
+    text-align:right !important;
+    white-space:nowrap !important;
+    overflow:hidden !important;
+    text-overflow:ellipsis !important;
   }
+  #page-abastecimento .abast-mobile-toggle {
+    flex:0 0 29px !important;
+    margin-left:0 !important;
+  }
+  #page-abastecimento .abast-mobile-brand-line { display:none !important; }
 }
 </style>
 </head>
@@ -9584,17 +9591,14 @@ function renderizarPendentes() {
           evento.stopPropagation();
           axionMobileAlternarDetalhes(linha, alternar);
         });
-        tituloLinha.append(tituloProduto, alternar);
-        celula.appendChild(tituloLinha);
-
-        // Marca centralizada em uma linha própria.
-        const marcaLinha = document.createElement("div");
-        marcaLinha.className = "abast-mobile-brand-line";
+        // Marca ao lado da descrição, alinhada à direita do espaço disponível.
+        // Assim ela fica próxima ao nome do produto, sem ocupar uma linha centralizada.
         const marcaProduto = document.createElement("span");
         marcaProduto.className = "abast-mobile-title-brand";
         marcaProduto.textContent = String(item.marca || "");
-        marcaLinha.appendChild(marcaProduto);
-        if (marcaProduto.textContent) celula.appendChild(marcaLinha);
+        if (marcaProduto.textContent) tituloLinha.appendChild(marcaProduto);
+        tituloLinha.appendChild(alternar);
+        celula.appendChild(tituloLinha);
 
         const metaLinha = document.createElement("div");
         metaLinha.className = "abast-mobile-meta";
