@@ -6603,7 +6603,8 @@ input::placeholder,textarea::placeholder{color:#a9c1d9!important;opacity:1!impor
   #page-abastecimento .abast-mobile-product-name {
     flex:0 1 auto !important;
     min-width:0 !important;
-    max-width:calc(100% - 105px) !important;
+    flex:1 1 auto !important;
+    max-width:none !important;
     text-align:left !important;
     white-space:nowrap !important;
     overflow:hidden !important;
@@ -6613,8 +6614,9 @@ input::placeholder,textarea::placeholder{color:#a9c1d9!important;opacity:1!impor
     display:inline-block !important;
     flex:0 1 auto !important;
     min-width:0 !important;
-    max-width:110px !important;
-    margin-left:auto !important;
+    flex:0 1 auto !important;
+    max-width:105px !important;
+    margin-left:8px !important;
     color:#bfeaff !important;
     font-size:9px !important;
     line-height:1.2 !important;
@@ -9591,8 +9593,10 @@ function renderizarPendentes() {
           evento.stopPropagation();
           axionMobileAlternarDetalhes(linha, alternar);
         });
-        // Marca ao lado da descrição, alinhada à direita do espaço disponível.
-        // Assim ela fica próxima ao nome do produto, sem ocupar uma linha centralizada.
+        // Ordem visual: descrição à esquerda, marca à direita e seta no extremo.
+        // A descrição precisa ser adicionada antes da marca para permanecer visível.
+        tituloLinha.appendChild(tituloProduto);
+
         const marcaProduto = document.createElement("span");
         marcaProduto.className = "abast-mobile-title-brand";
         marcaProduto.textContent = String(item.marca || "");
