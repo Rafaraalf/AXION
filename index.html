@@ -6831,6 +6831,115 @@ input::placeholder,textarea::placeholder{color:#a9c1d9!important;opacity:1!impor
 }
 </style>
 
+
+<style id="axion-mobile-layout-final-correction">
+@media (max-width:760px) {
+  /* Linha 1: loja à esquerda e marca à direita, na mesma altura. */
+  #page-abastecimento .abast-mobile-store-line {
+    display:flex !important;
+    flex-direction:row !important;
+    align-items:center !important;
+    justify-content:space-between !important;
+    gap:10px !important;
+    width:100% !important;
+    margin:0 0 7px !important;
+    text-align:initial !important;
+  }
+  #page-abastecimento .abast-mobile-store-name {
+    flex:0 0 auto !important;
+    text-align:left !important;
+    white-space:nowrap !important;
+  }
+  #page-abastecimento .abast-mobile-store-line .abast-mobile-title-brand {
+    display:block !important;
+    flex:0 1 auto !important;
+    max-width:48% !important;
+    margin:0 !important;
+    text-align:right !important;
+    white-space:nowrap !important;
+  }
+
+  /* Linha 2: descrição, referência, tamanho e expansão alinhados em uma linha. */
+  #page-abastecimento .abast-mobile-title-line {
+    display:grid !important;
+    grid-template-columns:minmax(0,1fr) auto auto 28px !important;
+    align-items:center !important;
+    justify-content:stretch !important;
+    gap:7px !important;
+    width:100% !important;
+    min-width:0 !important;
+  }
+  #page-abastecimento .abast-mobile-product-name {
+    display:block !important;
+    min-width:0 !important;
+    width:auto !important;
+    max-width:none !important;
+    text-align:left !important;
+    white-space:nowrap !important;
+    overflow:hidden !important;
+    text-overflow:ellipsis !important;
+    font-size:11px !important;
+    line-height:1.25 !important;
+  }
+  #page-abastecimento .abast-mobile-inline-ref,
+  #page-abastecimento .abast-mobile-inline-size {
+    display:block !important;
+    min-width:max-content !important;
+    text-align:right !important;
+    white-space:nowrap !important;
+    font-size:8px !important;
+    line-height:1.2 !important;
+    font-variant-numeric:tabular-nums !important;
+  }
+  #page-abastecimento .abast-mobile-toggle {
+    justify-self:end !important;
+    width:28px !important;
+    min-width:28px !important;
+    height:28px !important;
+    margin:0 !important;
+  }
+
+  /* Linha 3: cor à esquerda e posição à direita, sem centralização do conjunto. */
+  #page-abastecimento .abast-mobile-meta {
+    display:block !important;
+    width:100% !important;
+    min-width:0 !important;
+    margin:7px 0 0 !important;
+  }
+  #page-abastecimento .abast-mobile-meta-line:not(.subline) {
+    display:grid !important;
+    grid-template-columns:minmax(0,1fr) auto !important;
+    align-items:center !important;
+    justify-content:space-between !important;
+    gap:7px !important;
+    width:100% !important;
+    min-width:0 !important;
+    text-align:initial !important;
+  }
+  #page-abastecimento .abast-mobile-meta-line:not(.subline) .ax-meta-color {
+    display:block !important;
+    min-width:0 !important;
+    max-width:100% !important;
+    text-align:left !important;
+    white-space:normal !important;
+    overflow-wrap:anywhere !important;
+    font-size:8px !important;
+    line-height:1.25 !important;
+  }
+  #page-abastecimento .abast-mobile-meta-line:not(.subline) .ax-meta-position,
+  #page-abastecimento .abast-mobile-meta-line:not(.subline) .ax-meta-no-position {
+    justify-self:end !important;
+    display:inline-flex !important;
+    max-width:100% !important;
+    text-align:right !important;
+    white-space:normal !important;
+    overflow-wrap:anywhere !important;
+    font-size:8px !important;
+    line-height:1.25 !important;
+  }
+}
+</style>
+
 </head>
 <body>
 <div aria-label="Carregando dados" aria-live="polite" id="axion-loading" role="status">
