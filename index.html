@@ -9563,6 +9563,16 @@ function axionImprimirAbastecimento() {
 </table>
 <div class="rodape">* Saldo cadastrado, ainda não conferido por inventário. Este relatório representa os produtos exibidos no momento da impressão.</div>
 <script>window.addEventListener("load",()=>setTimeout(()=>window.print(),300));<\/script>
+
+<style>
+#page-pendencias-anteriores .pend-ant-check-label{display:flex;align-items:center;justify-content:center;min-width:34px;min-height:34px;cursor:pointer}
+#page-pendencias-anteriores .pend-ant-check-label input{width:19px;height:19px;accent-color:#16b981;cursor:pointer}
+#page-pendencias-anteriores tr.pend-ant-conferido{opacity:.58;background:rgba(16,185,129,.10)}
+#page-pendencias-anteriores tr.pend-ant-conferido td{text-decoration:line-through;text-decoration-color:rgba(180,220,235,.35)}
+#page-pendencias-anteriores tr.pend-ant-conferido td:first-child{text-decoration:none}
+#page-pendencias-anteriores .pend-ant-posicao{color:#7dd3fc;font-weight:700;white-space:normal;min-width:100px}
+</style>
+
 </body></html>`);
   janela.document.close();
 }
@@ -10376,6 +10386,14 @@ $("enviarListaPendenciasAnteriores")?.addEventListener("click", async () => {
       `${Number(resultado.totalUnidades || 0).toLocaleString("pt-BR")} unidade(s).\n` +
       "Disponível por 24 horas."
     );
+    // A lista enviada passa a ser exibida somente em Pendências anteriores.
+    // O Worker também suprime essas mesmas chaves da lista operacional atual.
+    pendentesCache = [];
+    pendentesSelecionados.clear();
+    pendentesCarregados = true;
+    renderizarPendentes();
+    $("estadoPendentes").textContent = "Lista enviada para Pendências anteriores. A lista de abastecimento foi limpa.";
+    $("resumoPendentes").textContent = "Os itens enviados estão disponíveis na aba Pendências anteriores por 24 horas.";
     pendenciasAnterioresCarregadas = false;
   } catch (erro) {
     alert("Não foi possível enviar a lista: " + erro.message);
@@ -11390,13 +11408,39 @@ async function carregarPendenciasAnteriores(forcar = false) {
     tabela.className = "data-table";
     const thead = document.createElement("thead");
     const trh = document.createElement("tr");
-    ["Loja","Marca","Descrição","Referência","Cor","Tamanho","Pendente"].forEach(t => {
+    ["Conferido","Loja","Marca","Descrição","Referência","Cor","Tamanho","Posição","Pendente"].forEach(t => {
       const th = document.createElement("th"); th.textContent = t; trh.appendChild(th);
     });
     thead.appendChild(trh);
     const tbody = document.createElement("tbody");
     for (const item of itens) {
       const tr = document.createElement("tr");
+      if (item.conferido) tr.classList.add("pend-ant-conferido");
+
+      const tdCheck = document.createElement("td");
+      const label = document.createElement("label");
+      label.className = "pend-ant-check-label";
+      const check = document.createElement("input");
+      check.type = "checkbox";
+      check.checked = Boolean(item.conferido);
+      check.setAttribute("aria-label", `Marcar ${item.ref || item.descricao || "item"} como conferido`);
+      check.addEventListener("change", async () => {
+        check.disabled = true;
+        try {
+          const retorno = await requisicaoAPI("/api/pendentes-anteriores/conferir", {
+            method: "POST", headers: {"Content-Type":"application/json"},
+            body: JSON.stringify({id:item.id, conferido:check.checked})
+          });
+          if (!retorno.ok) throw new Error(retorno.erro || "Falha ao salvar conferência.");
+          item.conferido = check.checked;
+          tr.classList.toggle("pend-ant-conferido", item.conferido);
+        } catch (erro) {
+          check.checked = !check.checked;
+          alert("Não foi possível salvar a conferência: " + erro.message);
+        } finally { check.disabled = false; }
+      });
+      label.appendChild(check); tdCheck.appendChild(label); tr.appendChild(tdCheck);
+
       const valores = [
         "LOJA " + String(item.loja || "—"),
         String(item.marca || "—"),
@@ -11404,11 +11448,13 @@ async function carregarPendenciasAnteriores(forcar = false) {
         String(item.ref || "—"),
         String(item.cor || "—"),
         String(item.tamanho || "—"),
+        (Array.isArray(item.posicoes) && item.posicoes.length ? item.posicoes.join(", ") : String(item.posicao || "—")),
         String(item.quantidade || 0) + " unidade(s)"
       ];
-      valores.forEach(valor => {
+      valores.forEach((valor, idx) => {
         const td = document.createElement("td");
         td.textContent = valor;
+        if (idx === 6) td.className = "pend-ant-posicao";
         tr.appendChild(td);
       });
       tbody.appendChild(tr);
