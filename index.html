@@ -6967,6 +6967,26 @@ input::placeholder,textarea::placeholder{color:#a9c1d9!important;opacity:1!impor
 }
 </style>
 
+
+<style id="axion-pendencias-anteriores-style">
+#page-pendencias-anteriores .data-table{width:100%;border-collapse:collapse}
+#page-pendencias-anteriores .data-table td,#page-pendencias-anteriores .data-table th{padding:10px 8px;border-bottom:1px solid var(--border);text-align:left}
+#page-pendencias-anteriores .data-table th{color:var(--muted);font-size:12px}
+@media(max-width:760px){
+ #page-pendencias-anteriores .stats{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px}
+ #page-pendencias-anteriores .stat{padding:14px}
+ #page-pendencias-anteriores .stat .value{font-size:25px}
+ #page-pendencias-anteriores .data-table thead{display:none}
+ #page-pendencias-anteriores .data-table,#page-pendencias-anteriores .data-table tbody{display:block;width:100%}
+ #page-pendencias-anteriores .data-table tbody tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px;margin-bottom:10px;padding:13px;background:#101c2e;border:1px solid var(--border);border-radius:12px}
+ #page-pendencias-anteriores .data-table tbody td{display:block;min-width:0;padding:0;border:0;white-space:normal;overflow-wrap:anywhere;font-size:12px}
+ #page-pendencias-anteriores .data-table tbody td:nth-child(1),#page-pendencias-anteriores .data-table tbody td:nth-child(2){grid-column:span 1}
+ #page-pendencias-anteriores .data-table tbody td:nth-child(3){grid-column:1/-1;font-size:14px;font-weight:700}
+ #page-pendencias-anteriores .data-table tbody td:nth-child(4),#page-pendencias-anteriores .data-table tbody td:nth-child(5),#page-pendencias-anteriores .data-table tbody td:nth-child(6){grid-column:span 1}
+ #page-pendencias-anteriores .data-table tbody td:nth-child(7){grid-column:1/-1;color:var(--orange);font-weight:800}
+}
+</style>
+
 </head>
 <body>
 <div aria-label="Carregando dados" aria-live="polite" id="axion-loading" role="status">
@@ -7009,6 +7029,10 @@ input::placeholder,textarea::placeholder{color:#a9c1d9!important;opacity:1!impor
 <button data-page="abastecimento">
 <svg aria-hidden="true" class="ax-nav-icon" viewbox="0 0 24 24"><path d="M4 7h11a5 5 0 0 1 0 10H8"></path><path d="m8 13-4 4 4 4"></path><path d="M20 7h-5"></path><path d="m17 4 3 3-3 3"></path></svg>
 <span>Abastecimento</span>
+</button>
+<button data-page="pendencias-anteriores">
+<svg aria-hidden="true" class="ax-nav-icon" viewbox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"></rect><path d="M8 2v4M16 2v4M3 9h18M8 13h8M8 17h5"></path></svg>
+<span>Pendências anteriores</span>
 </button>
 <button data-page="periodo">
 <svg aria-hidden="true" class="ax-nav-icon" viewbox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M16 3v4M8 3v4M3 10h18M8 14h3M8 17h7"></path></svg>
@@ -7263,6 +7287,29 @@ input::placeholder,textarea::placeholder{color:#a9c1d9!important;opacity:1!impor
 </div>
 </section>
 <!-- ESTOQUE V1.6 -->
+<section class="page" id="page-pendencias-anteriores">
+<div class="heading">
+<h1>Pendências anteriores</h1>
+<p>Itens que ficaram sem abastecimento no dia anterior. Esta lista fica disponível por 24 horas e não gera histórico.</p>
+</div>
+<div class="panel">
+<div class="hist-cabecalho">
+<div>
+<h2>Lista temporária</h2>
+<p class="status-line" id="pend-ant-status">Carregando pendências anteriores...</p>
+</div>
+<button class="secondary" id="pend-ant-atualizar" type="button">↻ Atualizar</button>
+</div>
+<div class="stats" style="grid-template-columns:repeat(2,minmax(0,1fr));margin:14px 0">
+<div class="stat"><div class="label">Produtos pendentes</div><div class="value blue" id="pend-ant-total">—</div></div>
+<div class="stat"><div class="label">Unidades pendentes</div><div class="value orange" id="pend-ant-unidades">—</div></div>
+</div>
+<div class="table-wrap" id="pend-ant-lista">
+<div class="empty">Carregando...</div>
+</div>
+<p class="status-line" id="pend-ant-expira" style="margin:12px 0 0"></p>
+</div>
+</section>
 <section class="page" id="page-estoque">
 <div class="heading"><h1>Estoque</h1></div>
 <div class="est-minha-lista-tabs" role="tablist" aria-label="Área de estoque">
@@ -7344,7 +7391,7 @@ input::placeholder,textarea::placeholder{color:#a9c1d9!important;opacity:1!impor
 </section>
 <section class="page" id="page-historico">
 <div class="heading">
-<h1>Histórico de abastecimentos</h1>
+<h1>Histórico de abastecimentos do dia</h1>
 
 </div>
 
@@ -11256,6 +11303,88 @@ $("periodo-execucao")?.addEventListener("change",async e=>{
 });
 
 // =====================================================
+// PENDÊNCIAS ANTERIORES | lista temporária por 24 horas
+// =====================================================
+let pendenciasAnterioresCarregadas = false;
+
+async function carregarPendenciasAnteriores(forcar = false) {
+  const token = tokenSessao;
+  if (!token) return;
+  const status = $("pend-ant-status");
+  const lista = $("pend-ant-lista");
+  if (!lista) return;
+  if (status) status.textContent = "Consultando lista temporária...";
+  try {
+    const resposta = await fetch(API + "/api/pendentes-anteriores", {
+      headers: { Authorization: "Bearer " + token },
+      cache: "no-store"
+    });
+    const dados = await resposta.json();
+    if (!resposta.ok || !dados.ok) throw new Error(dados.erro || "Falha ao consultar pendências.");
+    const itens = Array.isArray(dados.itens) ? dados.itens : [];
+    $("pend-ant-total").textContent = String(dados.totalItens || 0);
+    $("pend-ant-unidades").textContent = String(dados.totalUnidades || 0);
+    lista.replaceChildren();
+
+    if (!itens.length) {
+      const vazio = document.createElement("div");
+      vazio.className = "empty";
+      vazio.textContent = "Nenhuma pendência anterior disponível. Quando o dia anterior encerrar, os itens não abastecidos aparecerão aqui por 24 horas.";
+      lista.appendChild(vazio);
+      if (status) status.textContent = "Nenhuma pendência anterior disponível.";
+      $("pend-ant-expira").textContent = "";
+      pendenciasAnterioresCarregadas = true;
+      return;
+    }
+
+    const tabela = document.createElement("table");
+    tabela.className = "data-table";
+    const thead = document.createElement("thead");
+    const trh = document.createElement("tr");
+    ["Loja","Marca","Descrição","Referência","Cor","Tamanho","Pendente"].forEach(t => {
+      const th = document.createElement("th"); th.textContent = t; trh.appendChild(th);
+    });
+    thead.appendChild(trh);
+    const tbody = document.createElement("tbody");
+    for (const item of itens) {
+      const tr = document.createElement("tr");
+      const valores = [
+        "LOJA " + String(item.loja || "—"),
+        String(item.marca || "—"),
+        String(item.descricao || item.tipo || "—"),
+        String(item.ref || "—"),
+        String(item.cor || "—"),
+        String(item.tamanho || "—"),
+        String(item.quantidade || 0) + " unidade(s)"
+      ];
+      valores.forEach(valor => {
+        const td = document.createElement("td");
+        td.textContent = valor;
+        tr.appendChild(td);
+      });
+      tbody.appendChild(tr);
+    }
+    tabela.append(thead, tbody);
+    lista.appendChild(tabela);
+    if (status) status.textContent = `Lista do dia ${dados.dataOrigem || "anterior"} · ${itens.length} produto(s) não abastecido(s).`;
+    $("pend-ant-expira").textContent = dados.expiraEm
+      ? "Esta lista expira automaticamente após 24 horas da geração."
+      : "Lista temporária.";
+    pendenciasAnterioresCarregadas = true;
+  } catch (erro) {
+    if (status) status.textContent = "Erro ao carregar: " + erro.message;
+    lista.replaceChildren();
+    const falha = document.createElement("div");
+    falha.className = "feedback error";
+    falha.textContent = erro.message;
+    lista.appendChild(falha);
+    pendenciasAnterioresCarregadas = false;
+  }
+}
+
+$("pend-ant-atualizar")?.addEventListener("click", () => carregarPendenciasAnteriores(true));
+
+// =====================================================
 // NAVEGAÇÃO
 // =====================================================
 
@@ -11275,6 +11404,10 @@ document.querySelectorAll("#appView [data-page]").forEach(botao => {
 
     if (pagina === "abastecimento" && !pendentesCarregados) {
       carregarPendentes();
+    }
+
+    if (pagina === "pendencias-anteriores") {
+      carregarPendenciasAnteriores(true);
     }
 
     if (pagina === "historico") {
