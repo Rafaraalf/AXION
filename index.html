@@ -11644,6 +11644,28 @@ axionRestaurarSessao();
 
 
 
+
+<style id="axion-desktop-hide-inline-ref-size">
+/* AXION | REF e tamanho já possuem colunas próprias no desktop.
+   Os metadados inline continuam disponíveis somente no cartão mobile. */
+@media (min-width:761px) {
+  #page-abastecimento .abast-mobile-inline-ref,
+  #page-abastecimento .abast-mobile-inline-size {
+    display:none !important;
+  }
+
+  #page-abastecimento .abast-mobile-title-line {
+    display:block !important;
+  }
+
+  #page-abastecimento .abast-mobile-product-name {
+    display:block !important;
+    width:100% !important;
+    margin:0 !important;
+  }
+}
+</style>
+
 </body>
 </html>
 
