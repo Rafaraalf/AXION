@@ -6578,7 +6578,54 @@ input::placeholder,textarea::placeholder{color:#a9c1d9!important;opacity:1!impor
   }
 }
 </style>
-\n</head>
+<style id="axion-mobile-header-store-brand-fix">
+@media (max-width:760px) {
+  #page-abastecimento .abast-mobile-store-line {
+    display:block !important;
+    width:100% !important;
+    margin:0 0 5px !important;
+    color:#91aec2 !important;
+    font-size:8px !important;
+    line-height:1.1 !important;
+    font-weight:850 !important;
+    letter-spacing:.10em !important;
+    text-align:left !important;
+  }
+  #page-abastecimento .abast-mobile-title-line {
+    display:flex !important;
+    align-items:center !important;
+    justify-content:space-between !important;
+    width:100% !important;
+    min-width:0 !important;
+    gap:9px !important;
+  }
+  #page-abastecimento .abast-mobile-product-name {
+    flex:1 1 auto !important;
+    min-width:0 !important;
+    text-align:left !important;
+  }
+  #page-abastecimento .abast-mobile-brand-line {
+    display:flex !important;
+    align-items:center !important;
+    justify-content:center !important;
+    width:100% !important;
+    margin:5px 0 1px !important;
+    text-align:center !important;
+  }
+  #page-abastecimento .abast-mobile-title-brand {
+    display:inline-block !important;
+    max-width:100% !important;
+    color:#bfeaff !important;
+    font-size:9px !important;
+    line-height:1.2 !important;
+    font-weight:900 !important;
+    letter-spacing:.035em !important;
+    text-align:center !important;
+    overflow-wrap:anywhere !important;
+  }
+}
+</style>
+</head>
 <body>
 <div aria-label="Carregando dados" aria-live="polite" id="axion-loading" role="status">
 <div class="ax-loading-card">
@@ -9514,17 +9561,17 @@ function renderizarPendentes() {
       celula.className = classesMobile[indice];
 
       if (indice === 2) {
+        // Loja no topo do cartão, antes da descrição do produto.
+        const lojaLinha = document.createElement("div");
+        lojaLinha.className = "abast-mobile-store-line";
+        lojaLinha.textContent = item.loja ? `LOJA ${item.loja}` : "LOJA NÃO INFORMADA";
+        celula.appendChild(lojaLinha);
+
         const tituloLinha = document.createElement("div");
         tituloLinha.className = "abast-mobile-title-line";
         const tituloProduto = document.createElement("span");
         tituloProduto.className = "abast-mobile-product-name";
         tituloProduto.textContent = String(valor ?? "Produto sem descrição");
-
-        // A marca passa para o cabeçalho, ao lado da descrição,
-        // liberando a linha de metadados para referência, tamanho, cor e posição.
-        const marcaProduto = document.createElement("span");
-        marcaProduto.className = "abast-mobile-title-brand";
-        marcaProduto.textContent = String(item.marca || "");
 
         const alternar = document.createElement("button");
         alternar.type = "button";
@@ -9537,8 +9584,17 @@ function renderizarPendentes() {
           evento.stopPropagation();
           axionMobileAlternarDetalhes(linha, alternar);
         });
-        tituloLinha.append(tituloProduto, marcaProduto, alternar);
+        tituloLinha.append(tituloProduto, alternar);
         celula.appendChild(tituloLinha);
+
+        // Marca centralizada em uma linha própria.
+        const marcaLinha = document.createElement("div");
+        marcaLinha.className = "abast-mobile-brand-line";
+        const marcaProduto = document.createElement("span");
+        marcaProduto.className = "abast-mobile-title-brand";
+        marcaProduto.textContent = String(item.marca || "");
+        marcaLinha.appendChild(marcaProduto);
+        if (marcaProduto.textContent) celula.appendChild(marcaLinha);
 
         const metaLinha = document.createElement("div");
         metaLinha.className = "abast-mobile-meta";
@@ -9581,7 +9637,7 @@ function renderizarPendentes() {
           criarMeta("SEM POS", "ax-meta-no-position");
         }
 
-        criarMeta(item.loja ? `LOJA ${item.loja}` : "");
+        // A loja agora aparece acima da descrição do produto.
 
         // A cor já aparece no resumo principal, tanto recolhido quanto expandido.
         // Mantém a linha secundária vazia para preservar a estrutura visual existente.
