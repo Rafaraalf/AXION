@@ -6634,6 +6634,116 @@ input::placeholder,textarea::placeholder{color:#a9c1d9!important;opacity:1!impor
   #page-abastecimento .abast-mobile-brand-line { display:none !important; }
 }
 </style>
+
+<style id="axion-mobile-three-row-product-layout">
+@media (max-width:760px) {
+  #page-abastecimento .abast-mobile-store-line {
+    display:flex !important;
+    align-items:center !important;
+    justify-content:space-between !important;
+    gap:8px !important;
+    width:100% !important;
+    min-width:0 !important;
+    margin:0 0 5px !important;
+    padding:0 !important;
+  }
+  #page-abastecimento .abast-mobile-store-name {
+    flex:0 0 auto !important;
+    color:#91aec2 !important;
+    font-size:8px !important;
+    line-height:1.2 !important;
+    font-weight:850 !important;
+    letter-spacing:.10em !important;
+    white-space:nowrap !important;
+  }
+  #page-abastecimento .abast-mobile-title-brand {
+    display:block !important;
+    flex:0 1 auto !important;
+    min-width:0 !important;
+    max-width:48% !important;
+    margin-left:auto !important;
+    color:#bfeaff !important;
+    font-size:9px !important;
+    line-height:1.2 !important;
+    font-weight:900 !important;
+    letter-spacing:.02em !important;
+    text-align:right !important;
+    white-space:nowrap !important;
+    overflow:hidden !important;
+    text-overflow:ellipsis !important;
+  }
+  #page-abastecimento .abast-mobile-title-line {
+    display:flex !important;
+    align-items:baseline !important;
+    justify-content:flex-start !important;
+    gap:5px !important;
+    width:100% !important;
+    min-width:0 !important;
+    margin:0 !important;
+  }
+  #page-abastecimento .abast-mobile-product-name {
+    display:block !important;
+    flex:1 1 auto !important;
+    min-width:30px !important;
+    max-width:none !important;
+    color:#f5fbff !important;
+    font-size:11px !important;
+    line-height:1.25 !important;
+    font-weight:900 !important;
+    white-space:nowrap !important;
+    overflow:hidden !important;
+    text-overflow:ellipsis !important;
+  }
+  #page-abastecimento .abast-mobile-inline-ref,
+  #page-abastecimento .abast-mobile-inline-size {
+    display:inline-block !important;
+    flex:0 0 auto !important;
+    color:#a9c3d5 !important;
+    font-size:8px !important;
+    line-height:1.2 !important;
+    font-weight:750 !important;
+    white-space:nowrap !important;
+  }
+  #page-abastecimento .abast-mobile-toggle {
+    flex:0 0 27px !important;
+    width:27px !important;
+    min-width:27px !important;
+    height:27px !important;
+    margin-left:2px !important;
+  }
+  #page-abastecimento .abast-mobile-meta {
+    display:block !important;
+    margin-top:6px !important;
+    overflow:visible !important;
+  }
+  #page-abastecimento .abast-mobile-meta-line:not(.subline) {
+    display:flex !important;
+    flex-wrap:wrap !important;
+    align-items:center !important;
+    gap:4px 8px !important;
+    min-width:0 !important;
+    overflow:visible !important;
+    white-space:normal !important;
+  }
+  #page-abastecimento .abast-mobile-meta-line:not(.subline) span {
+    flex:0 1 auto !important;
+    max-width:100% !important;
+    font-size:8px !important;
+    line-height:1.25 !important;
+  }
+  #page-abastecimento .abast-mobile-meta-line:not(.subline) .ax-meta-color {
+    color:#86efac !important;
+    font-weight:900 !important;
+  }
+  #page-abastecimento .abast-mobile-meta-line:not(.subline) .ax-meta-position,
+  #page-abastecimento .abast-mobile-meta-line:not(.subline) .ax-meta-no-position {
+    flex:0 1 auto !important;
+    white-space:normal !important;
+    overflow-wrap:anywhere !important;
+  }
+}
+</style>
+
 </head>
 <body>
 <div aria-label="Carregando dados" aria-live="polite" id="axion-loading" role="status">
@@ -9570,17 +9680,37 @@ function renderizarPendentes() {
       celula.className = classesMobile[indice];
 
       if (indice === 2) {
-        // Loja no topo do cartão, antes da descrição do produto.
+        // Linha 1: loja à esquerda e marca à direita.
         const lojaLinha = document.createElement("div");
         lojaLinha.className = "abast-mobile-store-line";
-        lojaLinha.textContent = item.loja ? `LOJA ${item.loja}` : "LOJA NÃO INFORMADA";
+        const lojaTexto = document.createElement("span");
+        lojaTexto.className = "abast-mobile-store-name";
+        lojaTexto.textContent = item.loja ? `LOJA ${item.loja}` : "LOJA NÃO INFORMADA";
+        lojaLinha.appendChild(lojaTexto);
+
+        const marcaProduto = document.createElement("span");
+        marcaProduto.className = "abast-mobile-title-brand";
+        marcaProduto.textContent = String(item.marca || "");
+        if (marcaProduto.textContent) lojaLinha.appendChild(marcaProduto);
         celula.appendChild(lojaLinha);
 
+        // Linha 2: descrição, referência e tamanho, com a seta no extremo direito.
         const tituloLinha = document.createElement("div");
         tituloLinha.className = "abast-mobile-title-line";
         const tituloProduto = document.createElement("span");
         tituloProduto.className = "abast-mobile-product-name";
         tituloProduto.textContent = String(valor ?? "Produto sem descrição");
+        tituloLinha.appendChild(tituloProduto);
+
+        const referenciaInline = document.createElement("span");
+        referenciaInline.className = "abast-mobile-inline-ref";
+        referenciaInline.textContent = item.ref ? `REF ${item.ref}` : "";
+        if (referenciaInline.textContent) tituloLinha.appendChild(referenciaInline);
+
+        const tamanhoInline = document.createElement("span");
+        tamanhoInline.className = "abast-mobile-inline-size";
+        tamanhoInline.textContent = item.tamanho ? `TAM ${item.tamanho}` : "";
+        if (tamanhoInline.textContent) tituloLinha.appendChild(tamanhoInline);
 
         const alternar = document.createElement("button");
         alternar.type = "button";
@@ -9593,14 +9723,6 @@ function renderizarPendentes() {
           evento.stopPropagation();
           axionMobileAlternarDetalhes(linha, alternar);
         });
-        // Ordem visual: descrição à esquerda, marca à direita e seta no extremo.
-        // A descrição precisa ser adicionada antes da marca para permanecer visível.
-        tituloLinha.appendChild(tituloProduto);
-
-        const marcaProduto = document.createElement("span");
-        marcaProduto.className = "abast-mobile-title-brand";
-        marcaProduto.textContent = String(item.marca || "");
-        if (marcaProduto.textContent) tituloLinha.appendChild(marcaProduto);
         tituloLinha.appendChild(alternar);
         celula.appendChild(tituloLinha);
 
@@ -9617,11 +9739,7 @@ function renderizarPendentes() {
           parte.textContent = texto;
           metaPrimaria.appendChild(parte);
         };
-        // Recolhido: referência, tamanho, cor e posição ficam visíveis.
-        // A marca já foi movida para a linha do título.
-        criarMeta(item.ref ? `REF ${item.ref}` : "");
-        criarMeta(item.tamanho ? `TAM ${item.tamanho}` : "");
-        // A cor também fica no resumo principal, visível com o cartão recolhido.
+        // Linha 3: cor e posição. Referência e tamanho já ficam na linha 2.
         criarMeta(item.cor ? `COR ${item.cor}` : "", "ax-meta-color");
 
         // Posição resumida sempre visível no cartão recolhido.
