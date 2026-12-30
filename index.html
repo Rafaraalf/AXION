@@ -7234,6 +7234,9 @@ input::placeholder,textarea::placeholder{color:#a9c1d9!important;opacity:1!impor
 <button id="atualizarPendentes" type="button">
               ↻ Atualizar lista
             </button>
+<button class="secondary" id="enviarListaPendenciasAnteriores" type="button" title="Copia a lista atual para Pendências anteriores por 24 horas">
+              ↗ Enviar lista para Pendências
+            </button>
 <button class="secondary" id="imprimirAbastecimento" type="button" onclick="axionImprimirAbastecimento()">
               ▤ Imprimir / PDF
             </button>
@@ -10336,6 +10339,52 @@ async function carregarPendentes() {
   }
 }
 
+
+// =====================================================
+// ENVIAR LISTA ATUAL PARA PENDÊNCIAS ANTERIORES
+// =====================================================
+$("enviarListaPendenciasAnteriores")?.addEventListener("click", async () => {
+  const botao = $("enviarListaPendenciasAnteriores");
+  if (!pendentesCarregados) {
+    alert("Atualize a lista de abastecimento antes de enviá-la.");
+    return;
+  }
+  if (!Array.isArray(pendentesCache) || !pendentesCache.length) {
+    alert("Não há produtos pendentes na lista atual.");
+    return;
+  }
+  const confirmado = confirm(
+    `Enviar ${pendentesCache.length} produto(s) para Pendências anteriores?\n\n` +
+    "A lista temporária existente será substituída e a nova lista ficará disponível por 24 horas.\n" +
+    "Isso não altera o abastecimento, não marca OK/S/E e não desconta estoque."
+  );
+  if (!confirmado) return;
+
+  botao.disabled = true;
+  const textoOriginal = botao.textContent;
+  botao.textContent = "Enviando...";
+  try {
+    const resultado = await requisicaoAPI("/api/pendentes-anteriores/salvar", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ itens: pendentesCache })
+    });
+    if (!resultado.ok) throw new Error(resultado.erro || "Falha ao enviar a lista.");
+    alert(
+      `Lista enviada para Pendências anteriores!\n` +
+      `${resultado.totalItens} produto(s) · ` +
+      `${Number(resultado.totalUnidades || 0).toLocaleString("pt-BR")} unidade(s).\n` +
+      "Disponível por 24 horas."
+    );
+    pendenciasAnterioresCarregadas = false;
+  } catch (erro) {
+    alert("Não foi possível enviar a lista: " + erro.message);
+  } finally {
+    botao.disabled = false;
+    botao.textContent = textoOriginal;
+  }
+});
+
 // =====================================================
 // CONFIRMAÇÃO OK / S/E
 // =====================================================
@@ -11551,3 +11600,22 @@ axionRestaurarSessao();
 
 </body>
 </html>
+
+/* AXION | envio manual da lista atual para pendências temporárias */
+#page-abastecimento #enviarListaPendenciasAnteriores {
+  min-height: 38px;
+  border: 1px solid #36769a;
+  background: linear-gradient(135deg,#173b57,#1b4965);
+  color: #c9efff;
+  white-space: nowrap;
+}
+#page-abastecimento #enviarListaPendenciasAnteriores:hover:not(:disabled) {
+  border-color: #55c9f5;
+  background: linear-gradient(135deg,#1d5274,#216184);
+}
+@media(max-width:760px) {
+  #page-abastecimento #enviarListaPendenciasAnteriores {
+    width: 100%;
+    white-space: normal;
+  }
+}
